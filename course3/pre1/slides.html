@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三期 先修 1 投影片｜長句拆解：找主幹與修飾語</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&family=Lato:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk-bg:#1B3A2F; --paper:#F7F3E8; --paper-2:#EFE9D8; --chalk-yellow:#E8B94A; --chalk-red:#D97A6C;
+  --chalk-green:#7FB69A; --ink:#2B2B2B; --ink-soft:#5B5B52; --line:#D8D0BA; --deep:#1F5E43; --orange:#B5651D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chalk-bg);font-family:'Noto Sans TC',sans-serif;color:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2A4A3C;flex-wrap:wrap;gap:10px}
+.title-block{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--chalk-yellow);font-weight:700}
+h1.page{font-family:'Kalam',cursive;font-size:18px;color:var(--paper)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.home-link{font-size:13px;color:var(--chalk-green);text-decoration:none;padding:8px 14px;border:1px solid #2A4A3C;border-radius:20px;transition:border-color .15s}
+.home-link:hover{border-color:var(--chalk-green)}
+.quiz-link{font-size:13px;color:var(--chalk-bg);background:var(--chalk-yellow);text-decoration:none;padding:8px 16px;border-radius:20px;font-weight:700;transition:opacity .15s}
+.quiz-link:hover{opacity:.85}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;overflow:hidden}
+.slide-frame{--u:1cqw;container-type:inline-size;max-width:100%;max-height:100%;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4);position:relative}
+.s{position:absolute;inset:0;display:none;padding:calc(var(--u)*3.2) calc(var(--u)*4.6);font-size:calc(var(--u)*1.55);line-height:1.55;overflow:hidden;color:var(--ink)}
+.s.active{display:block}
+.s.paper{background:var(--paper)}
+.s.dark{background:var(--chalk-bg);color:var(--paper)}
+.s h2{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*3);color:var(--ink);margin-bottom:calc(var(--u)*1.6)}
+.title{flex-direction:column;justify-content:center}
+.title.active{display:flex}
+.title .week{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.2em;color:var(--chalk-yellow);font-size:calc(var(--u)*1.3);margin-bottom:calc(var(--u)*1.6)}
+.title h1.big{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*6.2);line-height:1.2;color:var(--paper)}
+.title .en-sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*2);color:#9AA89C;margin-top:calc(var(--u)*1.2)}
+.venn{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*-4);width:calc(var(--u)*34);height:calc(var(--u)*20)}
+.venn span{position:absolute;top:0;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*1.5)}
+.venn .c1{left:0;background:rgba(127,182,154,.28);color:var(--chalk-green)}
+.venn .c2{left:calc(var(--u)*12);background:rgba(232,185,74,.25);color:var(--chalk-yellow)}
+.cards{display:grid;gap:calc(var(--u)*1.6)}
+.cards.n1{grid-template-columns:1fr}.cards.n2{grid-template-columns:1fr 1fr}.cards.n3{grid-template-columns:1fr 1fr 1fr}.cards.n4{grid-template-columns:1fr 1fr}
+.card{background:var(--paper-2);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.7) calc(var(--u)*2);min-width:0}
+.card h3{font-family:'Noto Serif TC',serif;font-size:calc(var(--u)*2.2);color:var(--deep);margin-bottom:calc(var(--u)*.2)}
+.card.o h3{color:var(--orange)}
+.card .sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-bottom:calc(var(--u)*.9)}
+.card .row{margin-bottom:calc(var(--u)*.5);font-size:calc(var(--u)*1.4)}
+.card .row b{display:block;font-size:calc(var(--u)*1.35);color:var(--ink)}
+.ex{background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.9) calc(var(--u)*1.3);margin-top:calc(var(--u)*.9)}
+.ex .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.ex .en b{color:var(--deep)}
+.ex .en i{color:var(--orange);font-style:normal;font-weight:700}
+.ex.o .en b{color:var(--orange)}
+.ex .zh{font-style:italic;font-size:calc(var(--u)*1.3);color:var(--ink-soft);margin-top:calc(var(--u)*.2)}
+.sentence-btn{display:inline-flex;vertical-align:middle;margin-left:calc(var(--u)*.6);width:max(22px,calc(var(--u)*2.1));height:max(22px,calc(var(--u)*2.1));border-radius:50%;border:1.5px solid var(--chalk-yellow);background:rgba(27,58,47,.9);color:var(--chalk-yellow);font-size:max(10px,calc(var(--u)*.95));cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s,background .15s}
+.sentence-btn:hover{transform:scale(1.12);background:var(--chalk-yellow);color:var(--chalk-bg)}
+.sentence-btn.playing{background:var(--chalk-yellow);color:var(--chalk-bg);animation:pulse .9s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.25)}50%{box-shadow:0 2px 16px rgba(232,185,74,.85)}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.6);margin-bottom:calc(var(--u)*1.4)}
+.chip{background:var(--deep);color:var(--paper);border-radius:999px;padding:calc(var(--u)*.4) calc(var(--u)*1.4);font-weight:700;font-size:calc(var(--u)*1.5)}
+.arrow{color:var(--ink-soft)}
+.note{background:var(--paper-2);border-left:calc(var(--u)*.35) solid var(--chalk-yellow);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*1.6);margin-top:calc(var(--u)*1.3);font-size:calc(var(--u)*1.45)}
+table.t{width:100%;border-collapse:collapse;font-size:calc(var(--u)*1.45);background:#fff;border-radius:calc(var(--u)*.8);overflow:hidden}
+table.t th{background:var(--deep);color:var(--paper);text-align:left;padding:calc(var(--u)*.8) calc(var(--u)*1.2);font-family:'Noto Sans TC';font-size:calc(var(--u)*1.3)}
+table.t td{padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-bottom:1px solid var(--line);vertical-align:top}
+.qas{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7) calc(var(--u)*2)}
+.qa{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);align-items:center;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-size:calc(var(--u)*1.45)}
+.qa .n{font-family:'Space Mono',monospace;color:var(--orange);font-weight:700}
+.qa .q{flex:1 1 55%;min-width:0}
+.rv{font:inherit;font-weight:700;font-size:calc(var(--u)*1.2);border:1px solid var(--deep);background:transparent;color:var(--deep);border-radius:999px;padding:calc(var(--u)*.2) calc(var(--u)*1);cursor:pointer}
+.rv:hover{background:var(--deep);color:var(--paper)}
+.ans{color:var(--deep);font-weight:700;flex-basis:100%;padding-left:calc(var(--u)*2)}
+.top5{display:grid;gap:calc(var(--u)*.8)}
+.t5{display:flex;gap:calc(var(--u)*1.2);align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.8) calc(var(--u)*1.3)}
+.t5 .rank{font-family:'Space Mono',monospace;font-weight:700;font-size:calc(var(--u)*2.2);color:var(--orange);line-height:1}
+.t5 .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.t5 .why{font-size:calc(var(--u)*1.3);color:var(--ink-soft)}
+.bad{color:#9C3B2C;text-decoration:line-through}
+.good{color:var(--deep);font-weight:700}
+.tight .card{padding:calc(var(--u)*1) calc(var(--u)*1.5)}
+.tight .card h3{font-size:calc(var(--u)*1.9)}
+.tight .ex{margin-top:calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*1)}
+.tight .ex .en{font-size:calc(var(--u)*1.5)}
+.tight .ex .zh{font-size:calc(var(--u)*1.2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.lead{font-size:calc(var(--u)*1.5);color:var(--ink-soft);margin:calc(var(--u)*-.8) 0 calc(var(--u)*1.2)}
+ul.b{margin-left:calc(var(--u)*1.8)}ul.b li{margin-bottom:calc(var(--u)*.4)}
+.wc{border-bottom:.2em solid var(--wc);padding:0 .08em;white-space:nowrap}
+.wc sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--wc);margin-left:.15em;font-weight:700}
+.wc.n{--wc:#1d6fa5}.wc.pr{--wc:#7a4bb0}.wc.v{--wc:#c0392b}.wc.aj{--wc:#1f7a4d}.wc.av{--wc:#b5651d}.wc.pp{--wc:#12847c}.wc.cj{--wc:#b03a76}.wc.it{--wc:#7d7d12}
+.sg{border-bottom:.2em solid var(--sg);padding:0 .08em}
+.sg sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--sg);margin-left:.15em;font-weight:700}
+.sg.S{--sg:#1f7a4d}.sg.V{--sg:#c0392b}.sg.O{--sg:#b5651d}.sg.C{--sg:#1d6fa5}.sg.IO{--sg:#c98a2b}.sg.DO{--sg:#a0521a}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5) calc(var(--u)*1.2);font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-top:calc(var(--u)*1)}
+.hl{border-bottom:.28em solid rgba(232,185,74,.8)}
+
+.hl2{border-bottom:.28em solid rgba(127,182,154,.9)}
+.arrow-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:var(--paper);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;z-index:6}
+.arrow-btn:hover{background:rgba(0,0,0,.7)}
+.arrow-btn:disabled{opacity:.25;cursor:default}
+.arrow-btn.prev{left:24px}.arrow-btn.next{right:24px}
+footer{padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #2A4A3C}
+.counter{font-family:'Space Mono',monospace;font-size:14px;color:var(--chalk-green);min-width:70px;text-align:center}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.dot{width:8px;height:8px;border-radius:50%;background:#3A5648;cursor:pointer;border:none;padding:0;transition:background .15s,transform .15s}
+.dot.active{background:var(--chalk-yellow);transform:scale(1.3)}
+@media (max-width:760px){
+  .arrow-btn{width:38px;height:38px;font-size:16px}.arrow-btn.prev{left:8px}.arrow-btn.next{right:8px}
+  h1.page{font-size:14px}footer{flex-wrap:wrap}
+  .stage{align-items:flex-start;overflow:auto;padding:10px}
+  .slide-frame{--u:2.7vw;aspect-ratio:auto;height:auto;min-height:calc(100vh - 200px);overflow:visible;container-type:normal}
+  .s{position:relative;inset:auto;min-height:calc(100vh - 200px);padding:18px 16px 60px;overflow:visible;font-size:15px}
+  .s h2{font-size:24px}.title h1.big{font-size:34px}.title .en-sub{font-size:16px}.title .week{font-size:12px}
+  .card h3{font-size:19px}.card .sub{font-size:13px}.card .row,.card .row b{font-size:14px}
+  .ex .en{font-size:16px}.ex .zh{font-size:13px}.chip{font-size:14px}.note,table.t,.qa{font-size:14px}table.t th{font-size:13px}
+  .t5 .en{font-size:16px}.t5 .why{font-size:13px}.t5 .rank{font-size:22px}.lead{font-size:14px}.rv{font-size:12px}
+  .cards.n2,.cards.n3,.cards.n4,.two,.qas{grid-template-columns:1fr}
+  .venn{display:none}.arrow-btn{position:fixed}
+  .sentence-btn{width:26px;height:26px;font-size:12px}
+}
+.tl{display:block;width:100%;height:auto;margin:calc(var(--u)*.6) 0 calc(var(--u)*.2)}
+.tl .ax{stroke:var(--ink-soft);stroke-width:2}
+.tl .axh{fill:var(--ink-soft)}
+.tl .nowl{stroke:var(--orange);stroke-width:2;stroke-dasharray:4 3}
+.tl text{font-family:'Noto Sans TC',sans-serif;font-size:11.5px;fill:var(--ink)}
+.tl .mut{fill:var(--ink-soft)}
+.tl .nowt{fill:var(--orange);font-weight:700}
+.tl .dc{fill:var(--orange)} .tl .dp{fill:var(--deep)} .tl .dq{fill:#7a4bb0}
+.tl .tc{fill:var(--orange);font-weight:700} .tl .tp{fill:var(--deep);font-weight:700} .tl .tq{fill:#7a4bb0;font-weight:700}
+.tl .arc{fill:none;stroke:var(--orange);stroke-width:2.5}
+.tl .arcq{fill:none;stroke:#7a4bb0;stroke-width:2.5}
+.tl .arh{fill:var(--orange)} .tl .arhq{fill:#7a4bb0}
+.tl .bc{fill:var(--orange)} .tl .bp{fill:var(--deep)}
+.tl .cap{stroke:var(--deep);stroke-width:3}
+.tl .dash{stroke:var(--orange);stroke-width:3;stroke-dasharray:3 4}
+.tl .dead{stroke:var(--deep);stroke-width:2.5}
+.tl .ck{fill:none;stroke:var(--deep);stroke-width:3}
+</style>
+<style>/* arrow-visible 2026-11-22 */
+.arrow-btn{z-index:6;background:rgba(247,243,232,.92);color:#1B3A2F;box-shadow:0 2px 10px rgba(0,0,0,.45);font-weight:900}
+.arrow-btn:hover{background:#E8B94A;color:#1B3A2F}
+.arrow-btn:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <div class="eyebrow">COURSE III · PRE 1 · SLIDES</div>
+    <h1 class="page">長句拆解：找主幹與修飾語</h1>
+  </div>
+  <div class="nav-actions">
+    <a class="home-link" href="../index.html">🏠 回總目錄</a>
+    <a class="quiz-link" href="quiz.html">📝 前往測驗</a>
+  </div>
+</header>
+<div class="stage">
+  <button class="arrow-btn prev" id="prevBtn" aria-label="上一頁">‹</button>
+  <div class="slide-frame">
+<section class="s dark title"><div class="week">先修 1 · COURSE III</div><h1 class="big">長句拆解：找主幹與修飾語</h1><div class="en-sub">Breaking Down Long Sentences</div><div class="venn"><span class="c1">主幹</span><span class="c2">修飾語</span></div></section>
+<section class="s paper"><h2>本週目標與暖身</h2><div class="cards n2"><div class="card g"><h3>本週目標</h3><ul class="b"><li>看到長句先找「主幹」：主詞＋動詞（＋受詞／補語）</li><li>認出五種常見修飾語：介系詞片語、分詞片語、不定詞片語、關係子句、副詞子句</li><li>學會「括號法」：把修飾語括起來，句子就變短了</li><li>用拆句的方法讀懂學測、英檢中高級的長句</li></ul></div><div class="card o"><h3>暖身：這句的主詞和動詞是哪兩個字？</h3><div class="qas"><div class="qa"><span class="n">1</span><span class="q">The boy in the red jacket is my brother.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>主詞 boy、動詞 is</span></div><div class="qa"><span class="n">2</span><span class="q">The books on the top shelf belong to my teacher.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>主詞 books、動詞 belong</span></div><div class="qa"><span class="n">3</span><span class="q">Students who finish early may leave the room.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>主詞 Students、動詞 may leave</span></div></div></div></div></section>
+<section class="s paper"><h2>為什麼要拆句？</h2><p class="lead">高中和英檢中高級的閱讀，一句常常超過 25 個字。看不懂通常不是單字不會，而是找不到句子的「骨架」。</p><div class="cards n2"><div class="card g"><h3>長句的真面目</h3><div class="ex g"><div class="en">The new library, <i>which opened last month</i>, <i>with its huge glass windows</i>, <b>has become</b> the most popular place <i>in town</i>. <button class="sentence-btn" data-src="audio/all.mp3#t=0.00,7.46" type="button" data-say="The new library, which opened last month, with its huge glass windows, has become the most popular place in town." aria-label="播放這個句子">🔊</button></div><div class="zh">新圖書館上個月開幕，有大片玻璃窗，已經成為鎮上最受歡迎的地方。</div></div><div class="note">把斜體的修飾語拿掉：The new library has become the most popular place. 主幹只有 8 個字。</div></div><div class="card o"><h3>拆句三步驟</h3><div class="sub">Find → Bracket → Read</div><p class="row"><b>1. 圈動詞：</b>先找有時態的主要動詞（is、has become、opened…）</p><p class="row"><b>2. 括修飾語：</b>把介系詞片語、分詞、關係子句、副詞子句括起來</p><p class="row"><b>3. 讀主幹：</b>剩下的「主詞＋動詞＋受詞／補語」就是重點</p></div></div></section>
+<section class="s paper"><h2>主幹：五大句型複習</h2><table class="t"><thead><tr><th>句型</th><th>結構</th><th>例句</th></tr></thead><tbody><tr><td>S + V</td><td>主詞＋不及物動詞</td><td><div>Prices <b>rose</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=7.91,9.25" type="button" data-say="Prices rose." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（物價上漲了）</span></div></td></tr><tr><td>S + V + C</td><td>主詞＋連綴動詞＋補語</td><td><div>The plan <b>sounds</b> reasonable. <button class="sentence-btn" data-src="audio/all.mp3#t=9.70,11.65" type="button" data-say="The plan sounds reasonable." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（這個計畫聽起來很合理）</span></div></td></tr><tr><td>S + V + O</td><td>主詞＋及物動詞＋受詞</td><td><div>Scientists <b>discovered</b> a new species. <button class="sentence-btn" data-src="audio/all.mp3#t=12.10,14.49" type="button" data-say="Scientists discovered a new species." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（科學家發現了一個新物種）</span></div></td></tr><tr><td>S + V + O + O</td><td>給誰＋什麼</td><td><div>The school <b>offered</b> us a free course. <button class="sentence-btn" data-src="audio/all.mp3#t=14.94,17.16" type="button" data-say="The school offered us a free course." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（學校提供我們一門免費課程）</span></div></td></tr><tr><td>S + V + O + C</td><td>受詞＋受詞補語</td><td><div>The news <b>made</b> everyone nervous. <button class="sentence-btn" data-src="audio/all.mp3#t=17.61,19.74" type="button" data-say="The news made everyone nervous." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（這個消息讓大家很緊張）</span></div></td></tr></tbody></table><div class="note">不管句子多長，主幹一定是這五種之一。修飾語再多，都只是在「加資訊」。</div></section>
+<section class="s paper"><h2>修飾語 1：介系詞片語與分詞片語</h2><div class="cards n2"><div class="card g"><h3>介系詞片語（in、of、with、for…）</h3><div class="sub">Prepositional Phrases</div><div class="ex g"><div class="en">The price <i>of fresh vegetables</i> <b>has gone up</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=20.19,22.71" type="button" data-say="The price of fresh vegetables has gone up." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 主詞是 price，不是 vegetables，所以用 has</div></div><div class="ex g"><div class="en">A girl <i>with long hair</i> <b>was waiting</b> <i>at the gate</i>. <button class="sentence-btn" data-src="audio/all.mp3#t=23.16,25.85" type="button" data-say="A girl with long hair was waiting at the gate." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 主幹：A girl was waiting.</div></div></div><div class="card o"><h3>分詞片語（V-ing／p.p.）</h3><div class="sub">Participle Phrases</div><div class="ex o"><div class="en">The man <i>standing by the door</i> <b>is</b> our new coach. <button class="sentence-btn" data-src="audio/all.mp3#t=26.30,29.05" type="button" data-say="The man standing by the door is our new coach." aria-label="播放這個句子">🔊</button></div><div class="zh">→ standing 不是主要動詞，is 才是</div></div><div class="ex o"><div class="en">The products <i>made in this factory</i> <b>are sold</b> worldwide. <button class="sentence-btn" data-src="audio/all.mp3#t=29.50,32.91" type="button" data-say="The products made in this factory are sold worldwide." aria-label="播放這個句子">🔊</button></div><div class="zh">→ made 是過去分詞，修飾 products</div></div></div></div></section>
+<section class="s paper"><h2>修飾語 2：不定詞片語與關係子句</h2><div class="cards n2"><div class="card g"><h3>不定詞片語（to V）</h3><div class="sub">Infinitive Phrases</div><div class="ex g"><div class="en">He has a lot of work <i>to finish</i> <i>before Friday</i>. <button class="sentence-btn" data-src="audio/all.mp3#t=33.36,35.99" type="button" data-say="He has a lot of work to finish before Friday." aria-label="播放這個句子">🔊</button></div><div class="zh">→ to finish 修飾 work：要完成的工作</div></div><div class="ex g"><div class="en"><i>To pass the exam</i>, she <b>studied</b> every night. <button class="sentence-btn" data-src="audio/all.mp3#t=36.44,39.40" type="button" data-say="To pass the exam, she studied every night." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 句首 To V 表示目的：為了</div></div></div><div class="card o"><h3>關係子句（who、which、that、where…）</h3><div class="sub">Relative Clauses</div><div class="ex o"><div class="en">The teacher <i>who taught us math last year</i> <b>has moved</b> to Tainan. <button class="sentence-btn" data-src="audio/all.mp3#t=39.85,43.48" type="button" data-say="The teacher who taught us math last year has moved to Tainan." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 子句裡的 taught 不是主要動詞</div></div><div class="ex o"><div class="en">The city <i>where I was born</i> <b>is</b> famous for its night markets. <button class="sentence-btn" data-src="audio/all.mp3#t=43.93,47.49" type="button" data-say="The city where I was born is famous for its night markets." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 主幹：The city is famous.</div></div></div></div></section>
+<section class="s paper"><h2>修飾語 3：副詞子句與插入語</h2><div class="cards n2"><div class="card g"><h3>副詞子句（when、because、although、if…）</h3><div class="sub">Adverb Clauses</div><div class="ex g"><div class="en"><i>Although the tickets were expensive</i>, the concert <b>was</b> sold out. <button class="sentence-btn" data-src="audio/all.mp3#t=47.94,51.64" type="button" data-say="Although the tickets were expensive, the concert was sold out." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 逗號前是副詞子句，主幹在逗號後</div></div><div class="ex g"><div class="en">We <b>will cancel</b> the trip <i>if it keeps raining</i>. <button class="sentence-btn" data-src="audio/all.mp3#t=52.09,54.63" type="button" data-say="We will cancel the trip if it keeps raining." aria-label="播放這個句子">🔊</button></div><div class="zh">→ if 子句放句尾也一樣是修飾</div></div></div><div class="card o"><h3>插入語與同位語（逗號、破折號中間）</h3><div class="sub">Parenthetical Elements</div><div class="ex o"><div class="en">My uncle, <i>a doctor in Taipei</i>, <b>works</b> very long hours. <button class="sentence-btn" data-src="audio/all.mp3#t=55.08,58.89" type="button" data-say="My uncle, a doctor in Taipei, works very long hours." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 兩個逗號中間的同位語先跳過</div></div><div class="ex o"><div class="en">The result, <i>however</i>, <b>was</b> disappointing. <button class="sentence-btn" data-src="audio/all.mp3#t=59.34,61.86" type="button" data-say="The result, however, was disappointing." aria-label="播放這個句子">🔊</button></div><div class="zh">→ however 是插入的轉折語</div></div></div></div></section>
+<section class="s paper"><h2>對比：哪一個才是主要動詞？</h2><table class="t"><thead><tr><th>長得像動詞</th><th>其實是</th><th>例句</th></tr></thead><tbody><tr><td>V-ing</td><td>分詞或動名詞（不是主要動詞）</td><td><div>The girl <b>singing</b> on the stage <u>is</u> my classmate. <button class="sentence-btn" data-src="audio/all.mp3#t=62.31,65.09" type="button" data-say="The girl singing on the stage is my classmate." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（在台上唱歌的女孩是我同學）</span></div></td></tr><tr><td>p.p.</td><td>過去分詞（被動修飾）</td><td><div>The letter <b>written</b> in French <u>was</u> hard to read. <button class="sentence-btn" data-src="audio/all.mp3#t=65.54,68.25" type="button" data-say="The letter written in French was hard to read." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（那封用法文寫的信很難讀）</span></div></td></tr><tr><td>to V</td><td>不定詞（目的、修飾）</td><td><div>The best way <b>to learn</b> a language <u>is</u> to use it. <button class="sentence-btn" data-src="audio/all.mp3#t=68.70,71.41" type="button" data-say="The best way to learn a language is to use it." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（學語言最好的方法是去用它）</span></div></td></tr><tr><td>子句裡的動詞</td><td>關係子句、名詞子句的動詞</td><td><div>What he <b>said</b> <u>surprised</u> everyone. <button class="sentence-btn" data-src="audio/all.mp3#t=71.86,73.97" type="button" data-say="What he said surprised everyone." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他說的話讓大家很驚訝）</span></div></td></tr></tbody></table><div class="note">一個句子（不算子句）只有一個主要動詞。數一數：動詞比連接詞多一個，句子才是正確的。</div></section>
+<section class="s paper"><h2>易錯：主詞和動詞離很遠</h2><div class="cards n2"><div class="card g"><h3>錯在哪裡？</h3><div class="sub">Common Mistakes</div><p class="row"><b>✗ </b><s>The students in my class <b>is</b> friendly.</s>　→ 主詞是 students，要用 are</p><p class="row"><b>✗ </b><s>The box of apples <b>are</b> heavy.</s>　→ 主詞是 box，要用 is</p><p class="row"><b>✗ </b><s>One of the girls who sing in the choir <b>are</b> my sister.</s>　→ 主詞是 One，要用 is</p></div><div class="card o"><h3>檢查方法</h3><div class="sub">Bracket Check</div><p class="row"><b>1. 括號法：</b>把 of…、in…、who… 括起來</p><p class="row"><b>2. 看剩下的主詞：</b>單數還是複數？</p><p class="row"><b>3. 動詞配合：</b>is／are、has／have、was／were</p><div class="ex o"><div class="en">The box (of apples) <b>is</b> heavy. <button class="sentence-btn" data-src="audio/all.mp3#t=74.42,76.55" type="button" data-say="The box (of apples) is heavy." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 括起來就不會錯</div></div></div></div></section>
+<section class="s paper"><h2>示範：一步一步拆一個學測長句</h2><div class="card"><div class="ex"><div class="en">Many young people <i>who move to big cities</i> <i>in search of better jobs</i> <b>find</b> that the cost of living <i>there</i> is much higher <i>than they expected</i>.<button class="sentence-btn" data-src="audio/all.mp3#t=77.00,85.54" type="button" data-say="Many young people who move to big cities in search of better jobs find that the cost of living there is much higher than they expected." aria-label="播放這個句子">🔊</button></div></div></div><div class="two"><div><p class="lead">步驟 1：圈動詞</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">這句有哪些動詞？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>move、find、is、expected</span></div><div class="qa"><span class="n">2</span><span class="q">哪一個是主要動詞？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>find（主詞是 Many young people）</span></div></div></div><div><p class="lead">步驟 2、3：括修飾語、讀主幹</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">括號裡有哪些？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>who move to big cities、in search of better jobs、than they expected</span></div><div class="qa"><span class="n">2</span><span class="q">主幹是？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Many young people find that the cost of living is much higher.</span></div><div class="qa"><span class="n">3</span><span class="q">中文意思？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>很多為了找更好的工作搬到大城市的年輕人，發現那裡的生活費比他們預期的高很多。</span></div></div></div></div></section>
+<section class="s paper"><h2>名詞子句當主詞或受詞</h2><div class="cards n2"><div class="card g"><h3>整個子句當一個名詞</h3><div class="sub">Noun Clauses</div><div class="ex g"><div class="en"><i>That he passed the test</i> <b>surprised</b> his parents. <button class="sentence-btn" data-src="audio/all.mp3#t=85.99,88.74" type="button" data-say="That he passed the test surprised his parents." aria-label="播放這個句子">🔊</button></div><div class="zh">→ That 子句當主詞＝「他考過這件事」</div></div><div class="ex g"><div class="en"><i>Whether we go or not</i> <b>depends</b> on the weather. <button class="sentence-btn" data-src="audio/all.mp3#t=89.19,92.05" type="button" data-say="Whether we go or not depends on the weather." aria-label="播放這個句子">🔊</button></div><div class="zh">→ Whether 子句當主詞，動詞用單數</div></div><div class="ex g"><div class="en">I <b>wonder</b> <i>why she left so early</i>. <button class="sentence-btn" data-src="audio/all.mp3#t=92.50,94.53" type="button" data-say="I wonder why she left so early." aria-label="播放這個句子">🔊</button></div><div class="zh">→ why 子句當受詞</div></div></div><div class="card o"><h3>虛主詞 It 讓句子變好讀</h3><div class="sub">Dummy It</div><div class="ex o"><div class="en"><b>It</b> is clear <i>that we need more time</i>. <button class="sentence-btn" data-src="audio/all.mp3#t=94.98,97.26" type="button" data-say="It is clear that we need more time." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 真正的主詞是 that 子句</div></div><div class="ex o"><div class="en"><b>It</b> is important <i>to protect the environment</i>. <button class="sentence-btn" data-src="audio/all.mp3#t=97.71,100.33" type="button" data-say="It is important to protect the environment." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 真正的主詞是 to protect…</div></div><div class="note">主詞太長時，英文習慣先用 It 頂替，把長的放後面。</div></div></div></section>
+<section class="s paper"><h2>學生最常錯的 5 句</h2><div class="top5"><div class="t5"><span class="rank">1</span><div><div class="en"><span class="bad">The people who lives next door is noisy.</span> → <span class="good">The people who live next door are noisy.</span></div><div class="why">先行詞 people 是複數，子句和主要動詞都用複數。</div></div></div><div class="t5"><span class="rank">2</span><div><div class="en"><span class="bad">The girl stood by the window is my sister.</span> → <span class="good">The girl standing by the window is my sister.</span></div><div class="why">已經有主要動詞 is，修飾語要用分詞 standing。</div></div></div><div class="t5"><span class="rank">3</span><div><div class="en"><span class="bad">Although it rained, but we went hiking.</span> → <span class="good">Although it rained, we went hiking.</span></div><div class="why">although 和 but 不能同時用。</div></div></div><div class="t5"><span class="rank">4</span><div><div class="en"><span class="bad">Learning English are fun.</span> → <span class="good">Learning English is fun.</span></div><div class="why">動名詞當主詞，用單數動詞。</div></div></div><div class="t5"><span class="rank">5</span><div><div class="en"><span class="bad">What he said it was true.</span> → <span class="good">What he said was true.</span></div><div class="why">What he said 已經是主詞，不能再加 it。</div></div></div></div></section>
+<section class="s paper"><h2>快問快答 8 題：主要動詞是哪一個？</h2><div class="qas"><div class="qa"><span class="n">1</span><span class="q">The cake my mom made for my birthday was delicious.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>was</span></div><div class="qa"><span class="n">2</span><span class="q">Reading novels in English helps you learn new words.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>helps</span></div><div class="qa"><span class="n">3</span><span class="q">The woman sitting next to me on the bus kept talking.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>kept</span></div><div class="qa"><span class="n">4</span><span class="q">All the students invited to the party came on time.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>came</span></div><div class="qa"><span class="n">5</span><span class="q">The reason why he was late is still unknown.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>is</span></div><div class="qa"><span class="n">6</span><span class="q">To finish the report on time, we worked all night.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>worked</span></div><div class="qa"><span class="n">7</span><span class="q">The house with the blue roof belongs to Mr. Lin.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>belongs</span></div><div class="qa"><span class="n">8</span><span class="q">Whoever wins the race will get a prize.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>will get</span></div></div></section>
+<section class="s paper"><h2>挑錯練習與拆句翻譯</h2><div class="two"><div><p class="lead">挑錯：每句有一個錯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">The number of cars on the roads are increasing.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>are → is</span></div><div class="qa"><span class="n">2</span><span class="q">The boy broke the window ran away.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>broke → who broke</span></div><div class="qa"><span class="n">3</span><span class="q">Each of the players have a uniform.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>have → has</span></div></div></div><div><p class="lead">拆句翻譯：先找主幹再翻</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">The museum, which was built in 1920, attracts thousands of visitors every year.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>這座建於 1920 年的博物館，每年吸引數千名遊客。</span></div><div class="qa"><span class="n">2</span><span class="q">People living near the airport often complain about the noise.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>住在機場附近的人常抱怨噪音。</span></div><div class="qa"><span class="n">3</span><span class="q">What surprised me most was his calm attitude.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>最讓我驚訝的是他冷靜的態度。</span></div></div></div></div></section>
+<section class="s paper"><h2>口說：用一個長句介紹人、地方</h2><p class="lead">先按 🔊 聽，再跟著念；然後換成自己的人和地方。</p><div class="two"><div><div class="ex g"><div class="en">The person <b>who</b> influenced me the most <b>is</b> my grandfather. <button class="sentence-btn" data-src="audio/all.mp3#t=100.78,104.48" type="button" data-say="The person who influenced me the most is my grandfather." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 主幹＋關係子句</div></div><div class="ex g"><div class="en">The place <b>where</b> I feel most relaxed <b>is</b> my bedroom. <button class="sentence-btn" data-src="audio/all.mp3#t=104.93,108.17" type="button" data-say="The place where I feel most relaxed is my bedroom." aria-label="播放這個句子">🔊</button></div><div class="zh">→ where 子句修飾地方</div></div><div class="ex g"><div class="en"><b>What</b> I like most about my school <b>is</b> the library. <button class="sentence-btn" data-src="audio/all.mp3#t=108.62,111.65" type="button" data-say="What I like most about my school is the library." aria-label="播放這個句子">🔊</button></div><div class="zh">→ What 子句當主詞</div></div></div><div><div class="ex o"><div class="en">My best friend, <i>a girl with a great sense of humor</i>, always makes me laugh. <button class="sentence-btn" data-src="audio/all.mp3#t=112.10,116.81" type="button" data-say="My best friend, a girl with a great sense of humor, always makes me laugh." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 同位語</div></div><div class="ex o"><div class="en"><i>Living in a big city</i>, I can easily take the MRT anywhere. <button class="sentence-btn" data-src="audio/all.mp3#t=117.26,121.34" type="button" data-say="Living in a big city, I can easily take the MRT anywhere." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 分詞片語放句首</div></div></div></div></section>
+<section class="s paper"><h2>重點整理與測驗說明</h2><div class="two"><div><table class="t"><thead><tr><th>修飾語</th><th>長相</th><th>怎麼認</th></tr></thead><tbody><tr><td>介系詞片語</td><td>in／of／with＋名詞</td><td>括起來，主詞在它前面</td></tr><tr><td>分詞片語</td><td>V-ing／p.p.＋…</td><td>沒有 be 動詞，不是主要動詞</td></tr><tr><td>不定詞片語</td><td>to V＋…</td><td>目的或修飾名詞</td></tr><tr><td>關係子句</td><td>who／which／that＋子句</td><td>子句裡的動詞不是主要動詞</td></tr><tr><td>副詞子句</td><td>when／because／although＋子句</td><td>常用逗號和主句隔開</td></tr></tbody></table><div class="note">拆句口訣：圈動詞、括修飾、讀主幹。先懂骨架，再補細節。</div></div><div><div class="card o"><h3>本週測驗：64 題</h3><p class="row"><b>題型：</b>文法 20．閱讀 10．克漏字 4．單字 10．聽力 15．口說 5</p><ul class="b"><li>文法題考「找主要動詞」「主詞動詞一致」「修飾語用對形式」</li><li>閱讀是一篇有很多長句的短文，第 6–10 題問句子的主幹</li></ul></div><div class="card g"><h3>回家作業</h3><ol class="b"><li>從課本或新聞找 3 個超過 20 字的句子，用括號法標出修飾語。</li><li>把每句的主幹寫下來，再翻成中文。</li><li>用 The person who… is… 的句型說一段介紹。</li></ol></div></div></div></section>
+  </div>
+  <button class="arrow-btn next" id="nextBtn" aria-label="下一頁">›</button>
+</div>
+<footer>
+  <div class="counter" id="counter">1 / 1</div>
+  <div class="dots" id="dots"></div>
+</footer>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll('.s'));
+const counter = document.getElementById('counter'), dotsWrap = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+let current = 0, curAudio = null;
+const speechSupported = typeof window.speechSynthesis !== 'undefined';
+let cachedVoices = [];
+function refreshVoices(){ if(speechSupported) cachedVoices = window.speechSynthesis.getVoices(); }
+if(speechSupported){ refreshVoices(); window.speechSynthesis.onvoiceschanged = refreshVoices; }
+function pickVoice(){
+  const en = cachedVoices.filter(v => v.lang && v.lang.startsWith('en'));
+  const rank = v => (/natural|neural|online|google/i.test(v.name) ? 4 : 0) + (v.lang === 'en-US' ? 1 : 0);
+  return en.sort((a, b) => rank(b) - rank(a))[0] || null;
+}
+function stopAll(){
+  if(speechSupported) window.speechSynthesis.cancel();
+  if(curAudio){ curAudio.pause(); curAudio = null; }
+  document.querySelectorAll('.sentence-btn').forEach(b => b.classList.remove('playing'));
+}
+function speakTTS(text, btn){
+  if(!speechSupported){ return; }
+  if(!cachedVoices.length) refreshVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.82;
+  const v = pickVoice(); if(v) u.voice = v;
+  btn.classList.add('playing');
+  u.onend = u.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(u);
+}
+function play(btn){
+  stopAll();
+  const all = Array.prototype.slice.call(document.querySelectorAll('.sentence-btn'));
+  const idx = all.indexOf(btn) + 1;
+  const a = new Audio(btn.getAttribute('data-src') || 'audio/slide-' + (idx < 10 ? '0' : '') + idx + '.mp3');
+  let fell = false;
+  const fb = () => { if(fell) return; fell = true; speakTTS(btn.getAttribute('data-say'), btn); };
+  a.addEventListener('error', fb);
+  const clip = /#t=[\d.]+,([\d.]+)/.exec(a.src);
+  if(clip){ const end = +clip[1]; a.addEventListener('timeupdate', () => { if(a.currentTime >= end){ a.pause(); btn.classList.remove('playing'); } }); a.addEventListener('pause', () => btn.classList.remove('playing')); }
+  a.addEventListener('ended', () => btn.classList.remove('playing'));
+  btn.classList.add('playing');
+  const p = a.play();
+  if(p && p.catch) p.catch(e => { if(!(e && e.name === 'AbortError')) fb(); });
+  curAudio = a;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sentence-btn');
+  if(b){ e.stopPropagation(); play(b); return; }
+  const r = e.target.closest('.rv');
+  if(r){ const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? '看答案' : '收起'; }
+});
+function render(){
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+  prevBtn.disabled = current === 0; nextBtn.disabled = current === slides.length - 1;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  stopAll();
+  window.scrollTo(0, 0);
+  try{ history.replaceState(null, '', '#' + (current + 1)); }catch(e){}
+}
+function goTo(i){ if(i < 0 || i >= slides.length) return; current = i; render(); }
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+document.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') goTo(current - 1); if(e.key === 'ArrowRight') goTo(current + 1); });
+let tx = null;
+document.querySelector('.stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+document.querySelector('.stage').addEventListener('touchend', e => {
+  if(tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if(dx > 60) goTo(current - 1); if(dx < -60) goTo(current + 1); tx = null;
+});
+slides.forEach((_, i) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 頁'); b.addEventListener('click', () => goTo(i)); dotsWrap.appendChild(b); });
+const start = parseInt((location.hash || '').replace('#', ''), 10);
+current = isNaN(start) ? 0 : Math.max(0, Math.min(slides.length - 1, start - 1));
+render();
+</script>
+<script src="/dict/dict.js?v=20261118a" defer></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三期 先修 2 投影片｜構詞入門：字首、字根、字尾</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&family=Lato:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk-bg:#1B3A2F; --paper:#F7F3E8; --paper-2:#EFE9D8; --chalk-yellow:#E8B94A; --chalk-red:#D97A6C;
+  --chalk-green:#7FB69A; --ink:#2B2B2B; --ink-soft:#5B5B52; --line:#D8D0BA; --deep:#1F5E43; --orange:#B5651D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chalk-bg);font-family:'Noto Sans TC',sans-serif;color:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2A4A3C;flex-wrap:wrap;gap:10px}
+.title-block{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--chalk-yellow);font-weight:700}
+h1.page{font-family:'Kalam',cursive;font-size:18px;color:var(--paper)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.home-link{font-size:13px;color:var(--chalk-green);text-decoration:none;padding:8px 14px;border:1px solid #2A4A3C;border-radius:20px;transition:border-color .15s}
+.home-link:hover{border-color:var(--chalk-green)}
+.quiz-link{font-size:13px;color:var(--chalk-bg);background:var(--chalk-yellow);text-decoration:none;padding:8px 16px;border-radius:20px;font-weight:700;transition:opacity .15s}
+.quiz-link:hover{opacity:.85}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;overflow:hidden}
+.slide-frame{--u:1cqw;container-type:inline-size;max-width:100%;max-height:100%;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4);position:relative}
+.s{position:absolute;inset:0;display:none;padding:calc(var(--u)*3.2) calc(var(--u)*4.6);font-size:calc(var(--u)*1.55);line-height:1.55;overflow:hidden;color:var(--ink)}
+.s.active{display:block}
+.s.paper{background:var(--paper)}
+.s.dark{background:var(--chalk-bg);color:var(--paper)}
+.s h2{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*3);color:var(--ink);margin-bottom:calc(var(--u)*1.6)}
+.title{flex-direction:column;justify-content:center}
+.title.active{display:flex}
+.title .week{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.2em;color:var(--chalk-yellow);font-size:calc(var(--u)*1.3);margin-bottom:calc(var(--u)*1.6)}
+.title h1.big{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*6.2);line-height:1.2;color:var(--paper)}
+.title .en-sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*2);color:#9AA89C;margin-top:calc(var(--u)*1.2)}
+.venn{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*-4);width:calc(var(--u)*34);height:calc(var(--u)*20)}
+.venn span{position:absolute;top:0;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*1.5)}
+.venn .c1{left:0;background:rgba(127,182,154,.28);color:var(--chalk-green)}
+.venn .c2{left:calc(var(--u)*12);background:rgba(232,185,74,.25);color:var(--chalk-yellow)}
+.cards{display:grid;gap:calc(var(--u)*1.6)}
+.cards.n1{grid-template-columns:1fr}.cards.n2{grid-template-columns:1fr 1fr}.cards.n3{grid-template-columns:1fr 1fr 1fr}.cards.n4{grid-template-columns:1fr 1fr}
+.card{background:var(--paper-2);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.7) calc(var(--u)*2);min-width:0}
+.card h3{font-family:'Noto Serif TC',serif;font-size:calc(var(--u)*2.2);color:var(--deep);margin-bottom:calc(var(--u)*.2)}
+.card.o h3{color:var(--orange)}
+.card .sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-bottom:calc(var(--u)*.9)}
+.card .row{margin-bottom:calc(var(--u)*.5);font-size:calc(var(--u)*1.4)}
+.card .row b{display:block;font-size:calc(var(--u)*1.35);color:var(--ink)}
+.ex{background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.9) calc(var(--u)*1.3);margin-top:calc(var(--u)*.9)}
+.ex .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.ex .en b{color:var(--deep)}
+.ex .en i{color:var(--orange);font-style:normal;font-weight:700}
+.ex.o .en b{color:var(--orange)}
+.ex .zh{font-style:italic;font-size:calc(var(--u)*1.3);color:var(--ink-soft);margin-top:calc(var(--u)*.2)}
+.sentence-btn{display:inline-flex;vertical-align:middle;margin-left:calc(var(--u)*.6);width:max(22px,calc(var(--u)*2.1));height:max(22px,calc(var(--u)*2.1));border-radius:50%;border:1.5px solid var(--chalk-yellow);background:rgba(27,58,47,.9);color:var(--chalk-yellow);font-size:max(10px,calc(var(--u)*.95));cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s,background .15s}
+.sentence-btn:hover{transform:scale(1.12);background:var(--chalk-yellow);color:var(--chalk-bg)}
+.sentence-btn.playing{background:var(--chalk-yellow);color:var(--chalk-bg);animation:pulse .9s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.25)}50%{box-shadow:0 2px 16px rgba(232,185,74,.85)}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.6);margin-bottom:calc(var(--u)*1.4)}
+.chip{background:var(--deep);color:var(--paper);border-radius:999px;padding:calc(var(--u)*.4) calc(var(--u)*1.4);font-weight:700;font-size:calc(var(--u)*1.5)}
+.arrow{color:var(--ink-soft)}
+.note{background:var(--paper-2);border-left:calc(var(--u)*.35) solid var(--chalk-yellow);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*1.6);margin-top:calc(var(--u)*1.3);font-size:calc(var(--u)*1.45)}
+table.t{width:100%;border-collapse:collapse;font-size:calc(var(--u)*1.45);background:#fff;border-radius:calc(var(--u)*.8);overflow:hidden}
+table.t th{background:var(--deep);color:var(--paper);text-align:left;padding:calc(var(--u)*.8) calc(var(--u)*1.2);font-family:'Noto Sans TC';font-size:calc(var(--u)*1.3)}
+table.t td{padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-bottom:1px solid var(--line);vertical-align:top}
+.qas{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7) calc(var(--u)*2)}
+.qa{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);align-items:center;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-size:calc(var(--u)*1.45)}
+.qa .n{font-family:'Space Mono',monospace;color:var(--orange);font-weight:700}
+.qa .q{flex:1 1 55%;min-width:0}
+.rv{font:inherit;font-weight:700;font-size:calc(var(--u)*1.2);border:1px solid var(--deep);background:transparent;color:var(--deep);border-radius:999px;padding:calc(var(--u)*.2) calc(var(--u)*1);cursor:pointer}
+.rv:hover{background:var(--deep);color:var(--paper)}
+.ans{color:var(--deep);font-weight:700;flex-basis:100%;padding-left:calc(var(--u)*2)}
+.top5{display:grid;gap:calc(var(--u)*.8)}
+.t5{display:flex;gap:calc(var(--u)*1.2);align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.8) calc(var(--u)*1.3)}
+.t5 .rank{font-family:'Space Mono',monospace;font-weight:700;font-size:calc(var(--u)*2.2);color:var(--orange);line-height:1}
+.t5 .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.t5 .why{font-size:calc(var(--u)*1.3);color:var(--ink-soft)}
+.bad{color:#9C3B2C;text-decoration:line-through}
+.good{color:var(--deep);font-weight:700}
+.tight .card{padding:calc(var(--u)*1) calc(var(--u)*1.5)}
+.tight .card h3{font-size:calc(var(--u)*1.9)}
+.tight .ex{margin-top:calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*1)}
+.tight .ex .en{font-size:calc(var(--u)*1.5)}
+.tight .ex .zh{font-size:calc(var(--u)*1.2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.lead{font-size:calc(var(--u)*1.5);color:var(--ink-soft);margin:calc(var(--u)*-.8) 0 calc(var(--u)*1.2)}
+ul.b{margin-left:calc(var(--u)*1.8)}ul.b li{margin-bottom:calc(var(--u)*.4)}
+.wc{border-bottom:.2em solid var(--wc);padding:0 .08em;white-space:nowrap}
+.wc sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--wc);margin-left:.15em;font-weight:700}
+.wc.n{--wc:#1d6fa5}.wc.pr{--wc:#7a4bb0}.wc.v{--wc:#c0392b}.wc.aj{--wc:#1f7a4d}.wc.av{--wc:#b5651d}.wc.pp{--wc:#12847c}.wc.cj{--wc:#b03a76}.wc.it{--wc:#7d7d12}
+.sg{border-bottom:.2em solid var(--sg);padding:0 .08em}
+.sg sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--sg);margin-left:.15em;font-weight:700}
+.sg.S{--sg:#1f7a4d}.sg.V{--sg:#c0392b}.sg.O{--sg:#b5651d}.sg.C{--sg:#1d6fa5}.sg.IO{--sg:#c98a2b}.sg.DO{--sg:#a0521a}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5) calc(var(--u)*1.2);font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-top:calc(var(--u)*1)}
+.hl{border-bottom:.28em solid rgba(232,185,74,.8)}
+
+.hl2{border-bottom:.28em solid rgba(127,182,154,.9)}
+.arrow-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:var(--paper);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;z-index:6}
+.arrow-btn:hover{background:rgba(0,0,0,.7)}
+.arrow-btn:disabled{opacity:.25;cursor:default}
+.arrow-btn.prev{left:24px}.arrow-btn.next{right:24px}
+footer{padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #2A4A3C}
+.counter{font-family:'Space Mono',monospace;font-size:14px;color:var(--chalk-green);min-width:70px;text-align:center}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.dot{width:8px;height:8px;border-radius:50%;background:#3A5648;cursor:pointer;border:none;padding:0;transition:background .15s,transform .15s}
+.dot.active{background:var(--chalk-yellow);transform:scale(1.3)}
+@media (max-width:760px){
+  .arrow-btn{width:38px;height:38px;font-size:16px}.arrow-btn.prev{left:8px}.arrow-btn.next{right:8px}
+  h1.page{font-size:14px}footer{flex-wrap:wrap}
+  .stage{align-items:flex-start;overflow:auto;padding:10px}
+  .slide-frame{--u:2.7vw;aspect-ratio:auto;height:auto;min-height:calc(100vh - 200px);overflow:visible;container-type:normal}
+  .s{position:relative;inset:auto;min-height:calc(100vh - 200px);padding:18px 16px 60px;overflow:visible;font-size:15px}
+  .s h2{font-size:24px}.title h1.big{font-size:34px}.title .en-sub{font-size:16px}.title .week{font-size:12px}
+  .card h3{font-size:19px}.card .sub{font-size:13px}.card .row,.card .row b{font-size:14px}
+  .ex .en{font-size:16px}.ex .zh{font-size:13px}.chip{font-size:14px}.note,table.t,.qa{font-size:14px}table.t th{font-size:13px}
+  .t5 .en{font-size:16px}.t5 .why{font-size:13px}.t5 .rank{font-size:22px}.lead{font-size:14px}.rv{font-size:12px}
+  .cards.n2,.cards.n3,.cards.n4,.two,.qas{grid-template-columns:1fr}
+  .venn{display:none}.arrow-btn{position:fixed}
+  .sentence-btn{width:26px;height:26px;font-size:12px}
+}
+.tl{display:block;width:100%;height:auto;margin:calc(var(--u)*.6) 0 calc(var(--u)*.2)}
+.tl .ax{stroke:var(--ink-soft);stroke-width:2}
+.tl .axh{fill:var(--ink-soft)}
+.tl .nowl{stroke:var(--orange);stroke-width:2;stroke-dasharray:4 3}
+.tl text{font-family:'Noto Sans TC',sans-serif;font-size:11.5px;fill:var(--ink)}
+.tl .mut{fill:var(--ink-soft)}
+.tl .nowt{fill:var(--orange);font-weight:700}
+.tl .dc{fill:var(--orange)} .tl .dp{fill:var(--deep)} .tl .dq{fill:#7a4bb0}
+.tl .tc{fill:var(--orange);font-weight:700} .tl .tp{fill:var(--deep);font-weight:700} .tl .tq{fill:#7a4bb0;font-weight:700}
+.tl .arc{fill:none;stroke:var(--orange);stroke-width:2.5}
+.tl .arcq{fill:none;stroke:#7a4bb0;stroke-width:2.5}
+.tl .arh{fill:var(--orange)} .tl .arhq{fill:#7a4bb0}
+.tl .bc{fill:var(--orange)} .tl .bp{fill:var(--deep)}
+.tl .cap{stroke:var(--deep);stroke-width:3}
+.tl .dash{stroke:var(--orange);stroke-width:3;stroke-dasharray:3 4}
+.tl .dead{stroke:var(--deep);stroke-width:2.5}
+.tl .ck{fill:none;stroke:var(--deep);stroke-width:3}
+</style>
+<style>/* arrow-visible 2026-11-22 */
+.arrow-btn{z-index:6;background:rgba(247,243,232,.92);color:#1B3A2F;box-shadow:0 2px 10px rgba(0,0,0,.45);font-weight:900}
+.arrow-btn:hover{background:#E8B94A;color:#1B3A2F}
+.arrow-btn:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <div class="eyebrow">COURSE III · PRE 2 · SLIDES</div>
+    <h1 class="page">構詞入門：字首、字根、字尾</h1>
+  </div>
+  <div class="nav-actions">
+    <a class="home-link" href="../index.html">🏠 回總目錄</a>
+    <a class="quiz-link" href="quiz.html">📝 前往測驗</a>
+  </div>
+</header>
+<div class="stage">
+  <button class="arrow-btn prev" id="prevBtn" aria-label="上一頁">‹</button>
+  <div class="slide-frame">
+<section class="s dark title"><div class="week">先修 2 · COURSE III</div><h1 class="big">構詞入門：字首、字根、字尾</h1><div class="en-sub">Word Building: Prefixes, Roots and Suffixes</div><div class="venn"><span class="c1">字首字根</span><span class="c2">字尾詞性</span></div></section>
+<section class="s paper"><h2>本週目標與暖身</h2><div class="cards n2"><div class="card g"><h3>本週目標</h3><ul class="b"><li>把一個長字拆成「字首＋字根＋字尾」，猜出意思</li><li>認識 10 個常見字首（un-、dis-、re-、pre-、mis-…）</li><li>用字尾判斷詞性：名詞、動詞、形容詞、副詞</li><li>在詞彙題、克漏字裡用「詞性」找到正確答案</li></ul></div><div class="card o"><h3>暖身：猜猜看是什麼意思</h3><div class="qas"><div class="qa"><span class="n">1</span><span class="q">unbelievable</span><button class="rv" type="button">看答案</button><span class="ans" hidden>un（不）＋believe（相信）＋able（可以…的）→ 難以置信的</span></div><div class="qa"><span class="n">2</span><span class="q">rewrite</span><button class="rv" type="button">看答案</button><span class="ans" hidden>re（再）＋write（寫）→ 重寫</span></div><div class="qa"><span class="n">3</span><span class="q">careless</span><button class="rv" type="button">看答案</button><span class="ans" hidden>care（小心）＋less（沒有）→ 粗心的</span></div></div></div></div></section>
+<section class="s paper"><h2>一個字的三個部分</h2><p class="lead">很多英文長字就像積木：字首改變意思，字根是核心意思，字尾決定詞性。</p><table class="t"><thead><tr><th>例字</th><th>字首</th><th>字根</th><th>字尾</th><th>意思</th></tr></thead><tbody><tr><td><b>dis</b>agree<b>ment</b></td><td>dis-（不）</td><td>agree（同意）</td><td>-ment（名詞）</td><td>意見不合</td></tr><tr><td><b>in</b>vis<b>ible</b></td><td>in-（不）</td><td>vis（看）</td><td>-ible（可…的）</td><td>看不見的</td></tr><tr><td><b>pre</b>dict<b>ion</b></td><td>pre-（事先）</td><td>dict（說）</td><td>-ion（名詞）</td><td>預測</td></tr><tr><td><b>re</b>port<b>er</b></td><td>re-（回）</td><td>port（帶、運）</td><td>-er（人）</td><td>記者</td></tr></tbody></table><div class="note">不是每個字都能拆，但學測和英檢中高級的生字，大約有一半能用這個方法猜到大概。</div></section>
+<section class="s paper"><h2>常見字首 1：表示「否定、相反」</h2><table class="t"><thead><tr><th>字首</th><th>意思</th><th>例句</th></tr></thead><tbody><tr><td>un-</td><td>不、相反</td><td><div>The answer was <b>unclear</b>, so I asked again. <button class="sentence-btn" type="button" data-say="The answer was unclear, so I asked again." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（答案不清楚，所以我又問了一次）</span></div></td></tr><tr><td>in- / im- / il- / ir-</td><td>不</td><td><div>It is <b>impossible</b> to finish this in an hour. <button class="sentence-btn" type="button" data-say="It is impossible to finish this in an hour." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（一小時內做完這個是不可能的）</span></div></td></tr><tr><td>dis-</td><td>不、相反</td><td><div>I <b>disagree</b> with your idea. <button class="sentence-btn" type="button" data-say="I disagree with your idea." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我不同意你的想法）</span></div></td></tr><tr><td>mis-</td><td>錯誤地</td><td><div>Sorry, I <b>misunderstood</b> the question. <button class="sentence-btn" type="button" data-say="Sorry, I misunderstood the question." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（抱歉，我誤解了這個問題）</span></div></td></tr><tr><td>non-</td><td>非</td><td><div>This is a <b>nonprofit</b> organization. <button class="sentence-btn" type="button" data-say="This is a nonprofit organization." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（這是一個非營利組織）</span></div></td></tr></tbody></table><div class="note">in- 碰到 p、b、m 變 im-（impolite），碰到 l 變 il-（illegal），碰到 r 變 ir-（irregular）。</div></section>
+<section class="s paper"><h2>常見字首 2：表示「時間、位置、數量」</h2><table class="t"><thead><tr><th>字首</th><th>意思</th><th>例句</th></tr></thead><tbody><tr><td>re-</td><td>再、回</td><td><div>Please <b>rewrite</b> the last paragraph. <button class="sentence-btn" type="button" data-say="Please rewrite the last paragraph." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（請重寫最後一段）</span></div></td></tr><tr><td>pre-</td><td>事先</td><td><div>We should <b>prepare</b> for the worst. <button class="sentence-btn" type="button" data-say="We should prepare for the worst." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我們應該做好最壞的準備）</span></div></td></tr><tr><td>inter-</td><td>在…之間</td><td><div>The <b>Internet</b> connects people around the world. <button class="sentence-btn" type="button" data-say="The Internet connects people around the world." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（網路連結全世界的人）</span></div></td></tr><tr><td>over-</td><td>過度</td><td><div>Don't <b>overeat</b> before bed. <button class="sentence-btn" type="button" data-say="Don&#x27;t overeat before bed." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（睡前不要吃太多）</span></div></td></tr><tr><td>multi-</td><td>多</td><td><div>She speaks several languages; she is <b>multilingual</b>. <button class="sentence-btn" type="button" data-say="She speaks several languages; she is multilingual." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（她會說好幾種語言）</span></div></td></tr></tbody></table></section>
+<section class="s paper"><h2>常見字根：一個字根，一家人</h2><div class="cards n2"><div class="card g"><h3>看、說、寫</h3><div class="sub">Roots 1</div><p class="row"><b>vis / vid（看）：</b>visit、vision、video、evidence</p><p class="row"><b>dict（說）：</b>dictionary、predict、contradict</p><p class="row"><b>scrib / script（寫）：</b>describe、subscribe、script</p><div class="ex g"><div class="en">Scientists <b>predict</b> that the weather will get hotter. <button class="sentence-btn" type="button" data-say="Scientists predict that the weather will get hotter." aria-label="播放這個句子">🔊</button></div><div class="zh">科學家預測天氣會越來越熱</div></div></div><div class="card o"><h3>帶、建、動</h3><div class="sub">Roots 2</div><p class="row"><b>port（帶、運）：</b>import、export、transport、portable</p><p class="row"><b>struct（建造）：</b>structure、construct、instruction</p><p class="row"><b>mot / mov（動）：</b>motion、motor、remove、movement</p><div class="ex o"><div class="en">Taiwan <b>exports</b> many computer chips. <button class="sentence-btn" type="button" data-say="Taiwan exports many computer chips." aria-label="播放這個句子">🔊</button></div><div class="zh">臺灣出口很多電腦晶片</div></div></div></div></section>
+<section class="s paper"><h2>字尾決定詞性</h2><table class="t"><thead><tr><th>詞性</th><th>常見字尾</th><th>例字</th></tr></thead><tbody><tr><td>名詞（事物）</td><td>-tion、-sion、-ment、-ness、-ity、-ence</td><td>decision、movement、kindness、ability、difference</td></tr><tr><td>名詞（人）</td><td>-er、-or、-ist、-ian、-ee</td><td>driver、visitor、scientist、musician、employee</td></tr><tr><td>動詞</td><td>-ize、-ify、-en、-ate</td><td>realize、simplify、widen、create</td></tr><tr><td>形容詞</td><td>-ful、-less、-ous、-able、-ive、-al、-ic</td><td>helpful、careless、dangerous、comfortable、active、national、scientific</td></tr><tr><td>副詞</td><td>形容詞＋-ly</td><td>carefully、easily、finally</td></tr></tbody></table><div class="note">考試看到空格，先問「這裡缺什麼詞性」，再從選項的字尾找答案。</div></section>
+<section class="s paper"><h2>對比：同一家族，詞性不同</h2><table class="t"><thead><tr><th>名詞</th><th>動詞</th><th>形容詞／副詞</th><th>例句</th></tr></thead><tbody><tr><td>success</td><td>succeed</td><td>successful／successfully</td><td><div>Hard work is the key to <b>success</b>. <button class="sentence-btn" type="button" data-say="Hard work is the key to success." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（努力是成功的關鍵）</span></div></td></tr><tr><td>decision</td><td>decide</td><td>decisive</td><td><div>She made a quick <b>decision</b>. <button class="sentence-btn" type="button" data-say="She made a quick decision." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（她很快做了決定）</span></div></td></tr><tr><td>difference</td><td>differ</td><td>different／differently</td><td><div>Can you tell the <b>difference</b>? <button class="sentence-btn" type="button" data-say="Can you tell the difference?" aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（你分得出差別嗎？）</span></div></td></tr><tr><td>creation</td><td>create</td><td>creative／creatively</td><td><div>He is a very <b>creative</b> designer. <button class="sentence-btn" type="button" data-say="He is a very creative designer." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他是很有創意的設計師）</span></div></td></tr></tbody></table></section>
+<section class="s paper"><h2>易錯：詞性放錯位置</h2><div class="cards n2"><div class="card g"><h3>錯在哪裡？</h3><div class="sub">Common Mistakes</div><p class="row"><b>✗ </b><s>He is a <b>success</b> person.</s>　→ 名詞前要形容詞：successful</p><p class="row"><b>✗ </b><s>She sings <b>beautiful</b>.</s>　→ 修飾動詞要副詞：beautifully</p><p class="row"><b>✗ </b><s>We need to make a <b>decide</b>.</s>　→ a 後面要名詞：decision</p></div><div class="card o"><h3>判斷位置的口訣</h3><div class="sub">Position Check</div><p class="row"><b>a / the / my ＋ ___ </b>→ 名詞（或形容詞＋名詞）</p><p class="row"><b>be 動詞 ＋ ___ </b>→ 形容詞（或名詞）</p><p class="row"><b>動詞 ＋ ___ </b>→ 副詞（修飾動作）</p><p class="row"><b>to ＋ ___ </b>→ 原形動詞</p><div class="ex o"><div class="en">He answered the question <b>correctly</b>. <button class="sentence-btn" type="button" data-say="He answered the question correctly." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 修飾 answered，用副詞</div></div></div></div></section>
+<section class="s paper"><h2>示範：用構詞猜生字</h2><div class="card"><div class="ex"><div class="en">The government plans to <b>reconstruct</b> the old bridge, which has become <b>unsafe</b> after the earthquake.<button class="sentence-btn" type="button" data-say="The government plans to reconstruct the old bridge, which has become unsafe after the earthquake." aria-label="播放這個句子">🔊</button></div></div></div><div class="two"><div><p class="lead">拆字</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">reconstruct</span><button class="rv" type="button">看答案</button><span class="ans" hidden>re（再）＋construct（建造）→ 重建</span></div><div class="qa"><span class="n">2</span><span class="q">unsafe</span><button class="rv" type="button">看答案</button><span class="ans" hidden>un（不）＋safe（安全）→ 不安全的</span></div></div></div><div><p class="lead">整句意思</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">主幹是？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>The government plans to reconstruct the old bridge.</span></div><div class="qa"><span class="n">2</span><span class="q">中文？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>政府計畫重建那座在地震後變得不安全的舊橋。</span></div></div></div></div></section>
+<section class="s paper"><h2>學生最常錯的 5 句</h2><div class="top5"><div class="t5"><span class="rank">1</span><div><div class="en"><span class="bad">I am very interesting in music.</span> → <span class="good">I am very interested in music.</span></div><div class="why">人「感到」有興趣用 -ed：interested。</div></div></div><div class="t5"><span class="rank">2</span><div><div class="en"><span class="bad">Thank you for your kind.</span> → <span class="good">Thank you for your kindness.</span></div><div class="why">your 後面要名詞：kindness。</div></div></div><div class="t5"><span class="rank">3</span><div><div class="en"><span class="bad">He drives very careful.</span> → <span class="good">He drives very carefully.</span></div><div class="why">修飾動詞 drives 要用副詞。</div></div></div><div class="t5"><span class="rank">4</span><div><div class="en"><span class="bad">This is an unpossible task.</span> → <span class="good">This is an impossible task.</span></div><div class="why">possible 的否定是 impossible。</div></div></div><div class="t5"><span class="rank">5</span><div><div class="en"><span class="bad">She is a famous science.</span> → <span class="good">She is a famous scientist.</span></div><div class="why">指「人」要用 scientist；science 是科學。</div></div></div></div></section>
+<section class="s paper"><h2>快問快答 8 題：選對詞性</h2><div class="qas"><div class="qa"><span class="n">1</span><span class="q">Please be ____. (care / careful)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>careful</span></div><div class="qa"><span class="n">2</span><span class="q">His ____ surprised everyone. (decide / decision)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>decision</span></div><div class="qa"><span class="n">3</span><span class="q">She speaks English ____. (fluent / fluently)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>fluently</span></div><div class="qa"><span class="n">4</span><span class="q">The movie was a big ____. (succeed / success)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>success</span></div><div class="qa"><span class="n">5</span><span class="q">This chair is very ____. (comfort / comfortable)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>comfortable</span></div><div class="qa"><span class="n">6</span><span class="q">Can you ____ this word? (explain / explanation)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>explain</span></div><div class="qa"><span class="n">7</span><span class="q">I ____ with you. (disagree / unagree)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>disagree</span></div><div class="qa"><span class="n">8</span><span class="q">Smoking is ____ to your health. (harm / harmful)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>harmful</span></div></div></section>
+<section class="s paper"><h2>挑錯練習與拆字練習</h2><div class="two"><div><p class="lead">挑錯：每句有一個錯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">The test was very difficulty.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>difficulty → difficult</span></div><div class="qa"><span class="n">2</span><span class="q">We should protect the environmental.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>environmental → environment</span></div><div class="qa"><span class="n">3</span><span class="q">He answered the question correct.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>correct → correctly</span></div></div></div><div><p class="lead">拆字：猜意思</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">misunderstand</span><button class="rv" type="button">看答案</button><span class="ans" hidden>mis（錯）＋understand → 誤解</span></div><div class="qa"><span class="n">2</span><span class="q">international</span><button class="rv" type="button">看答案</button><span class="ans" hidden>inter（之間）＋national → 國際的</span></div><div class="qa"><span class="n">3</span><span class="q">transportation</span><button class="rv" type="button">看答案</button><span class="ans" hidden>trans（越過）＋port（運）＋ation → 交通運輸</span></div></div></div></div></section>
+<section class="s paper"><h2>口說：用不同詞性介紹自己</h2><p class="lead">先按 🔊 聽，再跟著念；然後換成自己的內容。</p><div class="two"><div><div class="ex g"><div class="en">I am a <b>creative</b> person, and I enjoy <b>creating</b> videos. <button class="sentence-btn" type="button" data-say="I am a creative person, and I enjoy creating videos." aria-label="播放這個句子">🔊</button></div><div class="zh">→ creative 形容詞、creating 動名詞</div></div><div class="ex g"><div class="en">My biggest <b>weakness</b> is that I am sometimes <b>careless</b>. <button class="sentence-btn" type="button" data-say="My biggest weakness is that I am sometimes careless." aria-label="播放這個句子">🔊</button></div><div class="zh">→ weakness 名詞、careless 形容詞</div></div><div class="ex g"><div class="en">I want to become a <b>scientist</b> because I love <b>science</b>. <button class="sentence-btn" type="button" data-say="I want to become a scientist because I love science." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 人和學科</div></div></div><div><div class="ex o"><div class="en">I try to speak English <b>confidently</b> in class. <button class="sentence-btn" type="button" data-say="I try to speak English confidently in class." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 副詞修飾 speak</div></div><div class="ex o"><div class="en"><b>Success</b> comes from hard work, not luck. <button class="sentence-btn" type="button" data-say="Success comes from hard work, not luck." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 名詞當主詞</div></div></div></div></section>
+<section class="s paper"><h2>重點整理與測驗說明</h2><div class="two"><div><table class="t"><thead><tr><th>部分</th><th>功能</th><th>例子</th></tr></thead><tbody><tr><td>字首</td><td>改變意思</td><td>un-、dis-、re-、pre-、mis-、inter-</td></tr><tr><td>字根</td><td>核心意思</td><td>vis（看）、dict（說）、port（帶）、struct（建）</td></tr><tr><td>字尾</td><td>決定詞性</td><td>-tion 名詞、-ize 動詞、-ful 形容詞、-ly 副詞</td></tr></tbody></table><div class="note">考詞彙題時：先看空格要什麼詞性，再看字首字根猜意思。</div></div><div><div class="card o"><h3>本週測驗：64 題</h3><p class="row"><b>題型：</b>文法 20．閱讀 10．克漏字 4．單字 10．聽力 15．口說 5</p><ul class="b"><li>文法題考「詞性判斷」「字首否定」「同一家族的字」</li><li>單字題都可以用拆字的方法猜</li></ul></div><div class="card g"><h3>回家作業</h3><ol class="b"><li>找 5 個有 un-、dis-、re- 的字，寫出意思。</li><li>選一個字根（vis、dict、port），寫出 3 個同家族的字。</li><li>用 creative、confident、success 各造一個句子。</li></ol></div></div></div></section>
+  </div>
+  <button class="arrow-btn next" id="nextBtn" aria-label="下一頁">›</button>
+</div>
+<footer>
+  <div class="counter" id="counter">1 / 1</div>
+  <div class="dots" id="dots"></div>
+</footer>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll('.s'));
+const counter = document.getElementById('counter'), dotsWrap = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+let current = 0, curAudio = null;
+const speechSupported = typeof window.speechSynthesis !== 'undefined';
+let cachedVoices = [];
+function refreshVoices(){ if(speechSupported) cachedVoices = window.speechSynthesis.getVoices(); }
+if(speechSupported){ refreshVoices(); window.speechSynthesis.onvoiceschanged = refreshVoices; }
+function pickVoice(){
+  const en = cachedVoices.filter(v => v.lang && v.lang.startsWith('en'));
+  const rank = v => (/natural|neural|online|google/i.test(v.name) ? 4 : 0) + (v.lang === 'en-US' ? 1 : 0);
+  return en.sort((a, b) => rank(b) - rank(a))[0] || null;
+}
+function stopAll(){
+  if(speechSupported) window.speechSynthesis.cancel();
+  if(curAudio){ curAudio.pause(); curAudio = null; }
+  document.querySelectorAll('.sentence-btn').forEach(b => b.classList.remove('playing'));
+}
+function speakTTS(text, btn){
+  if(!speechSupported){ return; }
+  if(!cachedVoices.length) refreshVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.82;
+  const v = pickVoice(); if(v) u.voice = v;
+  btn.classList.add('playing');
+  u.onend = u.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(u);
+}
+function play(btn){
+  stopAll();
+  const all = Array.prototype.slice.call(document.querySelectorAll('.sentence-btn'));
+  const idx = all.indexOf(btn) + 1;
+  const a = new Audio('audio/slide-' + (idx < 10 ? '0' : '') + idx + '.mp3');
+  let fell = false;
+  const fb = () => { if(fell) return; fell = true; speakTTS(btn.getAttribute('data-say'), btn); };
+  a.addEventListener('error', fb);
+  a.addEventListener('ended', () => btn.classList.remove('playing'));
+  btn.classList.add('playing');
+  const p = a.play();
+  if(p && p.catch) p.catch(e => { if(!(e && e.name === 'AbortError')) fb(); });
+  curAudio = a;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sentence-btn');
+  if(b){ e.stopPropagation(); play(b); return; }
+  const r = e.target.closest('.rv');
+  if(r){ const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? '看答案' : '收起'; }
+});
+function render(){
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+  prevBtn.disabled = current === 0; nextBtn.disabled = current === slides.length - 1;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  stopAll();
+  window.scrollTo(0, 0);
+  try{ history.replaceState(null, '', '#' + (current + 1)); }catch(e){}
+}
+function goTo(i){ if(i < 0 || i >= slides.length) return; current = i; render(); }
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+document.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') goTo(current - 1); if(e.key === 'ArrowRight') goTo(current + 1); });
+let tx = null;
+document.querySelector('.stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+document.querySelector('.stage').addEventListener('touchend', e => {
+  if(tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if(dx > 60) goTo(current - 1); if(dx < -60) goTo(current + 1); tx = null;
+});
+slides.forEach((_, i) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 頁'); b.addEventListener('click', () => goTo(i)); dotsWrap.appendChild(b); });
+const start = parseInt((location.hash || '').replace('#', ''), 10);
+current = isNaN(start) ? 0 : Math.max(0, Math.min(slides.length - 1, start - 1));
+render();
+</script>
+<script src="/dict/dict.js?v=20261118a" defer></script>
+</body>
+</html>
