@@ -45,6 +45,27 @@ def build_slides(uid, zh_title, sections, out_dir):
     return [html.unescape(m) for m in re.findall(r'class="sentence-btn" type="button" data-say="([^"]*)"', body)]
 
 
+def build_pretest(title, sub, data_file, out_dir):
+    """只有文法題的短測驗（銜接前測）：用 course2/pretest/quiz.html 當範本。"""
+    t = open(os.path.join(ROOT, 'course2', 'pretest', 'quiz.html'), encoding='utf-8').read()
+
+    def rep(old, new):
+        nonlocal t
+        assert t.count(old) == 1, (old, t.count(old))
+        t = t.replace(old, new)
+    rep('<title>英文測驗系統｜第二期先修前測：先修前測與結業檢測</title>', '<title>英文測驗系統｜第三期銜接前測：%s</title>' % title)
+    rep('<div class="eyebrow">Course II · Pre-test · Test System</div>', '<div class="eyebrow">Course III · Pre-test · Test System</div>')
+    rep('<h1 class="board-title" id="mainTitle">先修前測與結業檢測</h1>', '<h1 class="board-title" id="mainTitle">%s</h1>' % title)
+    rep('const WEEK_LABEL = "II Pretest";', 'const WEEK_LABEL = "III Pretest";')
+    rep('const rnd = mulberry32(20261003);', 'const rnd = mulberry32(20263099);')
+    t = t.replace('先修前測與結業檢測', title)
+    a = t.index('const GRAMMAR_QUESTIONS = [')
+    b = t.index('// ---- 選項重新排列')
+    t = t[:a] + open(os.path.join(GEN, data_file), encoding='utf-8').read().strip() + '\n\n' + t[b:]
+    os.makedirs(out_dir, exist_ok=True)
+    open(os.path.join(out_dir, 'quiz.html'), 'w', encoding='utf-8', newline='\n').write(t)
+
+
 def build_quiz(uid, title, data_file, out_dir, review=False, seed=None):
     zh_l, en_l, wk = label_of(uid)
     t = open(os.path.join(ROOT, 'course2', 'w14', 'quiz.html'), encoding='utf-8').read()
