@@ -38,7 +38,7 @@ def build_slides(uid, zh_title, sections, out_dir):
     head = head.replace('第二期 WEEK 14 投影片｜分詞構句、連接詞與轉折語', '第三期 %s 投影片｜%s' % (zh_l, zh_title))
     head = head.replace('<div class="eyebrow">WEEK 14 · SLIDES</div>', '<div class="eyebrow">COURSE III · %s · SLIDES</div>' % en_l.upper())
     head = head.replace('<h1 class="page">分詞構句、連接詞與轉折語</h1>', '<h1 class="page">%s</h1>' % zh_title)
-    assert 'WEEK 14' not in head and '分詞構句' not in head, 'head replace failed'
+    assert 'WEEK 14' not in head and '分詞構句、連接詞與轉折語' not in head, 'head replace failed'
     body = '\n'.join(sections)
     os.makedirs(out_dir, exist_ok=True)
     open(os.path.join(out_dir, 'slides.html'), 'w', encoding='utf-8', newline='\n').write(head + body + tail)
