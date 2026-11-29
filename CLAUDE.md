@@ -71,7 +71,10 @@
 - 產生程式 `tools/course3_gen/`：`c3.py`（借用 `tools/course2_gen/sl.py` 投影片小工具、`course2/w14/quiz.html` 範本，換成第三期字樣；`build_pretest()` 用 `course2/pretest` 範本）、`build3.py pre1 w01 …`（產生頁面→錄音→放大→合併 all.mp3，要設 `KOKORO_DIR`；`--quiz-only` 只重做測驗，**不要用一般模式重做已合併音檔的投影片以外的東西**——一般模式會刪掉 audio 重錄）。每單元資料：`<id>_slides.py`（`T` 標題、`S` 投影片清單，第一頁用 `title3()`）＋`<id>_data.js`。試算表 label `III Pre 1`、`III Week N`、`III Pretest`。
 - **家裡電腦 Kokoro 模型**在 `H:\githubdata\daily_life_listening\tools\models`（`$env:KOKORO_DIR` 指到那裡）。
 - 已做（2026-11-29 家裡電腦）：**先修 1 長句拆解**（16 頁投影片、34 句語音）、**先修 2 構詞入門**（15 頁、23 句）、**銜接前測**（第二期重點 15 題文法）。在 127.0.0.1（沒登入）檢查過：題數、選項不重複、看圖照片載入、5 題口說範例都通過 `analyzeSpeaking` 檢查、投影片沒有超出版面。**沒有逐題作答整份測驗**。
-- 下一步：第 1 週「完成式被動與完成式不定詞、分詞」起，照目錄順序做；複習週（5、10、15、20、25、30）只有測驗（`build3.py` 沒有 `_slides.py` 時要有 `<id>_meta.py` 的 `T`）。
+- **第 1 週 完成式被動與完成式不定詞、分詞**（2026-11-29）：16 頁投影片、36 句語音；測驗在 127.0.0.1（沒登入）用正確答案作答：文法 20/20、閱讀 10/10、克漏字 4/4、聽力 15/15（單字、口說沒跑），成績沒有回傳。新口說檢查放在 `tools/course3_gen/checks3.js`（`perfpass` 完成被動、`perfinf` to have p.p.、`havingpp` having p.p.），`c3.build_quiz` 會自動接在第二期 checks.js 後面（先修 1、2 產生時還沒有這個檔，不影響）。
+- 自動作答方法：測驗頁 `#quizCard` 的 `Q n / N` 對到資料陣列第 n-1 題，點 `.option-btn`（聽力題選項沒有文字，用 `data-i` = `q.answer`）→ `#nextBtn`（送出成績）→ `#nextBtn`（下一題）；一次跑完會超過工具 45 秒，用 `(async()=>{…})()` 背景跑、再另外讀結果。
+- 投影片標題頁的兩個圓圈文字要短（2～5 個字），太長會重疊（第 1 週原本寫 have been p.p. 重疊，已改）。
+- 下一步：第 2 週「假設語氣進階：should 省略、were to、but for」起，照目錄順序做；複習週（5、10、15、20、25、30）只有測驗（`build3.py` 沒有 `_slides.py` 時要有 `<id>_meta.py` 的 `T`）。
 
 ## 第二期的頁面格式（做新週次時照這個做）
 

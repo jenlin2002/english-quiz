@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三期 第 1 週 投影片｜完成式被動與完成式不定詞、分詞</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&family=Lato:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk-bg:#1B3A2F; --paper:#F7F3E8; --paper-2:#EFE9D8; --chalk-yellow:#E8B94A; --chalk-red:#D97A6C;
+  --chalk-green:#7FB69A; --ink:#2B2B2B; --ink-soft:#5B5B52; --line:#D8D0BA; --deep:#1F5E43; --orange:#B5651D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chalk-bg);font-family:'Noto Sans TC',sans-serif;color:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2A4A3C;flex-wrap:wrap;gap:10px}
+.title-block{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--chalk-yellow);font-weight:700}
+h1.page{font-family:'Kalam',cursive;font-size:18px;color:var(--paper)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.home-link{font-size:13px;color:var(--chalk-green);text-decoration:none;padding:8px 14px;border:1px solid #2A4A3C;border-radius:20px;transition:border-color .15s}
+.home-link:hover{border-color:var(--chalk-green)}
+.quiz-link{font-size:13px;color:var(--chalk-bg);background:var(--chalk-yellow);text-decoration:none;padding:8px 16px;border-radius:20px;font-weight:700;transition:opacity .15s}
+.quiz-link:hover{opacity:.85}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;overflow:hidden}
+.slide-frame{--u:1cqw;container-type:inline-size;max-width:100%;max-height:100%;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4);position:relative}
+.s{position:absolute;inset:0;display:none;padding:calc(var(--u)*3.2) calc(var(--u)*4.6);font-size:calc(var(--u)*1.55);line-height:1.55;overflow:hidden;color:var(--ink)}
+.s.active{display:block}
+.s.paper{background:var(--paper)}
+.s.dark{background:var(--chalk-bg);color:var(--paper)}
+.s h2{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*3);color:var(--ink);margin-bottom:calc(var(--u)*1.6)}
+.title{flex-direction:column;justify-content:center}
+.title.active{display:flex}
+.title .week{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.2em;color:var(--chalk-yellow);font-size:calc(var(--u)*1.3);margin-bottom:calc(var(--u)*1.6)}
+.title h1.big{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*6.2);line-height:1.2;color:var(--paper)}
+.title .en-sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*2);color:#9AA89C;margin-top:calc(var(--u)*1.2)}
+.venn{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*-4);width:calc(var(--u)*34);height:calc(var(--u)*20)}
+.venn span{position:absolute;top:0;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*1.5)}
+.venn .c1{left:0;background:rgba(127,182,154,.28);color:var(--chalk-green)}
+.venn .c2{left:calc(var(--u)*12);background:rgba(232,185,74,.25);color:var(--chalk-yellow)}
+.cards{display:grid;gap:calc(var(--u)*1.6)}
+.cards.n1{grid-template-columns:1fr}.cards.n2{grid-template-columns:1fr 1fr}.cards.n3{grid-template-columns:1fr 1fr 1fr}.cards.n4{grid-template-columns:1fr 1fr}
+.card{background:var(--paper-2);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.7) calc(var(--u)*2);min-width:0}
+.card h3{font-family:'Noto Serif TC',serif;font-size:calc(var(--u)*2.2);color:var(--deep);margin-bottom:calc(var(--u)*.2)}
+.card.o h3{color:var(--orange)}
+.card .sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-bottom:calc(var(--u)*.9)}
+.card .row{margin-bottom:calc(var(--u)*.5);font-size:calc(var(--u)*1.4)}
+.card .row b{display:block;font-size:calc(var(--u)*1.35);color:var(--ink)}
+.ex{background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.9) calc(var(--u)*1.3);margin-top:calc(var(--u)*.9)}
+.ex .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.ex .en b{color:var(--deep)}
+.ex .en i{color:var(--orange);font-style:normal;font-weight:700}
+.ex.o .en b{color:var(--orange)}
+.ex .zh{font-style:italic;font-size:calc(var(--u)*1.3);color:var(--ink-soft);margin-top:calc(var(--u)*.2)}
+.sentence-btn{display:inline-flex;vertical-align:middle;margin-left:calc(var(--u)*.6);width:max(22px,calc(var(--u)*2.1));height:max(22px,calc(var(--u)*2.1));border-radius:50%;border:1.5px solid var(--chalk-yellow);background:rgba(27,58,47,.9);color:var(--chalk-yellow);font-size:max(10px,calc(var(--u)*.95));cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s,background .15s}
+.sentence-btn:hover{transform:scale(1.12);background:var(--chalk-yellow);color:var(--chalk-bg)}
+.sentence-btn.playing{background:var(--chalk-yellow);color:var(--chalk-bg);animation:pulse .9s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.25)}50%{box-shadow:0 2px 16px rgba(232,185,74,.85)}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.6);margin-bottom:calc(var(--u)*1.4)}
+.chip{background:var(--deep);color:var(--paper);border-radius:999px;padding:calc(var(--u)*.4) calc(var(--u)*1.4);font-weight:700;font-size:calc(var(--u)*1.5)}
+.arrow{color:var(--ink-soft)}
+.note{background:var(--paper-2);border-left:calc(var(--u)*.35) solid var(--chalk-yellow);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*1.6);margin-top:calc(var(--u)*1.3);font-size:calc(var(--u)*1.45)}
+table.t{width:100%;border-collapse:collapse;font-size:calc(var(--u)*1.45);background:#fff;border-radius:calc(var(--u)*.8);overflow:hidden}
+table.t th{background:var(--deep);color:var(--paper);text-align:left;padding:calc(var(--u)*.8) calc(var(--u)*1.2);font-family:'Noto Sans TC';font-size:calc(var(--u)*1.3)}
+table.t td{padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-bottom:1px solid var(--line);vertical-align:top}
+.qas{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7) calc(var(--u)*2)}
+.qa{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);align-items:center;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-size:calc(var(--u)*1.45)}
+.qa .n{font-family:'Space Mono',monospace;color:var(--orange);font-weight:700}
+.qa .q{flex:1 1 55%;min-width:0}
+.rv{font:inherit;font-weight:700;font-size:calc(var(--u)*1.2);border:1px solid var(--deep);background:transparent;color:var(--deep);border-radius:999px;padding:calc(var(--u)*.2) calc(var(--u)*1);cursor:pointer}
+.rv:hover{background:var(--deep);color:var(--paper)}
+.ans{color:var(--deep);font-weight:700;flex-basis:100%;padding-left:calc(var(--u)*2)}
+.top5{display:grid;gap:calc(var(--u)*.8)}
+.t5{display:flex;gap:calc(var(--u)*1.2);align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.8) calc(var(--u)*1.3)}
+.t5 .rank{font-family:'Space Mono',monospace;font-weight:700;font-size:calc(var(--u)*2.2);color:var(--orange);line-height:1}
+.t5 .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.t5 .why{font-size:calc(var(--u)*1.3);color:var(--ink-soft)}
+.bad{color:#9C3B2C;text-decoration:line-through}
+.good{color:var(--deep);font-weight:700}
+.tight .card{padding:calc(var(--u)*1) calc(var(--u)*1.5)}
+.tight .card h3{font-size:calc(var(--u)*1.9)}
+.tight .ex{margin-top:calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*1)}
+.tight .ex .en{font-size:calc(var(--u)*1.5)}
+.tight .ex .zh{font-size:calc(var(--u)*1.2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.lead{font-size:calc(var(--u)*1.5);color:var(--ink-soft);margin:calc(var(--u)*-.8) 0 calc(var(--u)*1.2)}
+ul.b{margin-left:calc(var(--u)*1.8)}ul.b li{margin-bottom:calc(var(--u)*.4)}
+.wc{border-bottom:.2em solid var(--wc);padding:0 .08em;white-space:nowrap}
+.wc sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--wc);margin-left:.15em;font-weight:700}
+.wc.n{--wc:#1d6fa5}.wc.pr{--wc:#7a4bb0}.wc.v{--wc:#c0392b}.wc.aj{--wc:#1f7a4d}.wc.av{--wc:#b5651d}.wc.pp{--wc:#12847c}.wc.cj{--wc:#b03a76}.wc.it{--wc:#7d7d12}
+.sg{border-bottom:.2em solid var(--sg);padding:0 .08em}
+.sg sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--sg);margin-left:.15em;font-weight:700}
+.sg.S{--sg:#1f7a4d}.sg.V{--sg:#c0392b}.sg.O{--sg:#b5651d}.sg.C{--sg:#1d6fa5}.sg.IO{--sg:#c98a2b}.sg.DO{--sg:#a0521a}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5) calc(var(--u)*1.2);font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-top:calc(var(--u)*1)}
+.hl{border-bottom:.28em solid rgba(232,185,74,.8)}
+
+.hl2{border-bottom:.28em solid rgba(127,182,154,.9)}
+.arrow-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:var(--paper);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;z-index:6}
+.arrow-btn:hover{background:rgba(0,0,0,.7)}
+.arrow-btn:disabled{opacity:.25;cursor:default}
+.arrow-btn.prev{left:24px}.arrow-btn.next{right:24px}
+footer{padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #2A4A3C}
+.counter{font-family:'Space Mono',monospace;font-size:14px;color:var(--chalk-green);min-width:70px;text-align:center}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.dot{width:8px;height:8px;border-radius:50%;background:#3A5648;cursor:pointer;border:none;padding:0;transition:background .15s,transform .15s}
+.dot.active{background:var(--chalk-yellow);transform:scale(1.3)}
+@media (max-width:760px){
+  .arrow-btn{width:38px;height:38px;font-size:16px}.arrow-btn.prev{left:8px}.arrow-btn.next{right:8px}
+  h1.page{font-size:14px}footer{flex-wrap:wrap}
+  .stage{align-items:flex-start;overflow:auto;padding:10px}
+  .slide-frame{--u:2.7vw;aspect-ratio:auto;height:auto;min-height:calc(100vh - 200px);overflow:visible;container-type:normal}
+  .s{position:relative;inset:auto;min-height:calc(100vh - 200px);padding:18px 16px 60px;overflow:visible;font-size:15px}
+  .s h2{font-size:24px}.title h1.big{font-size:34px}.title .en-sub{font-size:16px}.title .week{font-size:12px}
+  .card h3{font-size:19px}.card .sub{font-size:13px}.card .row,.card .row b{font-size:14px}
+  .ex .en{font-size:16px}.ex .zh{font-size:13px}.chip{font-size:14px}.note,table.t,.qa{font-size:14px}table.t th{font-size:13px}
+  .t5 .en{font-size:16px}.t5 .why{font-size:13px}.t5 .rank{font-size:22px}.lead{font-size:14px}.rv{font-size:12px}
+  .cards.n2,.cards.n3,.cards.n4,.two,.qas{grid-template-columns:1fr}
+  .venn{display:none}.arrow-btn{position:fixed}
+  .sentence-btn{width:26px;height:26px;font-size:12px}
+}
+.tl{display:block;width:100%;height:auto;margin:calc(var(--u)*.6) 0 calc(var(--u)*.2)}
+.tl .ax{stroke:var(--ink-soft);stroke-width:2}
+.tl .axh{fill:var(--ink-soft)}
+.tl .nowl{stroke:var(--orange);stroke-width:2;stroke-dasharray:4 3}
+.tl text{font-family:'Noto Sans TC',sans-serif;font-size:11.5px;fill:var(--ink)}
+.tl .mut{fill:var(--ink-soft)}
+.tl .nowt{fill:var(--orange);font-weight:700}
+.tl .dc{fill:var(--orange)} .tl .dp{fill:var(--deep)} .tl .dq{fill:#7a4bb0}
+.tl .tc{fill:var(--orange);font-weight:700} .tl .tp{fill:var(--deep);font-weight:700} .tl .tq{fill:#7a4bb0;font-weight:700}
+.tl .arc{fill:none;stroke:var(--orange);stroke-width:2.5}
+.tl .arcq{fill:none;stroke:#7a4bb0;stroke-width:2.5}
+.tl .arh{fill:var(--orange)} .tl .arhq{fill:#7a4bb0}
+.tl .bc{fill:var(--orange)} .tl .bp{fill:var(--deep)}
+.tl .cap{stroke:var(--deep);stroke-width:3}
+.tl .dash{stroke:var(--orange);stroke-width:3;stroke-dasharray:3 4}
+.tl .dead{stroke:var(--deep);stroke-width:2.5}
+.tl .ck{fill:none;stroke:var(--deep);stroke-width:3}
+</style>
+<style>/* arrow-visible 2026-11-22 */
+.arrow-btn{z-index:6;background:rgba(247,243,232,.92);color:#1B3A2F;box-shadow:0 2px 10px rgba(0,0,0,.45);font-weight:900}
+.arrow-btn:hover{background:#E8B94A;color:#1B3A2F}
+.arrow-btn:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <div class="eyebrow">COURSE III · WEEK 1 · SLIDES</div>
+    <h1 class="page">完成式被動與完成式不定詞、分詞</h1>
+  </div>
+  <div class="nav-actions">
+    <a class="home-link" href="../index.html">🏠 回總目錄</a>
+    <a class="quiz-link" href="quiz.html">📝 前往測驗</a>
+  </div>
+</header>
+<div class="stage">
+  <button class="arrow-btn prev" id="prevBtn" aria-label="上一頁">‹</button>
+  <div class="slide-frame">
+<section class="s dark title"><div class="week">WEEK 1 · COURSE III</div><h1 class="big">完成式被動與完成式不定詞、分詞</h1><div class="en-sub">Perfect Passives, Perfect Infinitives and Perfect Participles</div><div class="venn"><span class="c1">完成被動</span><span class="c2">完成不定詞</span></div></section>
+<section class="s paper"><h2>本週目標與暖身</h2><div class="cards n2"><div class="card g"><h3>本週目標</h3><ul class="b"><li>把「完成式」和「被動」合在一起：has been done、had been done、will have been done</li><li>用完成式不定詞 to have p.p. 表示「比主要動詞更早」的事</li><li>用完成式分詞／動名詞 having p.p. 表示「先做完」或「做過」</li><li>在學測、英檢中高級的長句裡認出這些形式，判斷時間先後</li></ul></div><div class="card o"><h3>暖身：這件事是「被做」還是「主動做」？</h3><div class="qas"><div class="qa"><span class="n">1</span><span class="q">The bridge has ___ (repair) twice this year.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>been repaired（橋是被修）</span></div><div class="qa"><span class="n">2</span><span class="q">She seems ___ (finish) her homework already.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>to have finished（比 seems 更早）</span></div><div class="qa"><span class="n">3</span><span class="q">___ (eat) dinner, we went for a walk.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Having eaten（先吃完才散步）</span></div></div></div></div></section>
+<section class="s paper"><h2>回收：第二期學過的完成式與被動</h2><p class="lead">這週的形式，其實就是兩個舊東西合起來。</p><div class="cards n2"><div class="card g"><h3>完成式（have＋p.p.）</h3><div class="ex g"><div class="en">I <b>have finished</b> the report. <button class="sentence-btn" data-src="audio/all.mp3#t=0.00,1.70" type="button" data-say="I have finished the report." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 現在完成：已經做完</div></div><div class="ex g"><div class="en">The movie <b>had started</b> before we arrived. <button class="sentence-btn" data-src="audio/all.mp3#t=2.15,4.56" type="button" data-say="The movie had started before we arrived." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 過去完成：比過去更早</div></div></div><div class="card o"><h3>被動（be＋p.p.）</h3><div class="ex g"><div class="en">The report <b>is written</b> in English. <button class="sentence-btn" data-src="audio/all.mp3#t=5.01,7.06" type="button" data-say="The report is written in English." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 現在式被動</div></div><div class="ex o"><div class="en">The window <b>was broken</b> last night. <button class="sentence-btn" data-src="audio/all.mp3#t=7.51,9.60" type="button" data-say="The window was broken last night." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 過去式被動</div></div></div></div></section>
+<section class="s paper"><h2>完成式被動：have／has／had been＋p.p.</h2><table class="t"><thead><tr><th>時態</th><th>公式</th><th>例句</th></tr></thead><tbody><tr><td>現在完成被動</td><td>have／has been＋p.p.</td><td><div>The road <b>has been closed</b> since Monday. <button class="sentence-btn" data-src="audio/all.mp3#t=10.05,12.29" type="button" data-say="The road has been closed since Monday." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（這條路從星期一起就封閉了）</span></div></td></tr><tr><td>過去完成被動</td><td>had been＋p.p.</td><td><div>The tickets <b>had been sold out</b> before we got there. <button class="sentence-btn" data-src="audio/all.mp3#t=12.74,15.69" type="button" data-say="The tickets had been sold out before we got there." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我們到之前票就賣完了）</span></div></td></tr><tr><td>未來完成被動</td><td>will have been＋p.p.</td><td><div>The bridge <b>will have been rebuilt</b> by next year. <button class="sentence-btn" data-src="audio/all.mp3#t=16.14,18.78" type="button" data-say="The bridge will have been rebuilt by next year." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（到明年這座橋將已重建完成）</span></div></td></tr><tr><td>助動詞＋完成被動</td><td>should／must have been＋p.p.</td><td><div>The mistake <b>should have been noticed</b> earlier. <button class="sentence-btn" data-src="audio/all.mp3#t=19.23,21.49" type="button" data-say="The mistake should have been noticed earlier." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（這個錯誤應該早點被發現）</span></div></td></tr></tbody></table><div class="note">口訣：完成式的 have＋被動的 be → have been＋p.p.。been 後面一定是過去分詞。</div></section>
+<section class="s paper"><h2>對比：have been doing vs have been done</h2><div class="cards n2"><div class="card g"><h3>主動進行（have been V-ing）</h3><div class="sub">Perfect Progressive</div><div class="ex g"><div class="en">The workers <b>have been repairing</b> the road all week. <button class="sentence-btn" data-src="audio/all.mp3#t=21.94,24.80" type="button" data-say="The workers have been repairing the road all week." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 工人一直在修路（主動、持續）</div></div><div class="ex g"><div class="en">She <b>has been writing</b> the novel for two years. <button class="sentence-btn" data-src="audio/all.mp3#t=25.25,27.86" type="button" data-say="She has been writing the novel for two years." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 她一直在寫小說</div></div></div><div class="card o"><h3>被動完成（have been p.p.）</h3><div class="sub">Perfect Passive</div><div class="ex o"><div class="en">The road <b>has been repaired</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=28.31,30.01" type="button" data-say="The road has been repaired." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 路已經被修好了（被動、完成）</div></div><div class="ex o"><div class="en">The novel <b>has been translated</b> into ten languages. <button class="sentence-btn" data-src="audio/all.mp3#t=30.46,33.58" type="button" data-say="The novel has been translated into ten languages." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 小說已被譯成十種語言</div></div><div class="note">看主詞：人做動作 → V-ing；東西被處理 → p.p.</div></div></div></section>
+<section class="s paper"><h2>完成式不定詞：to have＋p.p.</h2><table class="t"><thead><tr><th>用法</th><th>說明</th><th>例句</th></tr></thead><tbody><tr><td>seem／appear</td><td>現在看起來，過去已經發生</td><td><div>He <b>seems to have lost</b> his keys. <button class="sentence-btn" data-src="audio/all.mp3#t=34.03,36.04" type="button" data-say="He seems to have lost his keys." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他似乎把鑰匙弄丟了）</span></div></td></tr><tr><td>be said／believed</td><td>據說過去…</td><td><div>The castle <b>is said to have been built</b> in 1600. <button class="sentence-btn" data-src="audio/all.mp3#t=36.49,40.16" type="button" data-say="The castle is said to have been built in 1600." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（據說這座城堡建於 1600 年）</span></div></td></tr><tr><td>would like</td><td>當初本來想…（但沒做到）</td><td><div>I <b>would like to have seen</b> the show. <button class="sentence-btn" data-src="audio/all.mp3#t=40.61,42.51" type="button" data-say="I would like to have seen the show." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我本來很想去看那場表演）</span></div></td></tr><tr><td>be lucky／sorry</td><td>對已經發生的事的感覺</td><td><div>I am <b>lucky to have met</b> such a good teacher. <button class="sentence-btn" data-src="audio/all.mp3#t=42.96,45.58" type="button" data-say="I am lucky to have met such a good teacher." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我很幸運遇到這麼好的老師）</span></div></td></tr></tbody></table><div class="note">to V 和主要動詞「同時」；to have p.p. 比主要動詞「更早」。</div></section>
+<section class="s paper"><h2>對比：to V vs to have p.p.</h2><div class="cards n2"><div class="card g"><h3>同時：to V</h3><div class="sub">Same Time</div><div class="ex g"><div class="en">He seems <b>to be</b> busy. <button class="sentence-btn" data-src="audio/all.mp3#t=46.03,47.65" type="button" data-say="He seems to be busy." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 現在看起來，現在很忙</div></div><div class="ex g"><div class="en">She is said <b>to live</b> in Paris. <button class="sentence-btn" data-src="audio/all.mp3#t=48.10,49.96" type="button" data-say="She is said to live in Paris." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 據說她（現在）住在巴黎</div></div></div><div class="card o"><h3>更早：to have p.p.</h3><div class="sub">Earlier Time</div><div class="ex o"><div class="en">He seems <b>to have been</b> busy. <button class="sentence-btn" data-src="audio/all.mp3#t=50.41,52.16" type="button" data-say="He seems to have been busy." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 現在看起來，之前一直很忙</div></div><div class="ex o"><div class="en">She is said <b>to have lived</b> in Paris. <button class="sentence-btn" data-src="audio/all.mp3#t=52.61,54.61" type="button" data-say="She is said to have lived in Paris." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 據說她（以前）住過巴黎</div></div><p class="row"><b>改寫：</b>It seems that he <b>was</b> busy. = He seems <b>to have been</b> busy.</p></div></div></section>
+<section class="s paper"><h2>完成式分詞：Having＋p.p.（分詞構句）</h2><div class="cards n2"><div class="card g"><h3>先做完 A，才做 B</h3><div class="sub">Active</div><div class="ex g"><div class="en"><b>Having finished</b> his homework, he went out to play. <button class="sentence-btn" data-src="audio/all.mp3#t=55.06,58.01" type="button" data-say="Having finished his homework, he went out to play." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 寫完功課後，他出去玩</div></div><div class="ex g"><div class="en"><b>Having lived</b> in Japan for years, she speaks Japanese well. <button class="sentence-btn" data-src="audio/all.mp3#t=58.46,62.26" type="button" data-say="Having lived in Japan for years, she speaks Japanese well." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 因為在日本住了很多年</div></div></div><div class="card o"><h3>被動：Having been＋p.p.（being／having been 常省略）</h3><div class="sub">Passive</div><div class="ex o"><div class="en"><b>Having been told</b> the news, she began to cry. <button class="sentence-btn" data-src="audio/all.mp3#t=62.71,65.63" type="button" data-say="Having been told the news, she began to cry." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 被告知消息後，她哭了起來</div></div><div class="ex o"><div class="en"><b>(Having been) Written</b> in a hurry, the letter had many mistakes. <button class="sentence-btn" data-src="audio/all.mp3#t=66.08,69.79" type="button" data-say="(Having been) Written in a hurry, the letter had many mistakes." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 因為寫得匆忙</div></div><div class="note">主句主詞要和分詞的動作者一致，否則是錯的「懸垂分詞」。</div></div></div></section>
+<section class="s paper"><h2>完成式動名詞：having＋p.p.</h2><table class="t"><thead><tr><th>動詞／片語</th><th>意思</th><th>例句</th></tr></thead><tbody><tr><td>deny</td><td>否認做過</td><td><div>He <b>denied having taken</b> the money. <button class="sentence-btn" data-src="audio/all.mp3#t=70.24,72.36" type="button" data-say="He denied having taken the money." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他否認拿了那筆錢）</span></div></td></tr><tr><td>regret</td><td>後悔做過</td><td><div>I <b>regret having said</b> those words. <button class="sentence-btn" data-src="audio/all.mp3#t=72.81,75.05" type="button" data-say="I regret having said those words." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我後悔說了那些話）</span></div></td></tr><tr><td>admit</td><td>承認做過</td><td><div>She <b>admitted having made</b> a mistake. <button class="sentence-btn" data-src="audio/all.mp3#t=75.50,77.78" type="button" data-say="She admitted having made a mistake." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（她承認犯了錯）</span></div></td></tr><tr><td>be proud of</td><td>以做過…為榮</td><td><div>We are <b>proud of having won</b> the game. <button class="sentence-btn" data-src="audio/all.mp3#t=78.23,80.32" type="button" data-say="We are proud of having won the game." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我們以贏得比賽為榮）</span></div></td></tr><tr><td>被動</td><td>having been＋p.p.</td><td><div>He was angry about <b>having been ignored</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=80.77,83.03" type="button" data-say="He was angry about having been ignored." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他對被忽視感到生氣）</span></div></td></tr></tbody></table><div class="note">口語上 deny taking 也可以；having taken 更清楚表示「之前做過」。</div></section>
+<section class="s paper"><h2>易錯：形式少一塊</h2><div class="cards n2"><div class="card g"><h3>錯在哪裡？</h3><div class="sub">Common Mistakes</div><p class="row"><b>✗ </b><s>The house has built for fifty years.</s>　→ 房子是被建：has <b>been</b> built</p><p class="row"><b>✗ </b><s>He seems to have finish the work.</s>　→ to have 後面要 p.p.：finished</p><p class="row"><b>✗ </b><s>Having finished the homework, the TV was turned on.</s>　→ 電視不會寫功課，主詞要一致</p></div><div class="card o"><h3>檢查三步驟</h3><div class="sub">Check</div><p class="row"><b>1. 找主詞：</b>主詞是「做」還是「被做」？</p><p class="row"><b>2. 看時間：</b>比主要動詞早 → have／having＋p.p.</p><p class="row"><b>3. 數零件：</b>have＋been＋p.p.，一個都不能少</p><div class="ex o"><div class="en">Having finished my homework, <b>I</b> turned on the TV. <button class="sentence-btn" data-src="audio/all.mp3#t=83.48,86.68" type="button" data-say="Having finished my homework, I turned on the TV." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 主詞改成 I 就對了</div></div></div></div></section>
+<section class="s paper"><h2>示範：拆一個學測長句</h2><div class="card"><div class="ex"><div class="en">The ancient temple, which is believed <b>to have been built</b> over 800 years ago, <b>has been carefully restored</b>, and it <b>will have been reopened</b> to visitors by next spring.<button class="sentence-btn" data-src="audio/all.mp3#t=87.13,97.25" type="button" data-say="The ancient temple, which is believed to have been built over 800 years ago, has been carefully restored, and it will have been reopened to visitors by next spring." aria-label="播放這個句子">🔊</button></div></div></div><div class="two"><div><p class="lead">找出三個重點形式</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">to have been built</span><button class="rv" type="button">看答案</button><span class="ans" hidden>完成式被動不定詞：據說「已經被建」，比 believed 更早</span></div><div class="qa"><span class="n">2</span><span class="q">has been carefully restored</span><button class="rv" type="button">看答案</button><span class="ans" hidden>現在完成被動：已經被仔細修復</span></div><div class="qa"><span class="n">3</span><span class="q">will have been reopened</span><button class="rv" type="button">看答案</button><span class="ans" hidden>未來完成被動：到明年春天將已重新開放</span></div></div></div><div><p class="lead">主幹與翻譯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">主幹？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>The ancient temple has been restored, and it will have been reopened.</span></div><div class="qa"><span class="n">2</span><span class="q">中文？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>這座據信建於八百多年前的古廟已經被仔細修復，到明年春天將重新對遊客開放。</span></div></div></div></div></section>
+<section class="s paper"><h2>學生最常錯的 5 句</h2><div class="top5"><div class="t5"><span class="rank">1</span><div><div class="en"><span class="bad">The work has been finish.</span> → <span class="good">The work has been finished.</span></div><div class="why">been 後面一定接過去分詞。</div></div></div><div class="t5"><span class="rank">2</span><div><div class="en"><span class="bad">She seems to have been knew the answer.</span> → <span class="good">She seems to have known the answer.</span></div><div class="why">主動的事用 to have p.p.，不用加 been。</div></div></div><div class="t5"><span class="rank">3</span><div><div class="en"><span class="bad">Having been finished my homework, I went out.</span> → <span class="good">Having finished my homework, I went out.</span></div><div class="why">是我主動寫完功課，不是被動。</div></div></div><div class="t5"><span class="rank">4</span><div><div class="en"><span class="bad">The letter had been wrote before he came.</span> → <span class="good">The letter had been written before he came.</span></div><div class="why">write 的過去分詞是 written。</div></div></div><div class="t5"><span class="rank">5</span><div><div class="en"><span class="bad">He denied to have stolen the bike.</span> → <span class="good">He denied having stolen the bike.</span></div><div class="why">deny 後面接動名詞。</div></div></div></div></section>
+<section class="s paper"><h2>快問快答 8 題</h2><div class="qas"><div class="qa"><span class="n">1</span><span class="q">The results ____ yet. (haven't been announced / haven't announced)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>haven't been announced</span></div><div class="qa"><span class="n">2</span><span class="q">By 2030, the tower ____. (will have been completed / will complete)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>will have been completed</span></div><div class="qa"><span class="n">3</span><span class="q">He appears ____ sick last week. (to be / to have been)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>to have been</span></div><div class="qa"><span class="n">4</span><span class="q">____ the movie before, I didn't want to see it again. (Having seen / Seeing)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Having seen</span></div><div class="qa"><span class="n">5</span><span class="q">She regrets ____ the job offer. (having refused / to have refused)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>having refused</span></div><div class="qa"><span class="n">6</span><span class="q">The bag must ____ on the bus. (have been left / have left)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>have been left</span></div><div class="qa"><span class="n">7</span><span class="q">The painting is said ____ by a famous artist. (to have been painted / to have painted)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>to have been painted</span></div><div class="qa"><span class="n">8</span><span class="q">When we arrived, the food ____ all eaten. (had been / has been)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>had been</span></div></div></section>
+<section class="s paper"><h2>挑錯練習與中譯英</h2><div class="two"><div><p class="lead">挑錯：每句有一個錯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">The museum has been visit by many tourists.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>visit → visited</span></div><div class="qa"><span class="n">2</span><span class="q">He is believed to has left the country.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>has → have</span></div><div class="qa"><span class="n">3</span><span class="q">Having told the truth, the teacher forgave him.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>主詞不一致：Having heard the truth, the teacher…</span></div></div></div><div><p class="lead">中譯英</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">那座橋已經被修好了。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>The bridge has been repaired.</span></div><div class="qa"><span class="n">2</span><span class="q">他似乎已經忘了這件事。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>He seems to have forgotten about it.</span></div><div class="qa"><span class="n">3</span><span class="q">看完那本書後，我把它還給圖書館。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Having finished the book, I returned it to the library.</span></div></div></div></div></section>
+<section class="s paper"><h2>口說句型跟讀</h2><p class="lead">先按 🔊 聽，再跟著念；然後換成自己的經驗。</p><div class="two"><div><div class="ex g"><div class="en">My bike <b>has been stolen</b> twice this year. <button class="sentence-btn" data-src="audio/all.mp3#t=97.70,100.17" type="button" data-say="My bike has been stolen twice this year." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 現在完成被動</div></div><div class="ex g"><div class="en">I seem <b>to have caught</b> a cold. <button class="sentence-btn" data-src="audio/all.mp3#t=100.62,102.41" type="button" data-say="I seem to have caught a cold." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 完成式不定詞</div></div><div class="ex g"><div class="en"><b>Having lived</b> in Taipei for ten years, I know the city well. <button class="sentence-btn" data-src="audio/all.mp3#t=102.86,106.64" type="button" data-say="Having lived in Taipei for ten years, I know the city well." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 完成式分詞構句</div></div></div><div><div class="ex o"><div class="en">I am proud of <b>having finished</b> my first marathon. <button class="sentence-btn" data-src="audio/all.mp3#t=107.09,110.04" type="button" data-say="I am proud of having finished my first marathon." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 完成式動名詞</div></div><div class="ex o"><div class="en">I would like <b>to have studied</b> harder last year. <button class="sentence-btn" data-src="audio/all.mp3#t=110.49,112.94" type="button" data-say="I would like to have studied harder last year." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 本來想做卻沒做</div></div></div></div></section>
+<section class="s paper"><h2>重點整理與測驗說明</h2><div class="two"><div><table class="t"><thead><tr><th>形式</th><th>公式</th><th>意思</th></tr></thead><tbody><tr><td>完成被動</td><td>have／had／will have been＋p.p.</td><td>已經被…</td></tr><tr><td>完成不定詞</td><td>to have＋p.p.</td><td>比主要動詞更早</td></tr><tr><td>完成被動不定詞</td><td>to have been＋p.p.</td><td>更早、而且是被動</td></tr><tr><td>完成分詞／動名詞</td><td>having＋p.p.</td><td>先做完、做過</td></tr><tr><td>被動完成分詞</td><td>having been＋p.p.</td><td>先被…</td></tr></tbody></table><div class="note">看到 have／having 先想「比較早」，看到 been 再想「被動」。</div></div><div><div class="card o"><h3>本週測驗：64 題</h3><p class="row"><b>題型：</b>文法 20．閱讀 10．克漏字 4．單字 10．聽力 15．口說 5</p><ul class="b"><li>文法題分成完成被動、完成不定詞、having p.p. 三類</li><li>閱讀是一篇古蹟修復的報導，文中用了很多本週句型</li></ul></div><div class="card g"><h3>回家作業</h3><ol class="b"><li>找三則新聞標題或句子，標出 has been p.p.。</li><li>用 seem to have p.p. 說三件你猜朋友做過的事。</li><li>用 Having + p.p. 寫一句描述你今天先後做的事。</li></ol></div></div></div></section>
+  </div>
+  <button class="arrow-btn next" id="nextBtn" aria-label="下一頁">›</button>
+</div>
+<footer>
+  <div class="counter" id="counter">1 / 1</div>
+  <div class="dots" id="dots"></div>
+</footer>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll('.s'));
+const counter = document.getElementById('counter'), dotsWrap = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+let current = 0, curAudio = null;
+const speechSupported = typeof window.speechSynthesis !== 'undefined';
+let cachedVoices = [];
+function refreshVoices(){ if(speechSupported) cachedVoices = window.speechSynthesis.getVoices(); }
+if(speechSupported){ refreshVoices(); window.speechSynthesis.onvoiceschanged = refreshVoices; }
+function pickVoice(){
+  const en = cachedVoices.filter(v => v.lang && v.lang.startsWith('en'));
+  const rank = v => (/natural|neural|online|google/i.test(v.name) ? 4 : 0) + (v.lang === 'en-US' ? 1 : 0);
+  return en.sort((a, b) => rank(b) - rank(a))[0] || null;
+}
+function stopAll(){
+  if(speechSupported) window.speechSynthesis.cancel();
+  if(curAudio){ curAudio.pause(); curAudio = null; }
+  document.querySelectorAll('.sentence-btn').forEach(b => b.classList.remove('playing'));
+}
+function speakTTS(text, btn){
+  if(!speechSupported){ return; }
+  if(!cachedVoices.length) refreshVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.82;
+  const v = pickVoice(); if(v) u.voice = v;
+  btn.classList.add('playing');
+  u.onend = u.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(u);
+}
+function play(btn){
+  stopAll();
+  const all = Array.prototype.slice.call(document.querySelectorAll('.sentence-btn'));
+  const idx = all.indexOf(btn) + 1;
+  const a = new Audio(btn.getAttribute('data-src') || 'audio/slide-' + (idx < 10 ? '0' : '') + idx + '.mp3');
+  let fell = false;
+  const fb = () => { if(fell) return; fell = true; speakTTS(btn.getAttribute('data-say'), btn); };
+  a.addEventListener('error', fb);
+  const clip = /#t=[\d.]+,([\d.]+)/.exec(a.src);
+  if(clip){ const end = +clip[1]; a.addEventListener('timeupdate', () => { if(a.currentTime >= end){ a.pause(); btn.classList.remove('playing'); } }); a.addEventListener('pause', () => btn.classList.remove('playing')); }
+  a.addEventListener('ended', () => btn.classList.remove('playing'));
+  btn.classList.add('playing');
+  const p = a.play();
+  if(p && p.catch) p.catch(e => { if(!(e && e.name === 'AbortError')) fb(); });
+  curAudio = a;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sentence-btn');
+  if(b){ e.stopPropagation(); play(b); return; }
+  const r = e.target.closest('.rv');
+  if(r){ const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? '看答案' : '收起'; }
+});
+function render(){
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+  prevBtn.disabled = current === 0; nextBtn.disabled = current === slides.length - 1;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  stopAll();
+  window.scrollTo(0, 0);
+  try{ history.replaceState(null, '', '#' + (current + 1)); }catch(e){}
+}
+function goTo(i){ if(i < 0 || i >= slides.length) return; current = i; render(); }
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+document.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') goTo(current - 1); if(e.key === 'ArrowRight') goTo(current + 1); });
+let tx = null;
+document.querySelector('.stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+document.querySelector('.stage').addEventListener('touchend', e => {
+  if(tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if(dx > 60) goTo(current - 1); if(dx < -60) goTo(current + 1); tx = null;
+});
+slides.forEach((_, i) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 頁'); b.addEventListener('click', () => goTo(i)); dotsWrap.appendChild(b); });
+const start = parseInt((location.hash || '').replace('#', ''), 10);
+current = isNaN(start) ? 0 : Math.max(0, Math.min(slides.length - 1, start - 1));
+render();
+</script>
+<script src="/dict/dict.js?v=20261118a" defer></script>
+</body>
+</html>
