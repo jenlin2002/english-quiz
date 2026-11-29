@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三期 第 4 週 投影片｜虛主詞、虛受詞與同位語子句</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&family=Lato:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk-bg:#1B3A2F; --paper:#F7F3E8; --paper-2:#EFE9D8; --chalk-yellow:#E8B94A; --chalk-red:#D97A6C;
+  --chalk-green:#7FB69A; --ink:#2B2B2B; --ink-soft:#5B5B52; --line:#D8D0BA; --deep:#1F5E43; --orange:#B5651D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chalk-bg);font-family:'Noto Sans TC',sans-serif;color:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2A4A3C;flex-wrap:wrap;gap:10px}
+.title-block{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--chalk-yellow);font-weight:700}
+h1.page{font-family:'Kalam',cursive;font-size:18px;color:var(--paper)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.home-link{font-size:13px;color:var(--chalk-green);text-decoration:none;padding:8px 14px;border:1px solid #2A4A3C;border-radius:20px;transition:border-color .15s}
+.home-link:hover{border-color:var(--chalk-green)}
+.quiz-link{font-size:13px;color:var(--chalk-bg);background:var(--chalk-yellow);text-decoration:none;padding:8px 16px;border-radius:20px;font-weight:700;transition:opacity .15s}
+.quiz-link:hover{opacity:.85}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;overflow:hidden}
+.slide-frame{--u:1cqw;container-type:inline-size;max-width:100%;max-height:100%;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4);position:relative}
+.s{position:absolute;inset:0;display:none;padding:calc(var(--u)*3.2) calc(var(--u)*4.6);font-size:calc(var(--u)*1.55);line-height:1.55;overflow:hidden;color:var(--ink)}
+.s.active{display:block}
+.s.paper{background:var(--paper)}
+.s.dark{background:var(--chalk-bg);color:var(--paper)}
+.s h2{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*3);color:var(--ink);margin-bottom:calc(var(--u)*1.6)}
+.title{flex-direction:column;justify-content:center}
+.title.active{display:flex}
+.title .week{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.2em;color:var(--chalk-yellow);font-size:calc(var(--u)*1.3);margin-bottom:calc(var(--u)*1.6)}
+.title h1.big{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*6.2);line-height:1.2;color:var(--paper)}
+.title .en-sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*2);color:#9AA89C;margin-top:calc(var(--u)*1.2)}
+.venn{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*-4);width:calc(var(--u)*34);height:calc(var(--u)*20)}
+.venn span{position:absolute;top:0;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*1.5)}
+.venn .c1{left:0;background:rgba(127,182,154,.28);color:var(--chalk-green)}
+.venn .c2{left:calc(var(--u)*12);background:rgba(232,185,74,.25);color:var(--chalk-yellow)}
+.cards{display:grid;gap:calc(var(--u)*1.6)}
+.cards.n1{grid-template-columns:1fr}.cards.n2{grid-template-columns:1fr 1fr}.cards.n3{grid-template-columns:1fr 1fr 1fr}.cards.n4{grid-template-columns:1fr 1fr}
+.card{background:var(--paper-2);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.7) calc(var(--u)*2);min-width:0}
+.card h3{font-family:'Noto Serif TC',serif;font-size:calc(var(--u)*2.2);color:var(--deep);margin-bottom:calc(var(--u)*.2)}
+.card.o h3{color:var(--orange)}
+.card .sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-bottom:calc(var(--u)*.9)}
+.card .row{margin-bottom:calc(var(--u)*.5);font-size:calc(var(--u)*1.4)}
+.card .row b{display:block;font-size:calc(var(--u)*1.35);color:var(--ink)}
+.ex{background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.9) calc(var(--u)*1.3);margin-top:calc(var(--u)*.9)}
+.ex .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.ex .en b{color:var(--deep)}
+.ex .en i{color:var(--orange);font-style:normal;font-weight:700}
+.ex.o .en b{color:var(--orange)}
+.ex .zh{font-style:italic;font-size:calc(var(--u)*1.3);color:var(--ink-soft);margin-top:calc(var(--u)*.2)}
+.sentence-btn{display:inline-flex;vertical-align:middle;margin-left:calc(var(--u)*.6);width:max(22px,calc(var(--u)*2.1));height:max(22px,calc(var(--u)*2.1));border-radius:50%;border:1.5px solid var(--chalk-yellow);background:rgba(27,58,47,.9);color:var(--chalk-yellow);font-size:max(10px,calc(var(--u)*.95));cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s,background .15s}
+.sentence-btn:hover{transform:scale(1.12);background:var(--chalk-yellow);color:var(--chalk-bg)}
+.sentence-btn.playing{background:var(--chalk-yellow);color:var(--chalk-bg);animation:pulse .9s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.25)}50%{box-shadow:0 2px 16px rgba(232,185,74,.85)}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.6);margin-bottom:calc(var(--u)*1.4)}
+.chip{background:var(--deep);color:var(--paper);border-radius:999px;padding:calc(var(--u)*.4) calc(var(--u)*1.4);font-weight:700;font-size:calc(var(--u)*1.5)}
+.arrow{color:var(--ink-soft)}
+.note{background:var(--paper-2);border-left:calc(var(--u)*.35) solid var(--chalk-yellow);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*1.6);margin-top:calc(var(--u)*1.3);font-size:calc(var(--u)*1.45)}
+table.t{width:100%;border-collapse:collapse;font-size:calc(var(--u)*1.45);background:#fff;border-radius:calc(var(--u)*.8);overflow:hidden}
+table.t th{background:var(--deep);color:var(--paper);text-align:left;padding:calc(var(--u)*.8) calc(var(--u)*1.2);font-family:'Noto Sans TC';font-size:calc(var(--u)*1.3)}
+table.t td{padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-bottom:1px solid var(--line);vertical-align:top}
+.qas{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7) calc(var(--u)*2)}
+.qa{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);align-items:center;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-size:calc(var(--u)*1.45)}
+.qa .n{font-family:'Space Mono',monospace;color:var(--orange);font-weight:700}
+.qa .q{flex:1 1 55%;min-width:0}
+.rv{font:inherit;font-weight:700;font-size:calc(var(--u)*1.2);border:1px solid var(--deep);background:transparent;color:var(--deep);border-radius:999px;padding:calc(var(--u)*.2) calc(var(--u)*1);cursor:pointer}
+.rv:hover{background:var(--deep);color:var(--paper)}
+.ans{color:var(--deep);font-weight:700;flex-basis:100%;padding-left:calc(var(--u)*2)}
+.top5{display:grid;gap:calc(var(--u)*.8)}
+.t5{display:flex;gap:calc(var(--u)*1.2);align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.8) calc(var(--u)*1.3)}
+.t5 .rank{font-family:'Space Mono',monospace;font-weight:700;font-size:calc(var(--u)*2.2);color:var(--orange);line-height:1}
+.t5 .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.t5 .why{font-size:calc(var(--u)*1.3);color:var(--ink-soft)}
+.bad{color:#9C3B2C;text-decoration:line-through}
+.good{color:var(--deep);font-weight:700}
+.tight .card{padding:calc(var(--u)*1) calc(var(--u)*1.5)}
+.tight .card h3{font-size:calc(var(--u)*1.9)}
+.tight .ex{margin-top:calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*1)}
+.tight .ex .en{font-size:calc(var(--u)*1.5)}
+.tight .ex .zh{font-size:calc(var(--u)*1.2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.lead{font-size:calc(var(--u)*1.5);color:var(--ink-soft);margin:calc(var(--u)*-.8) 0 calc(var(--u)*1.2)}
+ul.b{margin-left:calc(var(--u)*1.8)}ul.b li{margin-bottom:calc(var(--u)*.4)}
+.wc{border-bottom:.2em solid var(--wc);padding:0 .08em;white-space:nowrap}
+.wc sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--wc);margin-left:.15em;font-weight:700}
+.wc.n{--wc:#1d6fa5}.wc.pr{--wc:#7a4bb0}.wc.v{--wc:#c0392b}.wc.aj{--wc:#1f7a4d}.wc.av{--wc:#b5651d}.wc.pp{--wc:#12847c}.wc.cj{--wc:#b03a76}.wc.it{--wc:#7d7d12}
+.sg{border-bottom:.2em solid var(--sg);padding:0 .08em}
+.sg sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--sg);margin-left:.15em;font-weight:700}
+.sg.S{--sg:#1f7a4d}.sg.V{--sg:#c0392b}.sg.O{--sg:#b5651d}.sg.C{--sg:#1d6fa5}.sg.IO{--sg:#c98a2b}.sg.DO{--sg:#a0521a}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5) calc(var(--u)*1.2);font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-top:calc(var(--u)*1)}
+.hl{border-bottom:.28em solid rgba(232,185,74,.8)}
+
+.hl2{border-bottom:.28em solid rgba(127,182,154,.9)}
+.arrow-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:var(--paper);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;z-index:6}
+.arrow-btn:hover{background:rgba(0,0,0,.7)}
+.arrow-btn:disabled{opacity:.25;cursor:default}
+.arrow-btn.prev{left:24px}.arrow-btn.next{right:24px}
+footer{padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #2A4A3C}
+.counter{font-family:'Space Mono',monospace;font-size:14px;color:var(--chalk-green);min-width:70px;text-align:center}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.dot{width:8px;height:8px;border-radius:50%;background:#3A5648;cursor:pointer;border:none;padding:0;transition:background .15s,transform .15s}
+.dot.active{background:var(--chalk-yellow);transform:scale(1.3)}
+@media (max-width:760px){
+  .arrow-btn{width:38px;height:38px;font-size:16px}.arrow-btn.prev{left:8px}.arrow-btn.next{right:8px}
+  h1.page{font-size:14px}footer{flex-wrap:wrap}
+  .stage{align-items:flex-start;overflow:auto;padding:10px}
+  .slide-frame{--u:2.7vw;aspect-ratio:auto;height:auto;min-height:calc(100vh - 200px);overflow:visible;container-type:normal}
+  .s{position:relative;inset:auto;min-height:calc(100vh - 200px);padding:18px 16px 60px;overflow:visible;font-size:15px}
+  .s h2{font-size:24px}.title h1.big{font-size:34px}.title .en-sub{font-size:16px}.title .week{font-size:12px}
+  .card h3{font-size:19px}.card .sub{font-size:13px}.card .row,.card .row b{font-size:14px}
+  .ex .en{font-size:16px}.ex .zh{font-size:13px}.chip{font-size:14px}.note,table.t,.qa{font-size:14px}table.t th{font-size:13px}
+  .t5 .en{font-size:16px}.t5 .why{font-size:13px}.t5 .rank{font-size:22px}.lead{font-size:14px}.rv{font-size:12px}
+  .cards.n2,.cards.n3,.cards.n4,.two,.qas{grid-template-columns:1fr}
+  .venn{display:none}.arrow-btn{position:fixed}
+  .sentence-btn{width:26px;height:26px;font-size:12px}
+}
+.tl{display:block;width:100%;height:auto;margin:calc(var(--u)*.6) 0 calc(var(--u)*.2)}
+.tl .ax{stroke:var(--ink-soft);stroke-width:2}
+.tl .axh{fill:var(--ink-soft)}
+.tl .nowl{stroke:var(--orange);stroke-width:2;stroke-dasharray:4 3}
+.tl text{font-family:'Noto Sans TC',sans-serif;font-size:11.5px;fill:var(--ink)}
+.tl .mut{fill:var(--ink-soft)}
+.tl .nowt{fill:var(--orange);font-weight:700}
+.tl .dc{fill:var(--orange)} .tl .dp{fill:var(--deep)} .tl .dq{fill:#7a4bb0}
+.tl .tc{fill:var(--orange);font-weight:700} .tl .tp{fill:var(--deep);font-weight:700} .tl .tq{fill:#7a4bb0;font-weight:700}
+.tl .arc{fill:none;stroke:var(--orange);stroke-width:2.5}
+.tl .arcq{fill:none;stroke:#7a4bb0;stroke-width:2.5}
+.tl .arh{fill:var(--orange)} .tl .arhq{fill:#7a4bb0}
+.tl .bc{fill:var(--orange)} .tl .bp{fill:var(--deep)}
+.tl .cap{stroke:var(--deep);stroke-width:3}
+.tl .dash{stroke:var(--orange);stroke-width:3;stroke-dasharray:3 4}
+.tl .dead{stroke:var(--deep);stroke-width:2.5}
+.tl .ck{fill:none;stroke:var(--deep);stroke-width:3}
+</style>
+<style>/* arrow-visible 2026-11-22 */
+.arrow-btn{z-index:6;background:rgba(247,243,232,.92);color:#1B3A2F;box-shadow:0 2px 10px rgba(0,0,0,.45);font-weight:900}
+.arrow-btn:hover{background:#E8B94A;color:#1B3A2F}
+.arrow-btn:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <div class="eyebrow">COURSE III · WEEK 4 · SLIDES</div>
+    <h1 class="page">虛主詞、虛受詞與同位語子句</h1>
+  </div>
+  <div class="nav-actions">
+    <a class="home-link" href="../index.html">🏠 回總目錄</a>
+    <a class="quiz-link" href="quiz.html">📝 前往測驗</a>
+  </div>
+</header>
+<div class="stage">
+  <button class="arrow-btn prev" id="prevBtn" aria-label="上一頁">‹</button>
+  <div class="slide-frame">
+<section class="s dark title"><div class="week">WEEK 4 · COURSE III</div><h1 class="big">虛主詞、虛受詞與同位語子句</h1><div class="en-sub">Dummy "it" and Appositive Clauses</div><div class="venn"><span class="c1">虛主詞 it</span><span class="c2">the fact that</span></div></section>
+<section class="s paper"><h2>本週目標與暖身</h2><div class="cards n2"><div class="card g"><h3>本週目標</h3><ul class="b"><li>主詞太長時，用 it 先站在主詞的位置：虛主詞</li><li>It is＋形容詞＋(for／of 人)＋to V、It is＋形容詞＋that…</li><li>It seems that…、It is said that…、It takes 人 時間 to V</li><li>受詞太長時，用 it 先站在受詞的位置：find it＋形容詞＋to V</li><li>同位語子句：the fact／news／idea that＋完整句</li></ul></div><div class="card o"><h3>暖身：哪一句比較好讀？</h3><div class="qas"><div class="qa"><span class="n">1</span><span class="q">To finish this report by Friday is impossible.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>文法對，但主詞太長、頭重腳輕</span></div><div class="qa"><span class="n">2</span><span class="q">It is impossible to finish this report by Friday.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>用 it 先當主詞，真正的主詞放後面，比較自然</span></div><div class="qa"><span class="n">3</span><span class="q">The news that our team won made everyone happy.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>that 子句說明 news 的內容：同位語子句</span></div></div></div></div></section>
+<section class="s paper"><h2>為什麼要用虛主詞 it？</h2><div class="cards n2"><div class="card g"><h3>長的主詞往後放</h3><div class="sub">Why "it"?</div><div class="ex g"><div class="en">To learn a new language takes time. <button class="sentence-btn" data-src="audio/all.mp3#t=0.00,2.08" type="button" data-say="To learn a new language takes time." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 不定詞當主詞（少用）</div></div><div class="ex g"><div class="en"><b>It</b> takes time <b>to learn a new language</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=2.53,4.82" type="button" data-say="It takes time to learn a new language." aria-label="播放這個句子">🔊</button></div><div class="zh">→ it 先占位，真正主詞在後面</div></div><div class="ex g"><div class="en">That he forgot my birthday surprised me. <button class="sentence-btn" data-src="audio/all.mp3#t=5.27,7.70" type="button" data-say="That he forgot my birthday surprised me." aria-label="播放這個句子">🔊</button></div><div class="zh">→ that 子句當主詞（少用）</div></div><div class="ex g"><div class="en"><b>It</b> surprised me <b>that he forgot my birthday</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=8.15,10.90" type="button" data-say="It surprised me that he forgot my birthday." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 比較自然</div></div></div><div class="card o"><h3>虛主詞 it 不翻成「它」</h3><div class="sub">Real subject</div><p class="row"><b>真正主詞：</b>to V、V-ing、that 子句、wh- 子句</p><div class="ex o"><div class="en"><b>It</b> doesn't matter <b>what you wear</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=11.35,13.10" type="button" data-say="It doesn&#x27;t matter what you wear." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 你穿什麼不重要</div></div><div class="ex o"><div class="en"><b>It</b> is no use <b>crying</b> over spilled milk. <button class="sentence-btn" data-src="audio/all.mp3#t=13.55,16.01" type="button" data-say="It is no use crying over spilled milk." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 覆水難收（哭也沒用）</div></div><div class="note">看到 It is…to／that，先找後面真正的主詞，再翻譯。</div></div></div></section>
+<section class="s paper"><h2>虛主詞（一）：It is＋形容詞＋(for／of 人)＋to V</h2><div class="cards n2"><div class="card g"><h3>for 人：說「這件事」怎麼樣</h3><div class="sub">for + 人</div><div class="ex g"><div class="en">It is <b>hard for me</b> to wake up early. <button class="sentence-btn" data-src="audio/all.mp3#t=16.46,18.65" type="button" data-say="It is hard for me to wake up early." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 對我來說早起很難</div></div><div class="ex g"><div class="en">It is <b>important for students</b> to get enough sleep. <button class="sentence-btn" data-src="audio/all.mp3#t=19.10,21.90" type="button" data-say="It is important for students to get enough sleep." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 學生睡飽很重要</div></div><p class="row"><b>常見形容詞：</b>easy、hard、difficult、important、necessary、possible、dangerous</p></div><div class="card o"><h3>of 人：說「這個人」怎麼樣</h3><div class="sub">of + 人</div><div class="ex o"><div class="en">It is <b>kind of you</b> to help me. <button class="sentence-btn" data-src="audio/all.mp3#t=22.35,24.12" type="button" data-say="It is kind of you to help me." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 你人真好，願意幫我</div></div><div class="ex o"><div class="en">It was <b>careless of him</b> to leave the door open. <button class="sentence-btn" data-src="audio/all.mp3#t=24.57,27.30" type="button" data-say="It was careless of him to leave the door open." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 他真粗心，沒關門</div></div><p class="row"><b>常見形容詞：</b>kind、nice、polite、rude、careless、stupid、wise、brave</p><div class="note">檢查：能說 You are kind. → 用 of；不能說 I am hard. → 用 for。</div></div></div></section>
+<section class="s paper"><h2>虛主詞（二）：It is＋形容詞／名詞＋that 子句</h2><table class="t"><thead><tr><th>句型</th><th>例句</th><th>中文</th></tr></thead><tbody><tr><td>It is＋形容詞＋that</td><td><div><b>It is clear that</b> he didn't do his homework. <button class="sentence-btn" data-src="audio/all.mp3#t=27.75,30.21" type="button" data-say="It is clear that he didn&#x27;t do his homework." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（很明顯他沒寫功課）</span></div></td><td>明顯、確定、可惜…</td></tr><tr><td>It is＋名詞＋that</td><td><div><b>It is a pity that</b> you can't come. <button class="sentence-btn" data-src="audio/all.mp3#t=30.66,32.64" type="button" data-say="It is a pity that you can&#x27;t come." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（你不能來真可惜）</span></div></td><td>a pity、a shame、no wonder</td></tr><tr><td>It seems／appears that</td><td><div><b>It seems that</b> the rain will never stop. <button class="sentence-btn" data-src="audio/all.mp3#t=33.09,35.44" type="button" data-say="It seems that the rain will never stop." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（看來雨永遠不會停了）</span></div></td><td>看起來、似乎</td></tr><tr><td>It happens that</td><td><div><b>It happened that</b> I was at home when he called. <button class="sentence-btn" data-src="audio/all.mp3#t=35.89,38.43" type="button" data-say="It happened that I was at home when he called." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他打來時我剛好在家）</span></div></td><td>碰巧</td></tr><tr><td>It is said that</td><td><div><b>It is said that</b> the old house is haunted. <button class="sentence-btn" data-src="audio/all.mp3#t=38.88,41.31" type="button" data-say="It is said that the old house is haunted." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（據說那間老房子鬧鬼）</span></div></td><td>據說（被動）</td></tr></tbody></table><div class="note">It is said that S＋V ＝ S is said to V：The old house is said to be haunted.</div></section>
+<section class="s paper"><h2>It takes／costs：花時間、花錢</h2><div class="cards n2"><div class="card g"><h3>It takes＋(人)＋時間＋to V</h3><div class="sub">It takes</div><div class="ex g"><div class="en"><b>It takes</b> me twenty minutes <b>to walk</b> to school. <button class="sentence-btn" data-src="audio/all.mp3#t=41.76,44.26" type="button" data-say="It takes me twenty minutes to walk to school." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我走路上學要二十分鐘</div></div><div class="ex g"><div class="en">How long does <b>it take</b> to fly to Japan? <button class="sentence-btn" data-src="audio/all.mp3#t=44.71,47.18" type="button" data-say="How long does it take to fly to Japan?" aria-label="播放這個句子">🔊</button></div><div class="zh">→ 飛到日本要多久？</div></div><p class="row"><b>主詞是：</b>「做這件事」，不是人</p><div class="note">✗ <s>I take twenty minutes to walk…</s> 中文思考常這樣說，但英文不自然。</div></div><div class="card o"><h3>It costs＋(人)＋錢＋to V</h3><div class="sub">It costs</div><div class="ex o"><div class="en"><b>It cost</b> us 3,000 dollars <b>to fix</b> the car. <button class="sentence-btn" data-src="audio/all.mp3#t=47.63,50.68" type="button" data-say="It cost us 3,000 dollars to fix the car." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 修車花了我們三千元</div></div><p class="row"><b>比較：</b>人＋spend＋時間／錢＋(in) V-ing</p><div class="ex o"><div class="en">We <b>spent</b> 3,000 dollars <b>fixing</b> the car. <button class="sentence-btn" data-src="audio/all.mp3#t=51.13,53.84" type="button" data-say="We spent 3,000 dollars fixing the car." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 同樣意思，換人當主詞</div></div><div class="ex o"><div class="en">It is no use／no good <b>arguing</b> with him. <button class="sentence-btn" data-src="audio/all.mp3#t=54.29,56.79" type="button" data-say="It is no use／no good arguing with him." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 跟他吵也沒用</div></div></div></div></section>
+<section class="s paper"><h2>虛受詞 it：find／make／think＋it＋補語＋to V／that</h2><div class="cards n2"><div class="card g"><h3>動詞＋it＋形容詞／名詞＋to V</h3><div class="sub">V + it + adj. + to V</div><div class="ex g"><div class="en">I find <b>it</b> hard <b>to remember</b> new words. <button class="sentence-btn" data-src="audio/all.mp3#t=57.24,59.80" type="button" data-say="I find it hard to remember new words." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我覺得記新單字很難</div></div><div class="ex g"><div class="en">The noise made <b>it</b> impossible <b>to sleep</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=60.25,62.85" type="button" data-say="The noise made it impossible to sleep." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 噪音讓人無法入睡</div></div><div class="ex g"><div class="en">She makes <b>it</b> a rule <b>to jog</b> every morning. <button class="sentence-btn" data-src="audio/all.mp3#t=63.30,65.82" type="button" data-say="She makes it a rule to jog every morning." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 她每天早上固定慢跑</div></div><p class="row"><b>常見動詞：</b>find、make、think、consider、feel、believe</p></div><div class="card o"><h3>動詞＋it＋補語＋that 子句</h3><div class="sub">V + it + C + that</div><div class="ex o"><div class="en">I think <b>it</b> strange <b>that he left without a word</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=66.27,69.00" type="button" data-say="I think it strange that he left without a word." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我覺得他一聲不響就走很奇怪</div></div><div class="ex o"><div class="en">We take <b>it</b> for granted <b>that our parents will help us</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=69.45,72.55" type="button" data-say="We take it for granted that our parents will help us." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我們把父母的幫忙視為理所當然</div></div><p class="row"><b>慣用：</b>take it for granted that、see to it that（務必）</p><div class="note">✗ <s>I find hard to remember new words.</s> it 不能省略。</div></div></div></section>
+<section class="s paper"><h2>分辨三種 It</h2><table class="t"><thead><tr><th>種類</th><th>例句</th><th>怎麼認</th></tr></thead><tbody><tr><td>天氣、時間、距離</td><td><div><b>It</b> is ten o'clock now. <button class="sentence-btn" data-src="audio/all.mp3#t=73.00,74.62" type="button" data-say="It is ten o&#x27;clock now." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（現在十點）</span></div></td><td>it 沒有真正代替的東西</td></tr><tr><td>虛主詞</td><td><div><b>It</b> is important that we recycle. <button class="sentence-btn" data-src="audio/all.mp3#t=75.07,77.33" type="button" data-say="It is important that we recycle." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我們做回收很重要）</span></div></td><td>拿掉 It is…，後面不是完整句</td></tr><tr><td>強調句</td><td><div><b>It</b> was Tom that broke the window. <button class="sentence-btn" data-src="audio/all.mp3#t=77.78,79.81" type="button" data-say="It was Tom that broke the window." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（打破窗戶的是湯姆）</span></div></td><td>拿掉 It was…that，剩下 Tom broke the window 是完整句</td></tr></tbody></table><div class="note">強調句 It is…that 中間放名詞、副詞；虛主詞 It is…that 中間放形容詞或名詞補語。</div></section>
+<section class="s paper"><h2>同位語子句：名詞＋that＋完整句</h2><div class="cards n2"><div class="card g"><h3>that 子句說明前面名詞的內容</h3><div class="sub">N + that</div><div class="ex g"><div class="en"><b>The fact that</b> he lied made me angry. <button class="sentence-btn" data-src="audio/all.mp3#t=80.26,82.69" type="button" data-say="The fact that he lied made me angry." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 他說謊這件事讓我很生氣</div></div><div class="ex g"><div class="en">We heard <b>the news that</b> the bridge had collapsed. <button class="sentence-btn" data-src="audio/all.mp3#t=83.14,85.81" type="button" data-say="We heard the news that the bridge had collapsed." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我們聽到橋倒塌的消息</div></div><div class="ex g"><div class="en">I like <b>the idea that</b> everyone can join the club. <button class="sentence-btn" data-src="audio/all.mp3#t=86.26,89.48" type="button" data-say="I like the idea that everyone can join the club." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我喜歡每個人都能加入社團的想法</div></div><p class="row"><b>常見名詞：</b>fact、news、idea、belief、hope、rumor、possibility、feeling、chance、evidence</p></div><div class="card o"><h3>that 後面是完整句，that 不翻譯</h3><div class="sub">Complete clause</div><p class="row"><b>結構：</b>the fact that＋主詞＋動詞＋…（什麼都不缺）</p><div class="ex o"><div class="en">There is <b>a chance that</b> it will snow tonight. <button class="sentence-btn" data-src="audio/all.mp3#t=89.93,92.34" type="button" data-say="There is a chance that it will snow tonight." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 今晚有可能下雪</div></div><div class="ex o"><div class="en"><b>The rumor that</b> our teacher is leaving isn't true. <button class="sentence-btn" data-src="audio/all.mp3#t=92.79,95.65" type="button" data-say="The rumor that our teacher is leaving isn&#x27;t true." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 老師要離開的謠言不是真的</div></div><div class="note">同位語 that 不能省略，也不能換成 which。</div></div></div></section>
+<section class="s paper"><h2>同位語 that vs 關係代名詞 that</h2><table class="t"><thead><tr><th></th><th>同位語子句</th><th>形容詞子句（關代）</th></tr></thead><tbody><tr><td>例句</td><td>The news <b>that he won</b> surprised us.</td><td>The news <b>that he told us</b> surprised us.</td></tr><tr><td>that 後面</td><td>完整句（he won）</td><td>缺受詞（told us ___）</td></tr><tr><td>that 的角色</td><td>只是連接詞，不當主詞受詞</td><td>代替 news，當 told 的受詞</td></tr><tr><td>能換 which 嗎？</td><td>不能</td><td>可以：the news which he told us</td></tr><tr><td>能省略嗎？</td><td>不能</td><td>當受詞時可以：the news he told us</td></tr></tbody></table><div class="note">判斷方法：把 that 後面拿出來，是完整句子 → 同位語；缺東西 → 關代。</div></section>
+<section class="s paper"><h2>同位語的變化：whether、隔開、其他連接詞</h2><div class="cards n2"><div class="card g"><h3>不是 that 的同位語</h3><div class="sub">whether／wh-</div><div class="ex g"><div class="en">The question <b>whether we should go</b> is still open. <button class="sentence-btn" data-src="audio/all.mp3#t=96.10,98.68" type="button" data-say="The question whether we should go is still open." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我們該不該去，這個問題還沒決定</div></div><div class="ex g"><div class="en">I have no idea <b>what she wants</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=99.13,101.12" type="button" data-say="I have no idea what she wants." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我不知道她想要什麼</div></div><div class="ex g"><div class="en">There is no doubt <b>that he is right</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=101.57,103.62" type="button" data-say="There is no doubt that he is right." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 毫無疑問他是對的</div></div></div><div class="card o"><h3>同位語子句被隔開</h3><div class="sub">Separated</div><div class="ex o"><div class="en"><b>The news</b> came <b>that the war was over</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=104.07,106.24" type="button" data-say="The news came that the war was over." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 戰爭結束的消息傳來了</div></div><div class="ex o"><div class="en"><b>A rumor</b> spread <b>that the school would close</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=106.69,109.06" type="button" data-say="A rumor spread that the school would close." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 學校要關閉的謠言傳開了</div></div><div class="note">主詞的同位語很長、動詞很短時，常把同位語子句放到動詞後面，句子比較平衡。</div></div></div></section>
+<section class="s paper"><h2>易錯：it 不能省、that 不能錯</h2><div class="cards n2"><div class="card g"><h3>錯在哪裡？</h3><div class="sub">Common Mistakes</div><p class="row"><b>✗ </b><s>Is important to wear a helmet.</s>　→ <b>It</b> is important</p><p class="row"><b>✗ </b><s>It is kind for you to help me.</s>　→ kind <b>of</b> you</p><p class="row"><b>✗ </b><s>I found difficult to answer the question.</s>　→ found <b>it</b> difficult</p><p class="row"><b>✗ </b><s>The fact which he lied made me angry.</s>　→ The fact <b>that</b></p></div><div class="card o"><h3>檢查三步驟</h3><div class="sub">Check</div><p class="row"><b>1. 主詞位置：</b>長的 to V／that 子句往後放，前面補 It</p><p class="row"><b>2. for 還是 of：</b>形容詞在說人 → of；說事情 → for</p><p class="row"><b>3. that 後面：</b>完整句是同位語，缺東西是關代</p><div class="ex o"><div class="en">It is kind of you to help me. <button class="sentence-btn" data-src="audio/all.mp3#t=109.51,111.28" type="button" data-say="It is kind of you to help me." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 改好了</div></div></div></div></section>
+<section class="s paper"><h2>示範：拆一個學測長句</h2><div class="card"><div class="ex"><div class="en"><b>It is widely believed that</b> reading for pleasure improves vocabulary, but <b>the fact that</b> many teenagers rarely read outside school makes <b>it</b> difficult <b>to test this idea</b> in real classrooms.<button class="sentence-btn" data-src="audio/all.mp3#t=111.73,124.30" type="button" data-say="It is widely believed that reading for pleasure improves vocabulary, but the fact that many teenagers rarely read outside school makes it difficult to test this idea in real classrooms." aria-label="播放這個句子">🔊</button></div></div></div><div class="two"><div><p class="lead">找出三個重點形式</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">It is widely believed that…</span><button class="rv" type="button">看答案</button><span class="ans" hidden>虛主詞＋被動：大家普遍相信…</span></div><div class="qa"><span class="n">2</span><span class="q">the fact that many teenagers rarely read…</span><button class="rv" type="button">看答案</button><span class="ans" hidden>同位語子句：說明 fact 的內容</span></div><div class="qa"><span class="n">3</span><span class="q">makes it difficult to test this idea</span><button class="rv" type="button">看答案</button><span class="ans" hidden>虛受詞：it 代替 to test this idea</span></div></div></div><div><p class="lead">主幹與翻譯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">主幹？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>It is believed that…, but the fact makes it difficult to test this idea.</span></div><div class="qa"><span class="n">2</span><span class="q">中文？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>一般普遍相信為樂趣而閱讀能增加字彙，但許多青少年在校外很少閱讀，這個事實讓人很難在真實課堂中驗證這個想法。</span></div></div></div></div></section>
+<section class="s paper"><h2>學生最常錯的 5 句</h2><div class="top5"><div class="t5"><span class="rank">1</span><div><div class="en"><span class="bad">Is not easy to make new friends.</span> → <span class="good">It is not easy to make new friends.</span></div><div class="why">英文句子一定要有主詞，用虛主詞 It。</div></div></div><div class="t5"><span class="rank">2</span><div><div class="en"><span class="bad">It is very nice for you to say so.</span> → <span class="good">It is very nice of you to say so.</span></div><div class="why">nice 在說「人」，用 of。</div></div></div><div class="t5"><span class="rank">3</span><div><div class="en"><span class="bad">I take an hour to do my homework.</span> → <span class="good">It takes me an hour to do my homework.</span></div><div class="why">花時間做某事：It takes 人 時間 to V。</div></div></div><div class="t5"><span class="rank">4</span><div><div class="en"><span class="bad">I think impossible to finish it today.</span> → <span class="good">I think it impossible to finish it today.</span></div><div class="why">虛受詞 it 不能省略。</div></div></div><div class="t5"><span class="rank">5</span><div><div class="en"><span class="bad">There is a rumor which the store will close.</span> → <span class="good">There is a rumor that the store will close.</span></div><div class="why">同位語子句用 that，不能用 which。</div></div></div></div></section>
+<section class="s paper"><h2>快問快答 8 題</h2><div class="qas"><div class="qa"><span class="n">1</span><span class="q">____ is dangerous to swim here. (It / That)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>It</span></div><div class="qa"><span class="n">2</span><span class="q">It is kind ____ you to help. (of / for)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>of</span></div><div class="qa"><span class="n">3</span><span class="q">It is necessary ____ us to leave early. (for / of)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>for</span></div><div class="qa"><span class="n">4</span><span class="q">It ____ me two hours to clean my room. (took / spent)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>took</span></div><div class="qa"><span class="n">5</span><span class="q">I find ____ hard to concentrate at home. (it / X)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>it</span></div><div class="qa"><span class="n">6</span><span class="q">The news ____ he passed the test made us happy. (that / which)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>that</span></div><div class="qa"><span class="n">7</span><span class="q">____ is said that the singer will retire. (It / He)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>It</span></div><div class="qa"><span class="n">8</span><span class="q">It is no use ____ about it now. (worrying / to worry)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>worrying</span></div></div></section>
+<section class="s paper"><h2>挑錯練習與中譯英</h2><div class="two"><div><p class="lead">挑錯：每句有一個錯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">It is careless for him to lose his key again.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>for → of</span></div><div class="qa"><span class="n">2</span><span class="q">She made a rule to read before bed.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>made a rule → made it a rule</span></div><div class="qa"><span class="n">3</span><span class="q">I heard the news which our class won first prize.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>which → that</span></div></div></div><div><p class="lead">中譯英</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">每天運動對我們很重要。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>It is important for us to exercise every day.</span></div><div class="qa"><span class="n">2</span><span class="q">我覺得用英文寫日記很有趣。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>I find it interesting to keep a diary in English.</span></div><div class="qa"><span class="n">3</span><span class="q">他是對的這件事很明顯。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>The fact that he is right is clear.</span></div></div></div></div></section>
+<section class="s paper"><h2>口說句型跟讀</h2><p class="lead">先按 🔊 聽，再跟著念；然後換成自己的生活。</p><div class="two"><div><div class="ex g"><div class="en"><b>It is important for me to</b> get enough sleep before a test. <button class="sentence-btn" data-src="audio/all.mp3#t=124.75,128.04" type="button" data-say="It is important for me to get enough sleep before a test." aria-label="播放這個句子">🔊</button></div><div class="zh">→ It is＋形容詞＋for 人＋to V</div></div><div class="ex g"><div class="en"><b>It takes me</b> thirty minutes <b>to</b> get to school by bus. <button class="sentence-btn" data-src="audio/all.mp3#t=128.49,131.49" type="button" data-say="It takes me thirty minutes to get to school by bus." aria-label="播放這個句子">🔊</button></div><div class="zh">→ It takes＋人＋時間＋to V</div></div><div class="ex g"><div class="en">I <b>find it</b> relaxing <b>to</b> listen to music after school. <button class="sentence-btn" data-src="audio/all.mp3#t=131.94,135.36" type="button" data-say="I find it relaxing to listen to music after school." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 虛受詞 it</div></div></div><div><div class="ex o"><div class="en"><b>The fact that</b> my best friend moved away makes me sad. <button class="sentence-btn" data-src="audio/all.mp3#t=135.81,138.97" type="button" data-say="The fact that my best friend moved away makes me sad." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 同位語子句</div></div><div class="ex o"><div class="en">I like <b>the idea that</b> students can choose their own projects. <button class="sentence-btn" data-src="audio/all.mp3#t=139.42,143.00" type="button" data-say="I like the idea that students can choose their own projects." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 同位語子句</div></div></div></div></section>
+<section class="s paper"><h2>重點整理與測驗說明</h2><div class="two"><div><table class="t"><thead><tr><th>形式</th><th>公式</th><th>意思</th></tr></thead><tbody><tr><td>虛主詞 to V</td><td>It is＋adj.＋for／of 人＋to V</td><td>做…是…的</td></tr><tr><td>虛主詞 that</td><td>It is＋adj.／n.＋that…</td><td>…是…的</td></tr><tr><td>It seems／is said</td><td>It seems that…／It is said that…</td><td>似乎…／據說…</td></tr><tr><td>It takes／costs</td><td>It takes＋人＋時間＋to V</td><td>做…要花…</td></tr><tr><td>虛受詞</td><td>find／make／think＋it＋補語＋to V／that</td><td>覺得做…是…的</td></tr><tr><td>同位語子句</td><td>the fact／news／idea＋that＋完整句</td><td>…這件事、…的消息</td></tr></tbody></table></div><div><div class="card o"><h3>本週測驗：64 題</h3><p class="row"><b>題型：</b>文法 20．閱讀 10．克漏字 4．單字 10．聽力 15．口說 5</p><ul class="b"><li>文法題分成虛主詞、虛受詞、同位語子句三類</li><li>閱讀是一篇「睡眠與手機」的短文，文中用了很多本週句型</li></ul></div><div class="card g"><h3>回家作業</h3><ol class="b"><li>用 It is＋形容詞＋for me＋to V 寫一件對你很難的事。</li><li>用 I find it＋形容詞＋to V 寫你的興趣。</li><li>用 the fact that… 寫一件讓你驚訝的事。</li></ol></div></div></div></section>
+  </div>
+  <button class="arrow-btn next" id="nextBtn" aria-label="下一頁">›</button>
+</div>
+<footer>
+  <div class="counter" id="counter">1 / 1</div>
+  <div class="dots" id="dots"></div>
+</footer>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll('.s'));
+const counter = document.getElementById('counter'), dotsWrap = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+let current = 0, curAudio = null;
+const speechSupported = typeof window.speechSynthesis !== 'undefined';
+let cachedVoices = [];
+function refreshVoices(){ if(speechSupported) cachedVoices = window.speechSynthesis.getVoices(); }
+if(speechSupported){ refreshVoices(); window.speechSynthesis.onvoiceschanged = refreshVoices; }
+function pickVoice(){
+  const en = cachedVoices.filter(v => v.lang && v.lang.startsWith('en'));
+  const rank = v => (/natural|neural|online|google/i.test(v.name) ? 4 : 0) + (v.lang === 'en-US' ? 1 : 0);
+  return en.sort((a, b) => rank(b) - rank(a))[0] || null;
+}
+function stopAll(){
+  if(speechSupported) window.speechSynthesis.cancel();
+  if(curAudio){ curAudio.pause(); curAudio = null; }
+  document.querySelectorAll('.sentence-btn').forEach(b => b.classList.remove('playing'));
+}
+function speakTTS(text, btn){
+  if(!speechSupported){ return; }
+  if(!cachedVoices.length) refreshVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.82;
+  const v = pickVoice(); if(v) u.voice = v;
+  btn.classList.add('playing');
+  u.onend = u.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(u);
+}
+function play(btn){
+  stopAll();
+  const all = Array.prototype.slice.call(document.querySelectorAll('.sentence-btn'));
+  const idx = all.indexOf(btn) + 1;
+  const a = new Audio(btn.getAttribute('data-src') || 'audio/slide-' + (idx < 10 ? '0' : '') + idx + '.mp3');
+  let fell = false;
+  const fb = () => { if(fell) return; fell = true; speakTTS(btn.getAttribute('data-say'), btn); };
+  a.addEventListener('error', fb);
+  const clip = /#t=[\d.]+,([\d.]+)/.exec(a.src);
+  if(clip){ const end = +clip[1]; a.addEventListener('timeupdate', () => { if(a.currentTime >= end){ a.pause(); btn.classList.remove('playing'); } }); a.addEventListener('pause', () => btn.classList.remove('playing')); }
+  a.addEventListener('ended', () => btn.classList.remove('playing'));
+  btn.classList.add('playing');
+  const p = a.play();
+  if(p && p.catch) p.catch(e => { if(!(e && e.name === 'AbortError')) fb(); });
+  curAudio = a;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sentence-btn');
+  if(b){ e.stopPropagation(); play(b); return; }
+  const r = e.target.closest('.rv');
+  if(r){ const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? '看答案' : '收起'; }
+});
+function render(){
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+  prevBtn.disabled = current === 0; nextBtn.disabled = current === slides.length - 1;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  stopAll();
+  window.scrollTo(0, 0);
+  try{ history.replaceState(null, '', '#' + (current + 1)); }catch(e){}
+}
+function goTo(i){ if(i < 0 || i >= slides.length) return; current = i; render(); }
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+document.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') goTo(current - 1); if(e.key === 'ArrowRight') goTo(current + 1); });
+let tx = null;
+document.querySelector('.stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+document.querySelector('.stage').addEventListener('touchend', e => {
+  if(tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if(dx > 60) goTo(current - 1); if(dx < -60) goTo(current + 1); tx = null;
+});
+slides.forEach((_, i) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 頁'); b.addEventListener('click', () => goTo(i)); dotsWrap.appendChild(b); });
+const start = parseInt((location.hash || '').replace('#', ''), 10);
+current = isNaN(start) ? 0 : Math.max(0, Math.min(slides.length - 1, start - 1));
+render();
+</script>
+<script src="/dict/dict.js?v=20261118a" defer></script>
+</body>
+</html>

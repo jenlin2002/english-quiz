@@ -63,3 +63,20 @@
     }
     if(!hitW){ ok = false; msg = '這一題要練習 with 附帶狀況（with + 受詞 + V-ing／p.p.／on／off…），但沒有偵測到，可以再試著說像 "He fell asleep with the TV on." 或 "She sat with her eyes closed." 這樣的句子。'; }
     else { msg = '偵測到「with + 受詞 + 分詞／形容詞／副詞」的附帶狀況，符合這題要練習的重點！'; }
+  } else if(q.checkType === 'itsubj'){
+    const okIt = /\bit\s+(?:is|was|isn't|wasn't|will be|would be|can be|seems|seemed|feels|felt|looks|looked)\s+(?:(?:very|really|so|quite|too|not|always|sometimes|a bit|a little|pretty|kind of)\s+)*[a-z]+\s+(?:for|of)\s+[a-z]+\s+to\s+[a-z]+/.test(lower)
+      || /\bit\s*(?:'s|\s+is|\s+was)\s+(?:(?:very|really|so|quite|too|not)\s+)*[a-z]+\s+to\s+[a-z]+/.test(lower)
+      || /\bit\s+(?:takes|took|will take|would take|usually takes|always takes|often takes|costs|cost|will cost)\s+(?:me|him|her|us|them|you|my\s+[a-z]+|[a-z]+)?\s*(?:about\s+|around\s+|almost\s+|more than\s+|only\s+|at least\s+)?(?:[a-z0-9]+\s+){1,3}to\s+[a-z]+/.test(lower)
+      || /\bit\s*(?:'s|\s+is|\s+was|\s+seems|\s+seemed)\s+(?:(?:very|really|so|quite|not)\s+)*(?:[a-z]+|a\s+[a-z]+)\s+that\s+[a-z]+/.test(lower);
+    if(!okIt){ ok = false; msg = '這一題要練習虛主詞 it（It is＋形容詞＋for／of 人＋to V，或 It takes me＋時間＋to V），但沒有偵測到，可以再試著說像 "It is hard for me to wake up early." 或 "It takes me twenty minutes to walk to school." 這樣的句子。'; }
+    else { msg = '偵測到虛主詞 it 的句型，符合這題要練習的重點！真正的主詞放在後面的 to V 或 that 子句。'; }
+  } else if(q.checkType === 'itobj'){
+    if(!/\b(?:find|finds|found|make|makes|made|think|thinks|thought|consider|considers|considered|feel|feels|felt|believe|believes|believed|keep|keeps)\s+it\s+(?:(?:very|really|so|quite|too|a bit|a little|more|less|much|pretty)\s+)*(?:[a-z]+(?:er)?|a\s+[a-z]+(?:\s+[a-z]+)?)\s+(?:for\s+[a-z]+\s+)?(?:to\s+[a-z]+|that\s+[a-z]+)/.test(lower)){ ok = false; msg = '這一題要練習虛受詞 it（find／make／think＋it＋形容詞＋to V），但沒有偵測到，可以再試著說像 "I find it interesting to learn English." 這樣的句子。記得 it 不能省略。'; }
+    else { msg = '偵測到「find／make／think＋it＋形容詞＋to V」的虛受詞，符合這題要練習的重點！'; }
+  } else if(q.checkType === 'quantof'){
+    if(!/\b(?:some|many|most|all|none|both|half|one|two|three|four|five|each|several|few|a few|neither|either|any|much)\s+of\s+(?:whom|which|whose)\b/.test(lower)){ ok = false; msg = '這一題要練習「數量詞＋of whom／which」（…, most of whom…），但沒有偵測到，可以再試著說像 "I have three cousins, two of whom live in Taipei." 這樣的句子。'; }
+    else if(/\bof\s+them\s+(?:is|are|was|were|like|likes|live|lives)\b/.test(lower) && !/\band\s+(?:some|many|most|all|none|both|two|three)\s+of\s+them\b/.test(lower)){ ok = false; msg = '偵測到 of them：兩個子句只用逗號連接時，要改成 of whom（人）或 of which（事物）。'; }
+    else { msg = '偵測到「數量詞＋of whom／which」，符合這題要練習的重點！'; }
+  } else if(q.checkType === 'quasias'){
+    if(!/\bas\s+is\s+(?:often|usually|always)\s+the\s+case\b|\bas\s+(?:i|we|you|they|he|she|everyone)\s+(?:expected|thought|said|know|knew|can see|could see|guessed|predicted)\b|\bas\s+is\s+(?:known|said|expected|shown|mentioned)\b|\bsuch\s+(?:a\s+|an\s+)?(?:[a-z]+\s+){0,2}?[a-z]+\s+as\b|\bthe\s+same\s+(?:[a-z]+\s+){0,2}?as\b|\b(?:more|less|fewer)\s+(?:[a-z]+\s+){0,3}?than\s+(?:i|we|you|they|he|she|anyone|is|was|are|were|can|could|necessary|needed)\b/.test(lower)){ ok = false; msg = '這一題要練習準關代 as／than（As is often the case with…、such…as、the same…as、more…than I could…），但沒有偵測到，可以再試著說像 "As is often the case with students, I feel sleepy after lunch." 這樣的句子。'; }
+    else { msg = '偵測到準關代 as／than 的句型，符合這題要練習的重點！'; }

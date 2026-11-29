@@ -72,14 +72,14 @@ const LISTENING_QUESTIONS = [
   {
     type: "看圖辨義", text: "請看照片，點按鈕聽題目與三個選項，選出正確答案。",
     audioQuestion: "Which sentence fits the picture?", image: "../../course2/img/laptop.jpg", imageCredit: "Photo from Pexels (pexels.com)",
-    options: ["She is typing on her laptop with a cup of coffee beside her.", "She is typing on her laptop with beside her a cup of coffee.", "She is typing on her laptop with a cup of coffee to beside her."], answer: 0,
-    note: "【with＋受詞＋介系詞片語】with a cup of coffee beside her，所以答案是 (A)。"
+    options: ["The person is typing on a laptop with a cup of coffee beside it.", "The person is typing on a laptop with beside it a cup of coffee.", "The person is typing on a laptop with a cup of coffee to beside it."], answer: 0,
+    note: "【with＋受詞＋介系詞片語】with a cup of coffee beside it，所以答案是 (A)。"
   },
   {
     type: "看圖辨義", text: "請看照片，點按鈕聽題目與三個選項，選出正確答案。",
     audioQuestion: "Which sentence fits the picture?", image: "../../course2/img/grocery.jpg", imageCredit: "Photo from Pexels (pexels.com)",
-    options: ["She is reaching for a jar with her arm raised high.", "She is reaching for a jar with her arm raising high.", "She is reaching for a jar with raised her arm high."], answer: 0,
-    note: "【with＋受詞＋p.p.】手臂「被舉高」：with her arm raised，所以答案是 (A)。"
+    options: ["The shopper is reaching for a jar with one arm raised high.", "The shopper is reaching for a jar with one arm raising high.", "The shopper is reaching for a jar with raised one arm high."], answer: 0,
+    note: "【with＋受詞＋p.p.】手臂「被舉高」：with one arm raised，所以答案是 (A)。"
   },
   {
     type: "看圖辨義", text: "請看照片，點按鈕聽題目與三個選項，選出正確答案。",
