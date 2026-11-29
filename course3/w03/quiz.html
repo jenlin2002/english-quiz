@@ -459,14 +459,14 @@ const LISTENING_QUESTIONS = [
   {
     type: "看圖辨義", text: "請看照片，點按鈕聽題目與三個選項，選出正確答案。",
     audioQuestion: "Which sentence fits the picture?", image: "../../course2/img/laptop.jpg", imageCredit: "Photo from Pexels (pexels.com)",
-    options: ["She is typing on her laptop with a cup of coffee beside her.", "She is typing on her laptop with beside her a cup of coffee.", "She is typing on her laptop with a cup of coffee to beside her."], answer: 0,
-    note: "【with＋受詞＋介系詞片語】with a cup of coffee beside her，所以答案是 (A)。"
+    options: ["The person is typing on a laptop with a cup of coffee beside it.", "The person is typing on a laptop with beside it a cup of coffee.", "The person is typing on a laptop with a cup of coffee to beside it."], answer: 0,
+    note: "【with＋受詞＋介系詞片語】with a cup of coffee beside it，所以答案是 (A)。"
   },
   {
     type: "看圖辨義", text: "請看照片，點按鈕聽題目與三個選項，選出正確答案。",
     audioQuestion: "Which sentence fits the picture?", image: "../../course2/img/grocery.jpg", imageCredit: "Photo from Pexels (pexels.com)",
-    options: ["She is reaching for a jar with her arm raised high.", "She is reaching for a jar with her arm raising high.", "She is reaching for a jar with raised her arm high."], answer: 0,
-    note: "【with＋受詞＋p.p.】手臂「被舉高」：with her arm raised，所以答案是 (A)。"
+    options: ["The shopper is reaching for a jar with one arm raised high.", "The shopper is reaching for a jar with one arm raising high.", "The shopper is reaching for a jar with raised one arm high."], answer: 0,
+    note: "【with＋受詞＋p.p.】手臂「被舉高」：with one arm raised，所以答案是 (A)。"
   },
   {
     type: "看圖辨義", text: "請看照片，點按鈕聽題目與三個選項，選出正確答案。",
@@ -1577,6 +1577,16 @@ function analyzeSpeaking(q, transcript){
     }
     if(!hitW){ ok = false; msg = '這一題要練習 with 附帶狀況（with + 受詞 + V-ing／p.p.／on／off…），但沒有偵測到，可以再試著說像 "He fell asleep with the TV on." 或 "She sat with her eyes closed." 這樣的句子。'; }
     else { msg = '偵測到「with + 受詞 + 分詞／形容詞／副詞」的附帶狀況，符合這題要練習的重點！'; }
+  } else if(q.checkType === 'itsubj'){
+    const okIt = /\bit\s+(?:is|was|isn't|wasn't|will be|would be|can be|seems|seemed|feels|felt|looks|looked)\s+(?:(?:very|really|so|quite|too|not|always|sometimes|a bit|a little|pretty|kind of)\s+)*[a-z]+\s+(?:for|of)\s+[a-z]+\s+to\s+[a-z]+/.test(lower)
+      || /\bit\s*(?:'s|\s+is|\s+was)\s+(?:(?:very|really|so|quite|too|not)\s+)*[a-z]+\s+to\s+[a-z]+/.test(lower)
+      || /\bit\s+(?:takes|took|will take|would take|usually takes|always takes|often takes|costs|cost|will cost)\s+(?:me|him|her|us|them|you|my\s+[a-z]+|[a-z]+)?\s*(?:about\s+|around\s+|almost\s+|more than\s+|only\s+|at least\s+)?(?:[a-z0-9]+\s+){1,3}to\s+[a-z]+/.test(lower)
+      || /\bit\s*(?:'s|\s+is|\s+was|\s+seems|\s+seemed)\s+(?:(?:very|really|so|quite|not)\s+)*(?:[a-z]+|a\s+[a-z]+)\s+that\s+[a-z]+/.test(lower);
+    if(!okIt){ ok = false; msg = '這一題要練習虛主詞 it（It is＋形容詞＋for／of 人＋to V，或 It takes me＋時間＋to V），但沒有偵測到，可以再試著說像 "It is hard for me to wake up early." 或 "It takes me twenty minutes to walk to school." 這樣的句子。'; }
+    else { msg = '偵測到虛主詞 it 的句型，符合這題要練習的重點！真正的主詞放在後面的 to V 或 that 子句。'; }
+  } else if(q.checkType === 'itobj'){
+    if(!/\b(?:find|finds|found|make|makes|made|think|thinks|thought|consider|considers|considered|feel|feels|felt|believe|believes|believed|keep|keeps)\s+it\s+(?:(?:very|really|so|quite|too|a bit|a little|more|less|much|pretty)\s+)*(?:[a-z]+(?:er)?|a\s+[a-z]+(?:\s+[a-z]+)?)\s+(?:for\s+[a-z]+\s+)?(?:to\s+[a-z]+|that\s+[a-z]+)/.test(lower)){ ok = false; msg = '這一題要練習虛受詞 it（find／make／think＋it＋形容詞＋to V），但沒有偵測到，可以再試著說像 "I find it interesting to learn English." 這樣的句子。記得 it 不能省略。'; }
+    else { msg = '偵測到「find／make／think＋it＋形容詞＋to V」的虛受詞，符合這題要練習的重點！'; }
   } else if(q.checkType === 'perfect'){
     if(!hasPerfect){ ok = false; msg = '這一題要練習現在完成式（have / has + 過去分詞），但你的回答裡沒有偵測到這個結構，可以再試著用像 "I have been to ..." 或 "I have already ..." 這樣的句型回答一次。'; }
     else { msg = '偵測到你用了「have / has + 過去分詞」的現在完成式結構，符合這題要練習的文法重點！'; }
