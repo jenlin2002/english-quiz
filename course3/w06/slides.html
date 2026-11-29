@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三期 第 6 週 投影片｜關係詞進階：介系詞＋關代、準關代 as / than</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&family=Lato:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk-bg:#1B3A2F; --paper:#F7F3E8; --paper-2:#EFE9D8; --chalk-yellow:#E8B94A; --chalk-red:#D97A6C;
+  --chalk-green:#7FB69A; --ink:#2B2B2B; --ink-soft:#5B5B52; --line:#D8D0BA; --deep:#1F5E43; --orange:#B5651D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chalk-bg);font-family:'Noto Sans TC',sans-serif;color:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2A4A3C;flex-wrap:wrap;gap:10px}
+.title-block{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--chalk-yellow);font-weight:700}
+h1.page{font-family:'Kalam',cursive;font-size:18px;color:var(--paper)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.home-link{font-size:13px;color:var(--chalk-green);text-decoration:none;padding:8px 14px;border:1px solid #2A4A3C;border-radius:20px;transition:border-color .15s}
+.home-link:hover{border-color:var(--chalk-green)}
+.quiz-link{font-size:13px;color:var(--chalk-bg);background:var(--chalk-yellow);text-decoration:none;padding:8px 16px;border-radius:20px;font-weight:700;transition:opacity .15s}
+.quiz-link:hover{opacity:.85}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;overflow:hidden}
+.slide-frame{--u:1cqw;container-type:inline-size;max-width:100%;max-height:100%;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4);position:relative}
+.s{position:absolute;inset:0;display:none;padding:calc(var(--u)*3.2) calc(var(--u)*4.6);font-size:calc(var(--u)*1.55);line-height:1.55;overflow:hidden;color:var(--ink)}
+.s.active{display:block}
+.s.paper{background:var(--paper)}
+.s.dark{background:var(--chalk-bg);color:var(--paper)}
+.s h2{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*3);color:var(--ink);margin-bottom:calc(var(--u)*1.6)}
+.title{flex-direction:column;justify-content:center}
+.title.active{display:flex}
+.title .week{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.2em;color:var(--chalk-yellow);font-size:calc(var(--u)*1.3);margin-bottom:calc(var(--u)*1.6)}
+.title h1.big{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*6.2);line-height:1.2;color:var(--paper)}
+.title .en-sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*2);color:#9AA89C;margin-top:calc(var(--u)*1.2)}
+.venn{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*-4);width:calc(var(--u)*34);height:calc(var(--u)*20)}
+.venn span{position:absolute;top:0;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*1.5)}
+.venn .c1{left:0;background:rgba(127,182,154,.28);color:var(--chalk-green)}
+.venn .c2{left:calc(var(--u)*12);background:rgba(232,185,74,.25);color:var(--chalk-yellow)}
+.cards{display:grid;gap:calc(var(--u)*1.6)}
+.cards.n1{grid-template-columns:1fr}.cards.n2{grid-template-columns:1fr 1fr}.cards.n3{grid-template-columns:1fr 1fr 1fr}.cards.n4{grid-template-columns:1fr 1fr}
+.card{background:var(--paper-2);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.7) calc(var(--u)*2);min-width:0}
+.card h3{font-family:'Noto Serif TC',serif;font-size:calc(var(--u)*2.2);color:var(--deep);margin-bottom:calc(var(--u)*.2)}
+.card.o h3{color:var(--orange)}
+.card .sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-bottom:calc(var(--u)*.9)}
+.card .row{margin-bottom:calc(var(--u)*.5);font-size:calc(var(--u)*1.4)}
+.card .row b{display:block;font-size:calc(var(--u)*1.35);color:var(--ink)}
+.ex{background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.9) calc(var(--u)*1.3);margin-top:calc(var(--u)*.9)}
+.ex .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.ex .en b{color:var(--deep)}
+.ex .en i{color:var(--orange);font-style:normal;font-weight:700}
+.ex.o .en b{color:var(--orange)}
+.ex .zh{font-style:italic;font-size:calc(var(--u)*1.3);color:var(--ink-soft);margin-top:calc(var(--u)*.2)}
+.sentence-btn{display:inline-flex;vertical-align:middle;margin-left:calc(var(--u)*.6);width:max(22px,calc(var(--u)*2.1));height:max(22px,calc(var(--u)*2.1));border-radius:50%;border:1.5px solid var(--chalk-yellow);background:rgba(27,58,47,.9);color:var(--chalk-yellow);font-size:max(10px,calc(var(--u)*.95));cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s,background .15s}
+.sentence-btn:hover{transform:scale(1.12);background:var(--chalk-yellow);color:var(--chalk-bg)}
+.sentence-btn.playing{background:var(--chalk-yellow);color:var(--chalk-bg);animation:pulse .9s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.25)}50%{box-shadow:0 2px 16px rgba(232,185,74,.85)}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.6);margin-bottom:calc(var(--u)*1.4)}
+.chip{background:var(--deep);color:var(--paper);border-radius:999px;padding:calc(var(--u)*.4) calc(var(--u)*1.4);font-weight:700;font-size:calc(var(--u)*1.5)}
+.arrow{color:var(--ink-soft)}
+.note{background:var(--paper-2);border-left:calc(var(--u)*.35) solid var(--chalk-yellow);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*1.6);margin-top:calc(var(--u)*1.3);font-size:calc(var(--u)*1.45)}
+table.t{width:100%;border-collapse:collapse;font-size:calc(var(--u)*1.45);background:#fff;border-radius:calc(var(--u)*.8);overflow:hidden}
+table.t th{background:var(--deep);color:var(--paper);text-align:left;padding:calc(var(--u)*.8) calc(var(--u)*1.2);font-family:'Noto Sans TC';font-size:calc(var(--u)*1.3)}
+table.t td{padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-bottom:1px solid var(--line);vertical-align:top}
+.qas{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7) calc(var(--u)*2)}
+.qa{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);align-items:center;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-size:calc(var(--u)*1.45)}
+.qa .n{font-family:'Space Mono',monospace;color:var(--orange);font-weight:700}
+.qa .q{flex:1 1 55%;min-width:0}
+.rv{font:inherit;font-weight:700;font-size:calc(var(--u)*1.2);border:1px solid var(--deep);background:transparent;color:var(--deep);border-radius:999px;padding:calc(var(--u)*.2) calc(var(--u)*1);cursor:pointer}
+.rv:hover{background:var(--deep);color:var(--paper)}
+.ans{color:var(--deep);font-weight:700;flex-basis:100%;padding-left:calc(var(--u)*2)}
+.top5{display:grid;gap:calc(var(--u)*.8)}
+.t5{display:flex;gap:calc(var(--u)*1.2);align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.8) calc(var(--u)*1.3)}
+.t5 .rank{font-family:'Space Mono',monospace;font-weight:700;font-size:calc(var(--u)*2.2);color:var(--orange);line-height:1}
+.t5 .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.t5 .why{font-size:calc(var(--u)*1.3);color:var(--ink-soft)}
+.bad{color:#9C3B2C;text-decoration:line-through}
+.good{color:var(--deep);font-weight:700}
+.tight .card{padding:calc(var(--u)*1) calc(var(--u)*1.5)}
+.tight .card h3{font-size:calc(var(--u)*1.9)}
+.tight .ex{margin-top:calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*1)}
+.tight .ex .en{font-size:calc(var(--u)*1.5)}
+.tight .ex .zh{font-size:calc(var(--u)*1.2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.lead{font-size:calc(var(--u)*1.5);color:var(--ink-soft);margin:calc(var(--u)*-.8) 0 calc(var(--u)*1.2)}
+ul.b{margin-left:calc(var(--u)*1.8)}ul.b li{margin-bottom:calc(var(--u)*.4)}
+.wc{border-bottom:.2em solid var(--wc);padding:0 .08em;white-space:nowrap}
+.wc sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--wc);margin-left:.15em;font-weight:700}
+.wc.n{--wc:#1d6fa5}.wc.pr{--wc:#7a4bb0}.wc.v{--wc:#c0392b}.wc.aj{--wc:#1f7a4d}.wc.av{--wc:#b5651d}.wc.pp{--wc:#12847c}.wc.cj{--wc:#b03a76}.wc.it{--wc:#7d7d12}
+.sg{border-bottom:.2em solid var(--sg);padding:0 .08em}
+.sg sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--sg);margin-left:.15em;font-weight:700}
+.sg.S{--sg:#1f7a4d}.sg.V{--sg:#c0392b}.sg.O{--sg:#b5651d}.sg.C{--sg:#1d6fa5}.sg.IO{--sg:#c98a2b}.sg.DO{--sg:#a0521a}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5) calc(var(--u)*1.2);font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-top:calc(var(--u)*1)}
+.hl{border-bottom:.28em solid rgba(232,185,74,.8)}
+
+.hl2{border-bottom:.28em solid rgba(127,182,154,.9)}
+.arrow-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:var(--paper);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;z-index:6}
+.arrow-btn:hover{background:rgba(0,0,0,.7)}
+.arrow-btn:disabled{opacity:.25;cursor:default}
+.arrow-btn.prev{left:24px}.arrow-btn.next{right:24px}
+footer{padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #2A4A3C}
+.counter{font-family:'Space Mono',monospace;font-size:14px;color:var(--chalk-green);min-width:70px;text-align:center}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.dot{width:8px;height:8px;border-radius:50%;background:#3A5648;cursor:pointer;border:none;padding:0;transition:background .15s,transform .15s}
+.dot.active{background:var(--chalk-yellow);transform:scale(1.3)}
+@media (max-width:760px){
+  .arrow-btn{width:38px;height:38px;font-size:16px}.arrow-btn.prev{left:8px}.arrow-btn.next{right:8px}
+  h1.page{font-size:14px}footer{flex-wrap:wrap}
+  .stage{align-items:flex-start;overflow:auto;padding:10px}
+  .slide-frame{--u:2.7vw;aspect-ratio:auto;height:auto;min-height:calc(100vh - 200px);overflow:visible;container-type:normal}
+  .s{position:relative;inset:auto;min-height:calc(100vh - 200px);padding:18px 16px 60px;overflow:visible;font-size:15px}
+  .s h2{font-size:24px}.title h1.big{font-size:34px}.title .en-sub{font-size:16px}.title .week{font-size:12px}
+  .card h3{font-size:19px}.card .sub{font-size:13px}.card .row,.card .row b{font-size:14px}
+  .ex .en{font-size:16px}.ex .zh{font-size:13px}.chip{font-size:14px}.note,table.t,.qa{font-size:14px}table.t th{font-size:13px}
+  .t5 .en{font-size:16px}.t5 .why{font-size:13px}.t5 .rank{font-size:22px}.lead{font-size:14px}.rv{font-size:12px}
+  .cards.n2,.cards.n3,.cards.n4,.two,.qas{grid-template-columns:1fr}
+  .venn{display:none}.arrow-btn{position:fixed}
+  .sentence-btn{width:26px;height:26px;font-size:12px}
+}
+.tl{display:block;width:100%;height:auto;margin:calc(var(--u)*.6) 0 calc(var(--u)*.2)}
+.tl .ax{stroke:var(--ink-soft);stroke-width:2}
+.tl .axh{fill:var(--ink-soft)}
+.tl .nowl{stroke:var(--orange);stroke-width:2;stroke-dasharray:4 3}
+.tl text{font-family:'Noto Sans TC',sans-serif;font-size:11.5px;fill:var(--ink)}
+.tl .mut{fill:var(--ink-soft)}
+.tl .nowt{fill:var(--orange);font-weight:700}
+.tl .dc{fill:var(--orange)} .tl .dp{fill:var(--deep)} .tl .dq{fill:#7a4bb0}
+.tl .tc{fill:var(--orange);font-weight:700} .tl .tp{fill:var(--deep);font-weight:700} .tl .tq{fill:#7a4bb0;font-weight:700}
+.tl .arc{fill:none;stroke:var(--orange);stroke-width:2.5}
+.tl .arcq{fill:none;stroke:#7a4bb0;stroke-width:2.5}
+.tl .arh{fill:var(--orange)} .tl .arhq{fill:#7a4bb0}
+.tl .bc{fill:var(--orange)} .tl .bp{fill:var(--deep)}
+.tl .cap{stroke:var(--deep);stroke-width:3}
+.tl .dash{stroke:var(--orange);stroke-width:3;stroke-dasharray:3 4}
+.tl .dead{stroke:var(--deep);stroke-width:2.5}
+.tl .ck{fill:none;stroke:var(--deep);stroke-width:3}
+</style>
+<style>/* arrow-visible 2026-11-22 */
+.arrow-btn{z-index:6;background:rgba(247,243,232,.92);color:#1B3A2F;box-shadow:0 2px 10px rgba(0,0,0,.45);font-weight:900}
+.arrow-btn:hover{background:#E8B94A;color:#1B3A2F}
+.arrow-btn:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <div class="eyebrow">COURSE III · WEEK 6 · SLIDES</div>
+    <h1 class="page">關係詞進階：介系詞＋關代、準關代 as / than</h1>
+  </div>
+  <div class="nav-actions">
+    <a class="home-link" href="../index.html">🏠 回總目錄</a>
+    <a class="quiz-link" href="quiz.html">📝 前往測驗</a>
+  </div>
+</header>
+<div class="stage">
+  <button class="arrow-btn prev" id="prevBtn" aria-label="上一頁">‹</button>
+  <div class="slide-frame">
+<section class="s dark title"><div class="week">WEEK 6 · COURSE III</div><h1 class="big">關係詞進階：介系詞＋關代、準關代 as / than</h1><div class="en-sub">Advanced Relative Clauses: Preposition + which/whom, as and than</div><div class="venn"><span class="c1">in which</span><span class="c2">as / than</span></div></section>
+<section class="s paper"><h2>本週目標與暖身</h2><div class="cards n2"><div class="card g"><h3>本週目標</h3><ul class="b"><li>回收關代 who、which、that、whose</li><li>介系詞＋whom／which：介系詞從哪裡來、可以放哪裡</li><li>數量詞＋of＋whom／which：some of whom、most of which</li><li>準關代 as：such…as、the same…as、as is often the case</li><li>準關代 than：more…than is needed</li></ul></div><div class="card o"><h3>暖身：介系詞跑到哪裡去了？</h3><div class="qas"><div class="qa"><span class="n">1</span><span class="q">This is the house. I grew up in the house.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>兩句合併時，in 要跟著一起走</span></div><div class="qa"><span class="n">2</span><span class="q">This is the house in which I grew up.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>介系詞放在 which 前面（正式）</span></div><div class="qa"><span class="n">3</span><span class="q">This is the house (that) I grew up in.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>介系詞留在句尾（口語）</span></div></div></div></div></section>
+<section class="s paper"><h2>回收：關係代名詞怎麼選</h2><table class="t"><thead><tr><th>先行詞</th><th>主格</th><th>受格</th><th>所有格</th></tr></thead><tbody><tr><td>人</td><td>who／that</td><td>whom／who／that</td><td>whose</td></tr><tr><td>事物、動物</td><td>which／that</td><td>which／that</td><td>whose／of which</td></tr><tr><td>介系詞後面</td><td>—</td><td>whom（人）／which（事物）</td><td>—</td></tr></tbody></table><div class="two"><div><div class="ex g"><div class="en">The girl <b>who</b> sits next to me is from Japan. <button class="sentence-btn" data-src="audio/all.mp3#t=0.00,2.70" type="button" data-say="The girl who sits next to me is from Japan." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 主格</div></div><div class="ex g"><div class="en">The book <b>(that)</b> I borrowed is very long. <button class="sentence-btn" data-src="audio/all.mp3#t=3.15,5.48" type="button" data-say="The book (that) I borrowed is very long." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 受格可以省略</div></div></div><div><div class="ex o"><div class="en">The boy <b>whose</b> bike was stolen is upset. <button class="sentence-btn" data-src="audio/all.mp3#t=5.93,8.51" type="button" data-say="The boy whose bike was stolen is upset." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 所有格</div></div><div class="note">介系詞後面只能用 whom 或 which，不能用 that、who。</div></div></div></section>
+<section class="s paper"><h2>介系詞＋whom／which：介系詞從哪裡來？</h2><div class="cards n2"><div class="card g"><h3>看原本的句子</h3><div class="sub">From the verb phrase</div><div class="ex g"><div class="en">I talked <b>with</b> the man. → the man <b>with whom</b> I talked <button class="sentence-btn" data-src="audio/all.mp3#t=8.96,12.57" type="button" data-say="I talked with the man. → the man with whom I talked" aria-label="播放這個句子">🔊</button></div><div class="zh">→ talk with</div></div><div class="ex g"><div class="en">I am interested <b>in</b> this topic. → the topic <b>in which</b> I am interested <button class="sentence-btn" data-src="audio/all.mp3#t=13.02,17.97" type="button" data-say="I am interested in this topic. → the topic in which I am interested" aria-label="播放這個句子">🔊</button></div><div class="zh">→ be interested in</div></div><div class="ex g"><div class="en">We depend <b>on</b> the river. → the river <b>on which</b> we depend <button class="sentence-btn" data-src="audio/all.mp3#t=18.42,22.24" type="button" data-say="We depend on the river. → the river on which we depend" aria-label="播放這個句子">🔊</button></div><div class="zh">→ depend on</div></div></div><div class="card o"><h3>兩種位置</h3><div class="sub">Two positions</div><div class="ex o"><div class="en">This is the man <b>to whom</b> I sent the letter. <button class="sentence-btn" data-src="audio/all.mp3#t=22.69,25.25" type="button" data-say="This is the man to whom I sent the letter." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 介系詞在前（正式、書面）</div></div><div class="ex o"><div class="en">This is the man (who／that) I sent the letter <b>to</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=25.70,28.75" type="button" data-say="This is the man (who／that) I sent the letter to." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 介系詞在句尾（口語）</div></div><p class="row"><b>✗ </b><s>the man to who I sent…</s>　<s>the man to that I sent…</s></p><div class="note">片語動詞不拆開：the baby (whom) she looks after，不說 after whom she looks。</div></div></div></section>
+<section class="s paper"><h2>介系詞＋which ＝ 關係副詞</h2><table class="t"><thead><tr><th>介系詞＋which</th><th>關係副詞</th><th>例句</th></tr></thead><tbody><tr><td>in／at which（地方）</td><td>where</td><td><div>This is the town <b>in which</b> I was born. <button class="sentence-btn" data-src="audio/all.mp3#t=29.20,31.63" type="button" data-say="This is the town in which I was born." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（這是我出生的小鎮＝where I was born）</span></div></td></tr><tr><td>on／in which（時間）</td><td>when</td><td><div>I remember the day <b>on which</b> we first met. <button class="sentence-btn" data-src="audio/all.mp3#t=32.08,34.68" type="button" data-say="I remember the day on which we first met." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我記得我們第一次見面的那天）</span></div></td></tr><tr><td>for which（理由）</td><td>why</td><td><div>That is the reason <b>for which</b> he left. <button class="sentence-btn" data-src="audio/all.mp3#t=35.13,37.37" type="button" data-say="That is the reason for which he left." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（那就是他離開的原因）</span></div></td></tr><tr><td>in which（方法）</td><td>how（不和 the way 連用）</td><td><div>I like the way <b>in which</b> she explains things. <button class="sentence-btn" data-src="audio/all.mp3#t=37.82,40.36" type="button" data-say="I like the way in which she explains things." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我喜歡她解釋事情的方式）</span></div></td></tr></tbody></table><div class="note">✗ <s>the way how she explains</s>：the way 和 how 只能用一個。</div></section>
+<section class="s paper"><h2>數量詞＋of＋whom／which</h2><div class="cards n2"><div class="card g"><h3>說「其中幾個」</h3><div class="sub">some of whom</div><div class="ex g"><div class="en">I have three cousins, <b>two of whom</b> live in Canada. <button class="sentence-btn" data-src="audio/all.mp3#t=40.81,43.93" type="button" data-say="I have three cousins, two of whom live in Canada." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 其中兩個住在加拿大</div></div><div class="ex g"><div class="en">He wrote ten songs, <b>most of which</b> became hits. <button class="sentence-btn" data-src="audio/all.mp3#t=44.38,47.47" type="button" data-say="He wrote ten songs, most of which became hits." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 其中大部分都很紅</div></div><div class="ex g"><div class="en">The students, <b>none of whom</b> had seen snow, were excited. <button class="sentence-btn" data-src="audio/all.mp3#t=47.92,51.32" type="button" data-say="The students, none of whom had seen snow, were excited." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 他們都沒看過雪</div></div><p class="row"><b>常見：</b>some／many／most／all／none／both／half／one／each＋of whom／which</p></div><div class="card o"><h3>為什麼不能用 them？</h3><div class="sub">whom, not them</div><p class="row"><b>✗ </b><s>I have three cousins, two of them live in Canada.</s></p><p class="row"><b>原因：</b>兩個子句只用逗號連接，缺連接詞</p><div class="ex o"><div class="en">I have three cousins, and two of <b>them</b> live in Canada. <button class="sentence-btn" data-src="audio/all.mp3#t=51.77,55.03" type="button" data-say="I have three cousins, and two of them live in Canada." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 加 and 才能用 them</div></div><div class="ex o"><div class="en">I have three cousins, two of <b>whom</b> live in Canada. <button class="sentence-btn" data-src="audio/all.mp3#t=55.48,58.60" type="button" data-say="I have three cousins, two of whom live in Canada." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 用 whom 本身就能連接</div></div><div class="note">of whom／of which 前面一定有逗號（非限定用法）。</div></div></div></section>
+<section class="s paper"><h2>所有格：whose ＝ the＋N＋of which</h2><div class="cards n2"><div class="card g"><h3>whose：人、事物都可以</h3><div class="sub">whose</div><div class="ex g"><div class="en">I know a girl <b>whose</b> father is a pilot. <button class="sentence-btn" data-src="audio/all.mp3#t=59.05,61.41" type="button" data-say="I know a girl whose father is a pilot." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 她的爸爸是機師</div></div><div class="ex g"><div class="en">Look at the house <b>whose</b> roof is red. <button class="sentence-btn" data-src="audio/all.mp3#t=61.86,64.00" type="button" data-say="Look at the house whose roof is red." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 屋頂是紅色的那間房子</div></div><div class="ex g"><div class="en">This is the author <b>whose</b> books I love. <button class="sentence-btn" data-src="audio/all.mp3#t=64.45,66.82" type="button" data-say="This is the author whose books I love." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我很愛他的書的那位作家</div></div></div><div class="card o"><h3>事物也可以用 of which</h3><div class="sub">the N of which</div><div class="ex o"><div class="en">Look at the house, <b>the roof of which</b> is red. <button class="sentence-btn" data-src="audio/all.mp3#t=67.27,69.83" type="button" data-say="Look at the house, the roof of which is red." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 書面語，和 whose 同義</div></div><div class="ex o"><div class="en">The car, <b>the price of which</b> was too high, didn't sell. <button class="sentence-btn" data-src="audio/all.mp3#t=70.28,73.50" type="button" data-say="The car, the price of which was too high, didn&#x27;t sell." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 那輛車價格太高，沒賣出去</div></div><div class="note">口語多用 whose；of which 常出現在正式文章、學測閱讀。</div></div></div></section>
+<section class="s paper"><h2>準關代 as（一）：such…as、the same…as</h2><div class="cards n2"><div class="card g"><h3>such＋名詞＋as</h3><div class="sub">such…as</div><div class="ex g"><div class="en">I have never seen <b>such</b> a beautiful sunset <b>as</b> this. <button class="sentence-btn" data-src="audio/all.mp3#t=73.95,77.09" type="button" data-say="I have never seen such a beautiful sunset as this." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我從沒看過像這樣美的夕陽</div></div><div class="ex g"><div class="en">Choose <b>such</b> friends <b>as</b> will help you grow. <button class="sentence-btn" data-src="audio/all.mp3#t=77.54,80.12" type="button" data-say="Choose such friends as will help you grow." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 選擇能幫助你成長的朋友</div></div><p class="row"><b>as 的角色：</b>代替前面的名詞，當子句的主詞或受詞</p></div><div class="card o"><h3>the same＋名詞＋as／that</h3><div class="sub">the same…as</div><div class="ex o"><div class="en">She wears <b>the same</b> dress <b>as</b> I do. <button class="sentence-btn" data-src="audio/all.mp3#t=80.57,82.75" type="button" data-say="She wears the same dress as I do." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 她穿的洋裝和我的同款</div></div><div class="ex o"><div class="en">This is <b>the same</b> bag <b>that</b> I lost yesterday. <button class="sentence-btn" data-src="audio/all.mp3#t=83.20,86.14" type="button" data-say="This is the same bag that I lost yesterday." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 這就是我昨天弄丟的那個包包</div></div><p class="row"><b>差別：</b>the same…as＝同款、同類；the same…that＝同一個</p><div class="note">as 後面常省略動詞：the same dress as mine。</div></div></div></section>
+<section class="s paper"><h2>準關代 as（二）：代替整個句子</h2><table class="t"><thead><tr><th>說法</th><th>意思</th><th>例句</th></tr></thead><tbody><tr><td>as is often the case (with)</td><td>…是常有的事</td><td><div><b>As is often the case with</b> teenagers, he stays up late. <button class="sentence-btn" data-src="audio/all.mp3#t=86.59,90.00" type="button" data-say="As is often the case with teenagers, he stays up late." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（青少年常這樣，他很晚睡）</span></div></td></tr><tr><td>as we expected</td><td>正如我們預期</td><td><div><b>As we expected</b>, the test was difficult. <button class="sentence-btn" data-src="audio/all.mp3#t=90.45,93.16" type="button" data-say="As we expected, the test was difficult." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（正如我們預期，考試很難）</span></div></td></tr><tr><td>as is known to all</td><td>眾所皆知</td><td><div><b>As is known to all</b>, the earth goes around the sun. <button class="sentence-btn" data-src="audio/all.mp3#t=93.61,96.69" type="button" data-say="As is known to all, the earth goes around the sun." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（眾所皆知，地球繞著太陽轉）</span></div></td></tr><tr><td>as you can see</td><td>如你所見</td><td><div><b>As you can see</b>, the room is a mess. <button class="sentence-btn" data-src="audio/all.mp3#t=97.14,99.51" type="button" data-say="As you can see, the room is a mess." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（你看，房間一團亂）</span></div></td></tr></tbody></table><div class="note">as 可以放句首；which 代替整句時只能放在後面：The test was difficult, which we expected.</div></section>
+<section class="s paper"><h2>準關代 than：比較句裡的主詞</h2><div class="cards n2"><div class="card g"><h3>more／less＋名詞＋than＋動詞</h3><div class="sub">than</div><div class="ex g"><div class="en">We spent <b>more money than was needed</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=99.96,102.20" type="button" data-say="We spent more money than was needed." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我們花的錢比需要的還多</div></div><div class="ex g"><div class="en">There are <b>more students than</b> can fit in the room. <button class="sentence-btn" data-src="audio/all.mp3#t=102.65,105.33" type="button" data-say="There are more students than can fit in the room." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 學生多到教室塞不下</div></div><p class="row"><b>than 的角色：</b>代替前面的名詞，當後面動詞的主詞（不能再加 it）</p></div><div class="card o"><h3>比較：不能再加主詞</h3><div class="sub">No extra subject</div><p class="row"><b>✗ </b><s>We spent more money than it was needed.</s></p><div class="ex o"><div class="en">He bought <b>more food than</b> we could eat. <button class="sentence-btn" data-src="audio/all.mp3#t=105.78,107.81" type="button" data-say="He bought more food than we could eat." aria-label="播放這個句子">🔊</button></div><div class="zh">→ than 當 eat 的受詞</div></div><div class="ex o"><div class="en">Don't take <b>more</b> medicine <b>than</b> is necessary. <button class="sentence-btn" data-src="audio/all.mp3#t=108.26,111.08" type="button" data-say="Don&#x27;t take more medicine than is necessary." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 不要吃超過需要的藥量</div></div><div class="note">看到 than 後面直接接 is／was／can…，就是準關代。</div></div></div></section>
+<section class="s paper"><h2>限定 vs 非限定：有沒有逗號</h2><table class="t"><thead><tr><th></th><th>限定（沒有逗號）</th><th>非限定（有逗號）</th></tr></thead><tbody><tr><td>例句</td><td>My brother <b>who lives in Tainan</b> is a doctor.</td><td>My brother, <b>who lives in Tainan</b>, is a doctor.</td></tr><tr><td>意思</td><td>我有好幾個哥哥，住台南的那個是醫生</td><td>我只有一個哥哥，他住台南，是醫生</td></tr><tr><td>可以用 that 嗎？</td><td>可以</td><td>不可以</td></tr><tr><td>可以省略關代嗎？</td><td>受格可以</td><td>不可以</td></tr></tbody></table><div class="note">專有名詞、獨一無二的人事物（my father、Taipei 101）後面一定用非限定。</div></section>
+<section class="s paper"><h2>易錯：介系詞、that、them</h2><div class="cards n2"><div class="card g"><h3>錯在哪裡？</h3><div class="sub">Common Mistakes</div><p class="row"><b>✗ </b><s>This is the room in that I study.</s>　→ in <b>which</b></p><p class="row"><b>✗ </b><s>The man to who I spoke was kind.</s>　→ to <b>whom</b></p><p class="row"><b>✗ </b><s>I have two sisters, both of them are tall.</s>　→ both of <b>whom</b></p><p class="row"><b>✗ </b><s>This is the way how he solved it.</s>　→ the way <b>(in which)</b>／<b>how</b></p></div><div class="card o"><h3>檢查三步驟</h3><div class="sub">Check</div><p class="row"><b>1. 找介系詞：</b>把子句放回原句，看缺哪個介系詞</p><p class="row"><b>2. 選關代：</b>介系詞後只能用 whom／which</p><p class="row"><b>3. 看逗號：</b>有逗號不能用 that；數量詞＋of 後用 whom／which</p><div class="ex o"><div class="en">I have two sisters, both of whom are tall. <button class="sentence-btn" data-src="audio/all.mp3#t=111.53,114.24" type="button" data-say="I have two sisters, both of whom are tall." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 改好了</div></div></div></div></section>
+<section class="s paper"><h2>示範：拆一個學測長句</h2><div class="card"><div class="ex"><div class="en">The village, <b>most of whose</b> young people have moved to the city, is facing a problem <b>to which</b> there is no easy answer, and, <b>as is often the case with</b> small towns, more houses stand empty <b>than are</b> used.<button class="sentence-btn" data-src="audio/all.mp3#t=114.69,127.92" type="button" data-say="The village, most of whose young people have moved to the city, is facing a problem to which there is no easy answer, and, as is often the case with small towns, more houses stand empty than are used." aria-label="播放這個句子">🔊</button></div></div></div><div class="two"><div><p class="lead">找出四個重點形式</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">most of whose young people</span><button class="rv" type="button">看答案</button><span class="ans" hidden>數量詞＋of＋whose：大多數的年輕人</span></div><div class="qa"><span class="n">2</span><span class="q">a problem to which there is no easy answer</span><button class="rv" type="button">看答案</button><span class="ans" hidden>an answer to a problem → to which</span></div><div class="qa"><span class="n">3</span><span class="q">as is often the case with small towns</span><button class="rv" type="button">看答案</button><span class="ans" hidden>準關代 as：小鎮常有的情況</span></div><div class="qa"><span class="n">4</span><span class="q">more houses stand empty than are used</span><button class="rv" type="button">看答案</button><span class="ans" hidden>準關代 than：當 are used 的主詞</span></div></div></div><div><p class="lead">主幹與翻譯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">主幹？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>The village is facing a problem.</span></div><div class="qa"><span class="n">2</span><span class="q">中文？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>這個村子的年輕人大多搬去城市，它面臨一個沒有簡單答案的問題；而且就像小鎮常見的情況，空著的房子比有人用的還多。</span></div></div></div></div></section>
+<section class="s paper"><h2>學生最常錯的 5 句</h2><div class="top5"><div class="t5"><span class="rank">1</span><div><div class="en"><span class="bad">This is the school in that I studied.</span> → <span class="good">This is the school in which I studied.</span></div><div class="why">介系詞後面不能用 that。</div></div></div><div class="t5"><span class="rank">2</span><div><div class="en"><span class="bad">The woman with who I worked was nice.</span> → <span class="good">The woman with whom I worked was nice.</span></div><div class="why">介系詞後面的人用 whom。</div></div></div><div class="t5"><span class="rank">3</span><div><div class="en"><span class="bad">He has many books, most of them are novels.</span> → <span class="good">He has many books, most of which are novels.</span></div><div class="why">只用逗號連接，要用 which 當連接。</div></div></div><div class="t5"><span class="rank">4</span><div><div class="en"><span class="bad">He gave me more money than it was needed.</span> → <span class="good">He gave me more money than was needed.</span></div><div class="why">than 已經當主詞，不能再加 it。</div></div></div><div class="t5"><span class="rank">5</span><div><div class="en"><span class="bad">As often the case, he was late.</span> → <span class="good">As is often the case, he was late.</span></div><div class="why">慣用語是 as is often the case。</div></div></div></div></section>
+<section class="s paper"><h2>快問快答 8 題</h2><div class="qas"><div class="qa"><span class="n">1</span><span class="q">This is the chair on ____ I sat. (which / that)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>which</span></div><div class="qa"><span class="n">2</span><span class="q">The teacher to ____ I spoke was helpful. (whom / who)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>whom</span></div><div class="qa"><span class="n">3</span><span class="q">I have two dogs, both of ____ are white. (which / them)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>which</span></div><div class="qa"><span class="n">4</span><span class="q">He has three sons, one of ____ is a doctor. (whom / them)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>whom</span></div><div class="qa"><span class="n">5</span><span class="q">She has the same phone ____ I do. (as / than)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>as</span></div><div class="qa"><span class="n">6</span><span class="q">____ is often the case, the bus was late. (As / Which)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>As</span></div><div class="qa"><span class="n">7</span><span class="q">We cooked more food ____ was needed. (than / as)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>than</span></div><div class="qa"><span class="n">8</span><span class="q">That's the reason ____ which she cried. (for / in)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>for</span></div></div></section>
+<section class="s paper"><h2>挑錯練習與中譯英</h2><div class="two"><div><p class="lead">挑錯：每句有一個錯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">The topic in that I am interested is history.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>that → which</span></div><div class="qa"><span class="n">2</span><span class="q">I met ten students, some of them were from Japan.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>them → whom</span></div><div class="qa"><span class="n">3</span><span class="q">I like the way how she sings.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>刪掉 how（或刪掉 the way）</span></div></div></div><div><p class="lead">中譯英</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">這是我和他談過話的那個人。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>This is the man with whom I talked.</span></div><div class="qa"><span class="n">2</span><span class="q">我有很多朋友，其中大多數住在台北。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>I have many friends, most of whom live in Taipei.</span></div><div class="qa"><span class="n">3</span><span class="q">正如我們預期的，他贏了比賽。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>As we expected, he won the game.</span></div></div></div></div></section>
+<section class="s paper"><h2>口說句型跟讀</h2><p class="lead">先按 🔊 聽，再跟著念；然後換成自己的生活。</p><div class="two"><div><div class="ex g"><div class="en">This is the town <b>in which</b> I grew up. <button class="sentence-btn" data-src="audio/all.mp3#t=128.37,130.54" type="button" data-say="This is the town in which I grew up." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 介系詞＋which</div></div><div class="ex g"><div class="en">My best friend is the person <b>with whom</b> I share everything. <button class="sentence-btn" data-src="audio/all.mp3#t=130.99,134.17" type="button" data-say="My best friend is the person with whom I share everything." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 介系詞＋whom</div></div><div class="ex g"><div class="en">I have four cousins, <b>two of whom</b> live in Kaohsiung. <button class="sentence-btn" data-src="audio/all.mp3#t=134.62,137.97" type="button" data-say="I have four cousins, two of whom live in Kaohsiung." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 數量詞＋of whom</div></div></div><div><div class="ex o"><div class="en"><b>As is often the case with</b> students, I get nervous before tests. <button class="sentence-btn" data-src="audio/all.mp3#t=138.42,142.39" type="button" data-say="As is often the case with students, I get nervous before tests." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 準關代 as</div></div><div class="ex o"><div class="en">I always buy <b>more snacks than</b> I can eat. <button class="sentence-btn" data-src="audio/all.mp3#t=142.84,145.42" type="button" data-say="I always buy more snacks than I can eat." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 準關代 than</div></div></div></div></section>
+<section class="s paper"><h2>重點整理與測驗說明</h2><div class="two"><div><table class="t"><thead><tr><th>形式</th><th>公式</th><th>意思</th></tr></thead><tbody><tr><td>介系詞＋關代</td><td>N＋prep.＋whom／which＋S＋V</td><td>…的那個人／東西</td></tr><tr><td>數量詞＋of</td><td>, some／most／all＋of whom／which</td><td>其中…</td></tr><tr><td>所有格</td><td>whose＋N／the N of which</td><td>…的…</td></tr><tr><td>準關代 as</td><td>such…as、the same…as、as is often the case</td><td>像…一樣、…是常有的</td></tr><tr><td>準關代 than</td><td>more＋N＋than＋V</td><td>比…更多</td></tr><tr><td>介系詞＋which</td><td>in which＝where、on which＝when、for which＝why</td><td>關係副詞</td></tr></tbody></table></div><div><div class="card o"><h3>本週測驗：64 題</h3><p class="row"><b>題型：</b>文法 20．閱讀 10．克漏字 4．單字 10．聽力 15．口說 5</p><ul class="b"><li>文法題分成介系詞＋關代、數量詞＋of、準關代 as／than 三類</li><li>閱讀是一篇「學校的社區菜園」的短文，文中用了很多本週句型</li></ul></div><div class="card g"><h3>回家作業</h3><ol class="b"><li>用 the place in which… 介紹一個你喜歡的地方。</li><li>用 …, most of whom… 介紹你的同學或家人。</li><li>用 As is often the case with… 寫一句常見的情況。</li></ol></div></div></div></section>
+  </div>
+  <button class="arrow-btn next" id="nextBtn" aria-label="下一頁">›</button>
+</div>
+<footer>
+  <div class="counter" id="counter">1 / 1</div>
+  <div class="dots" id="dots"></div>
+</footer>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll('.s'));
+const counter = document.getElementById('counter'), dotsWrap = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+let current = 0, curAudio = null;
+const speechSupported = typeof window.speechSynthesis !== 'undefined';
+let cachedVoices = [];
+function refreshVoices(){ if(speechSupported) cachedVoices = window.speechSynthesis.getVoices(); }
+if(speechSupported){ refreshVoices(); window.speechSynthesis.onvoiceschanged = refreshVoices; }
+function pickVoice(){
+  const en = cachedVoices.filter(v => v.lang && v.lang.startsWith('en'));
+  const rank = v => (/natural|neural|online|google/i.test(v.name) ? 4 : 0) + (v.lang === 'en-US' ? 1 : 0);
+  return en.sort((a, b) => rank(b) - rank(a))[0] || null;
+}
+function stopAll(){
+  if(speechSupported) window.speechSynthesis.cancel();
+  if(curAudio){ curAudio.pause(); curAudio = null; }
+  document.querySelectorAll('.sentence-btn').forEach(b => b.classList.remove('playing'));
+}
+function speakTTS(text, btn){
+  if(!speechSupported){ return; }
+  if(!cachedVoices.length) refreshVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.82;
+  const v = pickVoice(); if(v) u.voice = v;
+  btn.classList.add('playing');
+  u.onend = u.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(u);
+}
+function play(btn){
+  stopAll();
+  const all = Array.prototype.slice.call(document.querySelectorAll('.sentence-btn'));
+  const idx = all.indexOf(btn) + 1;
+  const a = new Audio(btn.getAttribute('data-src') || 'audio/slide-' + (idx < 10 ? '0' : '') + idx + '.mp3');
+  let fell = false;
+  const fb = () => { if(fell) return; fell = true; speakTTS(btn.getAttribute('data-say'), btn); };
+  a.addEventListener('error', fb);
+  const clip = /#t=[\d.]+,([\d.]+)/.exec(a.src);
+  if(clip){ const end = +clip[1]; a.addEventListener('timeupdate', () => { if(a.currentTime >= end){ a.pause(); btn.classList.remove('playing'); } }); a.addEventListener('pause', () => btn.classList.remove('playing')); }
+  a.addEventListener('ended', () => btn.classList.remove('playing'));
+  btn.classList.add('playing');
+  const p = a.play();
+  if(p && p.catch) p.catch(e => { if(!(e && e.name === 'AbortError')) fb(); });
+  curAudio = a;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sentence-btn');
+  if(b){ e.stopPropagation(); play(b); return; }
+  const r = e.target.closest('.rv');
+  if(r){ const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? '看答案' : '收起'; }
+});
+function render(){
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+  prevBtn.disabled = current === 0; nextBtn.disabled = current === slides.length - 1;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  stopAll();
+  window.scrollTo(0, 0);
+  try{ history.replaceState(null, '', '#' + (current + 1)); }catch(e){}
+}
+function goTo(i){ if(i < 0 || i >= slides.length) return; current = i; render(); }
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+document.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') goTo(current - 1); if(e.key === 'ArrowRight') goTo(current + 1); });
+let tx = null;
+document.querySelector('.stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+document.querySelector('.stage').addEventListener('touchend', e => {
+  if(tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if(dx > 60) goTo(current - 1); if(dx < -60) goTo(current + 1); tx = null;
+});
+slides.forEach((_, i) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 頁'); b.addEventListener('click', () => goTo(i)); dotsWrap.appendChild(b); });
+const start = parseInt((location.hash || '').replace('#', ''), 10);
+current = isNaN(start) ? 0 : Math.max(0, Math.min(slides.length - 1, start - 1));
+render();
+</script>
+<script src="/dict/dict.js?v=20261118a" defer></script>
+</body>
+</html>

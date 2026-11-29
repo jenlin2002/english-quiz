@@ -80,3 +80,34 @@
   } else if(q.checkType === 'quasias'){
     if(!/\bas\s+is\s+(?:often|usually|always)\s+the\s+case\b|\bas\s+(?:i|we|you|they|he|she|everyone)\s+(?:expected|thought|said|know|knew|can see|could see|guessed|predicted)\b|\bas\s+is\s+(?:known|said|expected|shown|mentioned)\b|\bsuch\s+(?:a\s+|an\s+)?(?:[a-z]+\s+){0,2}?[a-z]+\s+as\b|\bthe\s+same\s+(?:[a-z]+\s+){0,2}?as\b|\b(?:more|less|fewer)\s+(?:[a-z]+\s+){0,3}?than\s+(?:i|we|you|they|he|she|anyone|is|was|are|were|can|could|necessary|needed)\b/.test(lower)){ ok = false; msg = '這一題要練習準關代 as／than（As is often the case with…、such…as、the same…as、more…than I could…），但沒有偵測到，可以再試著說像 "As is often the case with students, I feel sleepy after lunch." 這樣的句子。'; }
     else { msg = '偵測到準關代 as／than 的句型，符合這題要練習的重點！'; }
+  } else if(q.checkType === 'concinv'){
+    const okC = /(?:^|[.!?,;]\s*)(?!it\b|that\b|this\b|so\b|just\b|such\b|soon\b|long\b|far\b|well\b|same\b|even\b)[a-z]+\s+(?:as|though)\s+(?:i|you|he|she|it|we|they|my\s+[a-z]+|the\s+[a-z]+)\s+(?:am|is|are|was|were|tried|try|tries|may|might|seem|seems|seemed|like|liked|felt|feel)\b/.test(lower)
+      || /\b(?:however|no matter how)\s+(?:[a-z]+)\s+(?:i|you|he|she|it|we|they|my\s+[a-z]+|the\s+[a-z]+)\s+[a-z]+/.test(lower)
+      || /\b(?:whatever|wherever|whoever|whenever|no matter what|no matter where|no matter who|no matter when)\s+[a-z]+/.test(lower);
+    if(!okC){ ok = false; msg = '這一題要練習讓步倒裝（Tired as I was…）或 However＋形容詞＋主詞＋動詞、whatever…，但沒有偵測到，可以再試著說像 "Tired as I was, I finished my homework." 或 "However busy I am, I call my grandma." 這樣的句子。'; }
+    else if(/\bhowever\s+(?:i|you|he|she|it|we|they)\s+(?:am|is|are|was|were)\s+[a-z]+/.test(lower)){ ok = false; msg = 'however 後面要先接形容詞或副詞，再接主詞和動詞：However busy I am（不是 However I am busy）。'; }
+    else { msg = '偵測到讓步倒裝或 however／whatever 的讓步說法，符合這題要練習的重點！'; }
+  } else if(q.checkType === 'ellipsis'){
+    if(!/\b(?:when|while|though|although|if|unless|once|until|whenever)\s+(?:young|little|small|a child|a kid|possible|necessary|needed|tired|sick|alone|in doubt|in trouble|at school|at home|[a-z]+ing|[a-z]+ed|told|asked|given|taken|done)\b/.test(lower)){ ok = false; msg = '這一題要練習省略（When young…、While walking…、If possible…），但沒有偵測到，可以再試著說像 "When young, I liked to draw." 這樣的句子。'; }
+    else { msg = '偵測到省略主詞和 be 動詞的說法，符合這題要練習的重點！記得只有主詞相同時才能省略。'; }
+  } else if(q.checkType === 'subst'){
+    if(!/\bi\s+(?:think|hope|guess|suppose|believe|expect)\s+(?:so|not)\b|\bi'?m\s+afraid\s+(?:so|not)\b|\bi\s+am\s+afraid\s+(?:so|not)\b|\bi\s+don'?t\s+(?:think|believe|suppose|expect)\s+so\b|\b(?:that|those)\s+(?:of|in|on|at|from)\s+[a-z]+|\b(?:the|a|an|this|that|my|your|his|her|[a-z]+er)\s+(?:[a-z]+\s+)?ones?\b|\bdo(?:es|ne)?\s+so\b|\bdid\s+so\b/.test(lower)){ ok = false; msg = '這一題要練習替代（I hope so／I don\'t think so、one／ones、that of／those in），但沒有偵測到，可以再試著說像 "I hope so." 或 "The weather here is warmer than that in Taipei." 這樣的句子。'; }
+    else { msg = '偵測到替代的說法（so／not、one、that／those），符合這題要練習的重點！'; }
+  } else if(q.checkType === 'linker2'){
+    if(!/\b(?:on the other hand|in addition|as a result|for example|for instance|in contrast|in other words|instead|nevertheless|consequently|moreover|furthermore|however|therefore|besides|meanwhile|in short|in conclusion|for this reason|on the contrary)\b/.test(lower)){ ok = false; msg = '這一題要練習轉折語（On the other hand、As a result、In addition…），但沒有偵測到，可以再試著說像 "Phones are useful. On the other hand, they waste time." 這樣的句子。'; }
+    else if(/\bas a result of\s*[,.]|\binstead of\s*[,.]/.test(lower)){ ok = false; msg = 'as a result of、instead of 後面要接名詞；單獨放句首當轉折語時說 As a result,／Instead,。'; }
+    else { msg = '偵測到轉折語，符合這題要練習的重點！寫的時候，轉折語前面用句號或分號，後面加逗號。'; }
+  } else if(q.checkType === 'refer'){
+    if(!/\bthe former\b|\bthe latter\b|\b(?:this|that|these|those|such)\s+(?:a\s+)?(?:[a-z]+\s+)?(?:problem|problems|situation|idea|ideas|change|changes|decision|trend|habit|habits|behavior|behaviour|question|issue|issues|plan|rule|rules|fact|reason|reasons|choice|choices|option|options|solution)\b/.test(lower)){ ok = false; msg = '這一題要練習指稱（the former／the latter，或 This problem、This situation 這類摘要名詞），但沒有偵測到，可以再試著說像 "The former loves music; the latter loves sports." 這樣的句子。'; }
+    else { msg = '偵測到指稱（前者／後者或摘要名詞），符合這題要練習的重點！'; }
+  } else if(q.checkType === 'needhave'){
+    const okNH = (() => { if(/\b(?:didn't|did not)\s+(?:need|have)\s+to\s+[a-z]+/.test(lower)) return true; const re = /\b(?:needn't|need not)\s+have\s+([a-z]+)/g; let m; while((m = re.exec(lower))){ if(m[1] === 'been' || IRREG.has(m[1]) || /ed$/.test(m[1])) return true; } return false; })();
+    if(!okNH){ ok = false; msg = '這一題要練習 needn\'t have＋過去分詞（做了但其實不必）或 didn\'t need to，但沒有偵測到，可以再試著說像 "I needn\'t have brought my jacket." 這樣的句子。'; }
+    else { msg = '偵測到 needn\'t have p.p.／didn\'t need to，符合這題要練習的重點！needn\'t have p.p. 表示「做了，但其實不必」。'; }
+  } else if(q.checkType === 'polite'){
+    if(!/\bi\s+(?:was|am)\s+wondering\s+(?:if|whether)\b|\bwould\s+you\s+mind\s+[a-z]+ing\b|\b(?:could|would)\s+you\s+(?:please\s+)?[a-z]+|\bwould\s+it\s+be\s+(?:possible|okay|ok|all right)\b|\bdo\s+you\s+mind\s+if\b/.test(lower)){ ok = false; msg = '這一題要練習委婉的請求（I was wondering if you could…、Would you mind V-ing…、Could you…），但沒有偵測到，可以再試著說像 "I was wondering if you could help me." 這樣的句子。'; }
+    else if(/\bwould\s+you\s+mind\s+to\b/.test(lower)){ ok = false; msg = 'Would you mind 後面要接 V-ing：Would you mind helping me?'; }
+    else { msg = '偵測到委婉的請求說法，符合這題要練習的重點！對老師、長輩、陌生人都很適合。'; }
+  } else if(q.checkType === 'hedge'){
+    if(!/\b(?:tend|tends|tended)\s+to\b|\b(?:seem|seems|seemed|appear|appears|appeared)\s+to\b|\b(?:it\s+)?(?:seems|appears)\s+that\b|\b(?:probably|perhaps|maybe|possibly|likely|unlikely|usually|often)\b|\b(?:may|might|could)\s+(?:not\s+)?[a-z]+/.test(lower)){ ok = false; msg = '這一題要練習保留語氣（tend to、seem to、probably、may…），但沒有偵測到，可以再試著說像 "Teenagers tend to stay up late." 這樣的句子。'; }
+    else { msg = '偵測到保留語氣（tend to、seem、probably、may…），符合這題要練習的重點！這樣說比較不會把話說死。'; }
