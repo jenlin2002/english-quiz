@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三期 第 8 週 投影片｜篇章銜接：指稱、替代與轉折</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&family=Lato:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk-bg:#1B3A2F; --paper:#F7F3E8; --paper-2:#EFE9D8; --chalk-yellow:#E8B94A; --chalk-red:#D97A6C;
+  --chalk-green:#7FB69A; --ink:#2B2B2B; --ink-soft:#5B5B52; --line:#D8D0BA; --deep:#1F5E43; --orange:#B5651D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chalk-bg);font-family:'Noto Sans TC',sans-serif;color:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2A4A3C;flex-wrap:wrap;gap:10px}
+.title-block{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--chalk-yellow);font-weight:700}
+h1.page{font-family:'Kalam',cursive;font-size:18px;color:var(--paper)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.home-link{font-size:13px;color:var(--chalk-green);text-decoration:none;padding:8px 14px;border:1px solid #2A4A3C;border-radius:20px;transition:border-color .15s}
+.home-link:hover{border-color:var(--chalk-green)}
+.quiz-link{font-size:13px;color:var(--chalk-bg);background:var(--chalk-yellow);text-decoration:none;padding:8px 16px;border-radius:20px;font-weight:700;transition:opacity .15s}
+.quiz-link:hover{opacity:.85}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;overflow:hidden}
+.slide-frame{--u:1cqw;container-type:inline-size;max-width:100%;max-height:100%;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4);position:relative}
+.s{position:absolute;inset:0;display:none;padding:calc(var(--u)*3.2) calc(var(--u)*4.6);font-size:calc(var(--u)*1.55);line-height:1.55;overflow:hidden;color:var(--ink)}
+.s.active{display:block}
+.s.paper{background:var(--paper)}
+.s.dark{background:var(--chalk-bg);color:var(--paper)}
+.s h2{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*3);color:var(--ink);margin-bottom:calc(var(--u)*1.6)}
+.title{flex-direction:column;justify-content:center}
+.title.active{display:flex}
+.title .week{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.2em;color:var(--chalk-yellow);font-size:calc(var(--u)*1.3);margin-bottom:calc(var(--u)*1.6)}
+.title h1.big{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*6.2);line-height:1.2;color:var(--paper)}
+.title .en-sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*2);color:#9AA89C;margin-top:calc(var(--u)*1.2)}
+.venn{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*-4);width:calc(var(--u)*34);height:calc(var(--u)*20)}
+.venn span{position:absolute;top:0;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*1.5)}
+.venn .c1{left:0;background:rgba(127,182,154,.28);color:var(--chalk-green)}
+.venn .c2{left:calc(var(--u)*12);background:rgba(232,185,74,.25);color:var(--chalk-yellow)}
+.cards{display:grid;gap:calc(var(--u)*1.6)}
+.cards.n1{grid-template-columns:1fr}.cards.n2{grid-template-columns:1fr 1fr}.cards.n3{grid-template-columns:1fr 1fr 1fr}.cards.n4{grid-template-columns:1fr 1fr}
+.card{background:var(--paper-2);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.7) calc(var(--u)*2);min-width:0}
+.card h3{font-family:'Noto Serif TC',serif;font-size:calc(var(--u)*2.2);color:var(--deep);margin-bottom:calc(var(--u)*.2)}
+.card.o h3{color:var(--orange)}
+.card .sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-bottom:calc(var(--u)*.9)}
+.card .row{margin-bottom:calc(var(--u)*.5);font-size:calc(var(--u)*1.4)}
+.card .row b{display:block;font-size:calc(var(--u)*1.35);color:var(--ink)}
+.ex{background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.9) calc(var(--u)*1.3);margin-top:calc(var(--u)*.9)}
+.ex .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.ex .en b{color:var(--deep)}
+.ex .en i{color:var(--orange);font-style:normal;font-weight:700}
+.ex.o .en b{color:var(--orange)}
+.ex .zh{font-style:italic;font-size:calc(var(--u)*1.3);color:var(--ink-soft);margin-top:calc(var(--u)*.2)}
+.sentence-btn{display:inline-flex;vertical-align:middle;margin-left:calc(var(--u)*.6);width:max(22px,calc(var(--u)*2.1));height:max(22px,calc(var(--u)*2.1));border-radius:50%;border:1.5px solid var(--chalk-yellow);background:rgba(27,58,47,.9);color:var(--chalk-yellow);font-size:max(10px,calc(var(--u)*.95));cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s,background .15s}
+.sentence-btn:hover{transform:scale(1.12);background:var(--chalk-yellow);color:var(--chalk-bg)}
+.sentence-btn.playing{background:var(--chalk-yellow);color:var(--chalk-bg);animation:pulse .9s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.25)}50%{box-shadow:0 2px 16px rgba(232,185,74,.85)}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.6);margin-bottom:calc(var(--u)*1.4)}
+.chip{background:var(--deep);color:var(--paper);border-radius:999px;padding:calc(var(--u)*.4) calc(var(--u)*1.4);font-weight:700;font-size:calc(var(--u)*1.5)}
+.arrow{color:var(--ink-soft)}
+.note{background:var(--paper-2);border-left:calc(var(--u)*.35) solid var(--chalk-yellow);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*1.6);margin-top:calc(var(--u)*1.3);font-size:calc(var(--u)*1.45)}
+table.t{width:100%;border-collapse:collapse;font-size:calc(var(--u)*1.45);background:#fff;border-radius:calc(var(--u)*.8);overflow:hidden}
+table.t th{background:var(--deep);color:var(--paper);text-align:left;padding:calc(var(--u)*.8) calc(var(--u)*1.2);font-family:'Noto Sans TC';font-size:calc(var(--u)*1.3)}
+table.t td{padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-bottom:1px solid var(--line);vertical-align:top}
+.qas{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7) calc(var(--u)*2)}
+.qa{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);align-items:center;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-size:calc(var(--u)*1.45)}
+.qa .n{font-family:'Space Mono',monospace;color:var(--orange);font-weight:700}
+.qa .q{flex:1 1 55%;min-width:0}
+.rv{font:inherit;font-weight:700;font-size:calc(var(--u)*1.2);border:1px solid var(--deep);background:transparent;color:var(--deep);border-radius:999px;padding:calc(var(--u)*.2) calc(var(--u)*1);cursor:pointer}
+.rv:hover{background:var(--deep);color:var(--paper)}
+.ans{color:var(--deep);font-weight:700;flex-basis:100%;padding-left:calc(var(--u)*2)}
+.top5{display:grid;gap:calc(var(--u)*.8)}
+.t5{display:flex;gap:calc(var(--u)*1.2);align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.8) calc(var(--u)*1.3)}
+.t5 .rank{font-family:'Space Mono',monospace;font-weight:700;font-size:calc(var(--u)*2.2);color:var(--orange);line-height:1}
+.t5 .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.t5 .why{font-size:calc(var(--u)*1.3);color:var(--ink-soft)}
+.bad{color:#9C3B2C;text-decoration:line-through}
+.good{color:var(--deep);font-weight:700}
+.tight .card{padding:calc(var(--u)*1) calc(var(--u)*1.5)}
+.tight .card h3{font-size:calc(var(--u)*1.9)}
+.tight .ex{margin-top:calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*1)}
+.tight .ex .en{font-size:calc(var(--u)*1.5)}
+.tight .ex .zh{font-size:calc(var(--u)*1.2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.lead{font-size:calc(var(--u)*1.5);color:var(--ink-soft);margin:calc(var(--u)*-.8) 0 calc(var(--u)*1.2)}
+ul.b{margin-left:calc(var(--u)*1.8)}ul.b li{margin-bottom:calc(var(--u)*.4)}
+.wc{border-bottom:.2em solid var(--wc);padding:0 .08em;white-space:nowrap}
+.wc sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--wc);margin-left:.15em;font-weight:700}
+.wc.n{--wc:#1d6fa5}.wc.pr{--wc:#7a4bb0}.wc.v{--wc:#c0392b}.wc.aj{--wc:#1f7a4d}.wc.av{--wc:#b5651d}.wc.pp{--wc:#12847c}.wc.cj{--wc:#b03a76}.wc.it{--wc:#7d7d12}
+.sg{border-bottom:.2em solid var(--sg);padding:0 .08em}
+.sg sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--sg);margin-left:.15em;font-weight:700}
+.sg.S{--sg:#1f7a4d}.sg.V{--sg:#c0392b}.sg.O{--sg:#b5651d}.sg.C{--sg:#1d6fa5}.sg.IO{--sg:#c98a2b}.sg.DO{--sg:#a0521a}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5) calc(var(--u)*1.2);font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-top:calc(var(--u)*1)}
+.hl{border-bottom:.28em solid rgba(232,185,74,.8)}
+
+.hl2{border-bottom:.28em solid rgba(127,182,154,.9)}
+.arrow-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:var(--paper);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;z-index:6}
+.arrow-btn:hover{background:rgba(0,0,0,.7)}
+.arrow-btn:disabled{opacity:.25;cursor:default}
+.arrow-btn.prev{left:24px}.arrow-btn.next{right:24px}
+footer{padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #2A4A3C}
+.counter{font-family:'Space Mono',monospace;font-size:14px;color:var(--chalk-green);min-width:70px;text-align:center}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.dot{width:8px;height:8px;border-radius:50%;background:#3A5648;cursor:pointer;border:none;padding:0;transition:background .15s,transform .15s}
+.dot.active{background:var(--chalk-yellow);transform:scale(1.3)}
+@media (max-width:760px){
+  .arrow-btn{width:38px;height:38px;font-size:16px}.arrow-btn.prev{left:8px}.arrow-btn.next{right:8px}
+  h1.page{font-size:14px}footer{flex-wrap:wrap}
+  .stage{align-items:flex-start;overflow:auto;padding:10px}
+  .slide-frame{--u:2.7vw;aspect-ratio:auto;height:auto;min-height:calc(100vh - 200px);overflow:visible;container-type:normal}
+  .s{position:relative;inset:auto;min-height:calc(100vh - 200px);padding:18px 16px 60px;overflow:visible;font-size:15px}
+  .s h2{font-size:24px}.title h1.big{font-size:34px}.title .en-sub{font-size:16px}.title .week{font-size:12px}
+  .card h3{font-size:19px}.card .sub{font-size:13px}.card .row,.card .row b{font-size:14px}
+  .ex .en{font-size:16px}.ex .zh{font-size:13px}.chip{font-size:14px}.note,table.t,.qa{font-size:14px}table.t th{font-size:13px}
+  .t5 .en{font-size:16px}.t5 .why{font-size:13px}.t5 .rank{font-size:22px}.lead{font-size:14px}.rv{font-size:12px}
+  .cards.n2,.cards.n3,.cards.n4,.two,.qas{grid-template-columns:1fr}
+  .venn{display:none}.arrow-btn{position:fixed}
+  .sentence-btn{width:26px;height:26px;font-size:12px}
+}
+.tl{display:block;width:100%;height:auto;margin:calc(var(--u)*.6) 0 calc(var(--u)*.2)}
+.tl .ax{stroke:var(--ink-soft);stroke-width:2}
+.tl .axh{fill:var(--ink-soft)}
+.tl .nowl{stroke:var(--orange);stroke-width:2;stroke-dasharray:4 3}
+.tl text{font-family:'Noto Sans TC',sans-serif;font-size:11.5px;fill:var(--ink)}
+.tl .mut{fill:var(--ink-soft)}
+.tl .nowt{fill:var(--orange);font-weight:700}
+.tl .dc{fill:var(--orange)} .tl .dp{fill:var(--deep)} .tl .dq{fill:#7a4bb0}
+.tl .tc{fill:var(--orange);font-weight:700} .tl .tp{fill:var(--deep);font-weight:700} .tl .tq{fill:#7a4bb0;font-weight:700}
+.tl .arc{fill:none;stroke:var(--orange);stroke-width:2.5}
+.tl .arcq{fill:none;stroke:#7a4bb0;stroke-width:2.5}
+.tl .arh{fill:var(--orange)} .tl .arhq{fill:#7a4bb0}
+.tl .bc{fill:var(--orange)} .tl .bp{fill:var(--deep)}
+.tl .cap{stroke:var(--deep);stroke-width:3}
+.tl .dash{stroke:var(--orange);stroke-width:3;stroke-dasharray:3 4}
+.tl .dead{stroke:var(--deep);stroke-width:2.5}
+.tl .ck{fill:none;stroke:var(--deep);stroke-width:3}
+</style>
+<style>/* arrow-visible 2026-11-22 */
+.arrow-btn{z-index:6;background:rgba(247,243,232,.92);color:#1B3A2F;box-shadow:0 2px 10px rgba(0,0,0,.45);font-weight:900}
+.arrow-btn:hover{background:#E8B94A;color:#1B3A2F}
+.arrow-btn:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <div class="eyebrow">COURSE III · WEEK 8 · SLIDES</div>
+    <h1 class="page">篇章銜接：指稱、替代與轉折</h1>
+  </div>
+  <div class="nav-actions">
+    <a class="home-link" href="../index.html">🏠 回總目錄</a>
+    <a class="quiz-link" href="quiz.html">📝 前往測驗</a>
+  </div>
+</header>
+<div class="stage">
+  <button class="arrow-btn prev" id="prevBtn" aria-label="上一頁">‹</button>
+  <div class="slide-frame">
+<section class="s dark title"><div class="week">WEEK 8 · COURSE III</div><h1 class="big">篇章銜接：指稱、替代與轉折</h1><div class="en-sub">Cohesion: Reference, Substitution and Transitions</div><div class="venn"><span class="c1">this / the latter</span><span class="c2">however</span></div></section>
+<section class="s paper"><h2>本週目標與暖身</h2><div class="cards n2"><div class="card g"><h3>本週目標</h3><ul class="b"><li>指稱：it、they、this、such、the former／the latter 指的是誰？</li><li>摘要名詞：this problem、such behavior 把前一句包起來</li><li>轉折語七大類：補充、對比、因果、舉例、順序、換句話說、結論</li><li>轉折語的標點：; however,　／　. However,</li><li>用銜接線索解學測「篇章結構」題</li></ul></div><div class="card o"><h3>暖身：這段話哪裡怪？</h3><div class="qas"><div class="qa"><span class="n">1</span><span class="q">I love dogs. Therefore, my brother is afraid of them.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Therefore（所以）用錯，前後是對比，要用 However</span></div><div class="qa"><span class="n">2</span><span class="q">Tom and Ben are twins. The latter is taller.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>the latter＝後者＝Ben</span></div><div class="qa"><span class="n">3</span><span class="q">Many teens sleep too little. This problem…</span><button class="rv" type="button">看答案</button><span class="ans" hidden>This problem 指前一整句「睡太少」</span></div></div></div></div></section>
+<section class="s paper"><h2>什麼是銜接？句子之間的「線」</h2><div class="cards n2"><div class="card g"><h3>沒有銜接：一句一句跳</h3><div class="sub">Without cohesion</div><div class="card"><div class="ex"><div class="en">Plastic is cheap. Plastic is useful. Plastic is a big problem for the ocean. People should use less plastic.<button class="sentence-btn" data-src="audio/all.mp3#t=0.00,7.52" type="button" data-say="Plastic is cheap. Plastic is useful. Plastic is a big problem for the ocean. People should use less plastic." aria-label="播放這個句子">🔊</button></div></div></div><div class="note">每句都對，但讀起來像清單，看不出關係。</div></div><div class="card o"><h3>有銜接：用指稱和轉折連起來</h3><div class="sub">With cohesion</div><div class="card"><div class="ex"><div class="en">Plastic is cheap and useful. <b>However</b>, <b>it</b> has become a big problem for the ocean. <b>For this reason</b>, people should use less of <b>it</b>.<button class="sentence-btn" data-src="audio/all.mp3#t=7.97,16.47" type="button" data-say="Plastic is cheap and useful. However, it has become a big problem for the ocean. For this reason, people should use less of it." aria-label="播放這個句子">🔊</button></div></div></div><div class="note">it 指 plastic、However 表示對比、For this reason 表示因果。</div></div></div></section>
+<section class="s paper"><h2>指稱（一）：代名詞要找得到「前面那個」</h2><table class="t"><thead><tr><th>指稱詞</th><th>指什麼</th><th>例句</th></tr></thead><tbody><tr><td>it／its</td><td>前面的單數名詞</td><td><div>The museum is old, but <b>its</b> rooms are modern. <button class="sentence-btn" data-src="audio/all.mp3#t=16.92,19.90" type="button" data-say="The museum is old, but its rooms are modern." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（博物館很老，但它的房間很現代）</span></div></td></tr><tr><td>they／them／their</td><td>前面的複數名詞</td><td><div>Bees are small, but <b>they</b> are very important. <button class="sentence-btn" data-src="audio/all.mp3#t=20.35,23.23" type="button" data-say="Bees are small, but they are very important." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（蜜蜂很小，但牠們很重要）</span></div></td></tr><tr><td>this／that</td><td>前面一整句或一件事</td><td><div>He lied to me. <b>This</b> made me angry. <button class="sentence-btn" data-src="audio/all.mp3#t=23.68,26.12" type="button" data-say="He lied to me. This made me angry." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他對我說謊，這讓我很生氣）</span></div></td></tr><tr><td>these／those</td><td>前面提過的幾件事</td><td><div>Eat well and sleep well. <b>These</b> are simple habits. <button class="sentence-btn" data-src="audio/all.mp3#t=26.57,29.75" type="button" data-say="Eat well and sleep well. These are simple habits." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（吃好睡好，這些是簡單的習慣）</span></div></td></tr><tr><td>such＋名詞</td><td>那樣的…</td><td><div>He shouted at the waiter. <b>Such</b> behavior is rude. <button class="sentence-btn" data-src="audio/all.mp3#t=30.20,33.44" type="button" data-say="He shouted at the waiter. Such behavior is rude." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他對服務生大吼，這種行為很無禮）</span></div></td></tr></tbody></table><div class="note">讀到 this、such 時停一下：它指的是前面哪一個名詞，還是一整句？</div></section>
+<section class="s paper"><h2>指稱（二）：the former／the latter、摘要名詞</h2><div class="cards n2"><div class="card g"><h3>前者、後者</h3><div class="sub">the former / the latter</div><div class="ex g"><div class="en">I have a cat and a dog. <b>The former</b> is lazy; <b>the latter</b> is active. <button class="sentence-btn" data-src="audio/all.mp3#t=33.89,38.54" type="button" data-say="I have a cat and a dog. The former is lazy; the latter is active." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 前者（貓）很懶，後者（狗）很活潑</div></div><div class="ex g"><div class="en">Should I study art or science? <b>The latter</b> seems more useful. <button class="sentence-btn" data-src="audio/all.mp3#t=38.99,42.92" type="button" data-say="Should I study art or science? The latter seems more useful." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 後者（科學）似乎比較有用</div></div><div class="note">只有兩個東西時才用 the former／the latter。</div></div><div class="card o"><h3>摘要名詞：用一個名詞包住前一句</h3><div class="sub">Summary nouns</div><div class="ex o"><div class="en">Prices keep going up. <b>This trend</b> worries many families. <button class="sentence-btn" data-src="audio/all.mp3#t=43.37,47.08" type="button" data-say="Prices keep going up. This trend worries many families." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 這個趨勢</div></div><div class="ex o"><div class="en">Some students cheat on tests. <b>This problem</b> must be solved. <button class="sentence-btn" data-src="audio/all.mp3#t=47.53,51.33" type="button" data-say="Some students cheat on tests. This problem must be solved." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 這個問題</div></div><div class="ex o"><div class="en">We could take the bus or walk. <b>Both options</b> are fine. <button class="sentence-btn" data-src="audio/all.mp3#t=51.78,55.36" type="button" data-say="We could take the bus or walk. Both options are fine." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 兩個選擇</div></div><p class="row"><b>常見：</b>this problem／situation／idea／change／decision／trend</p></div></div></section>
+<section class="s paper"><h2>替代與換詞：同一個東西換個說法</h2><div class="cards n2"><div class="card g"><h3>不要一直重複同一個字</h3><div class="sub">Repetition with new words</div><div class="ex g"><div class="en">Taipei 101 is very tall. <b>The building</b> was once the tallest in the world. <button class="sentence-btn" data-src="audio/all.mp3#t=55.81,61.49" type="button" data-say="Taipei 101 is very tall. The building was once the tallest in the world." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 用上位詞 the building</div></div><div class="ex g"><div class="en">Ms. Lin is my teacher. <b>The 40-year-old teacher</b> has taught for 15 years. <button class="sentence-btn" data-src="audio/all.mp3#t=61.94,67.46" type="button" data-say="Ms. Lin is my teacher. The 40-year-old teacher has taught for 15 years." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 加上新資訊再說一次</div></div><div class="note">學測閱讀常把同一個人事物換三、四種說法，讀到要知道是同一個。</div></div><div class="card o"><h3>回收第 7 週：one、that、do so</h3><div class="sub">Substitution</div><div class="ex o"><div class="en">My old phone broke, so I bought a new <b>one</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=67.91,70.49" type="button" data-say="My old phone broke, so I bought a new one." aria-label="播放這個句子">🔊</button></div><div class="zh">→ one＝phone</div></div><div class="ex o"><div class="en">The climate here is drier than <b>that</b> of Hualien. <button class="sentence-btn" data-src="audio/all.mp3#t=70.94,73.95" type="button" data-say="The climate here is drier than that of Hualien." aria-label="播放這個句子">🔊</button></div><div class="zh">→ that＝the climate</div></div><div class="ex o"><div class="en">If you want to leave early, you may <b>do so</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=74.40,76.99" type="button" data-say="If you want to leave early, you may do so." aria-label="播放這個句子">🔊</button></div><div class="zh">→ do so＝leave early</div></div></div></div></section>
+<section class="s paper"><h2>轉折語（一）：補充、對比</h2><table class="t"><thead><tr><th>功能</th><th>轉折語</th><th>例句</th></tr></thead><tbody><tr><td>補充</td><td>moreover、furthermore、in addition、besides、also</td><td><div>The hotel is cheap. <b>Moreover</b>, it is close to the station. <button class="sentence-btn" data-src="audio/all.mp3#t=77.44,81.23" type="button" data-say="The hotel is cheap. Moreover, it is close to the station." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（這間旅館很便宜，而且離車站很近）</span></div></td></tr><tr><td>對比</td><td>however、nevertheless、on the other hand、in contrast</td><td><div>The test was hard. <b>Nevertheless</b>, most of us passed. <button class="sentence-btn" data-src="audio/all.mp3#t=81.68,85.05" type="button" data-say="The test was hard. Nevertheless, most of us passed." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（考試很難，然而大部分人都過了）</span></div></td></tr><tr><td>相反</td><td>on the contrary、instead</td><td><div>He isn't lazy. <b>On the contrary</b>, he works very hard. <button class="sentence-btn" data-src="audio/all.mp3#t=85.50,89.13" type="button" data-say="He isn&#x27;t lazy. On the contrary, he works very hard." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他不懶，正好相反，他非常努力）</span></div></td></tr></tbody></table><div class="note">on the other hand＝另一方面（兩面都對）；on the contrary＝正好相反（前面的說法是錯的）。</div></section>
+<section class="s paper"><h2>轉折語（二）：因果、舉例、順序、換句話說、結論</h2><table class="t"><thead><tr><th>功能</th><th>轉折語</th><th>例句</th></tr></thead><tbody><tr><td>因果</td><td>therefore、as a result、thus、consequently、for this reason</td><td><div>It rained hard. <b>As a result</b>, the game was canceled. <button class="sentence-btn" data-src="audio/all.mp3#t=89.58,93.02" type="button" data-say="It rained hard. As a result, the game was canceled." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（雨下很大，因此比賽取消）</span></div></td></tr><tr><td>舉例</td><td>for example、for instance、such as</td><td><div>Some fruits, <b>such as</b> lemons, are sour. <button class="sentence-btn" data-src="audio/all.mp3#t=93.47,96.03" type="button" data-say="Some fruits, such as lemons, are sour." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（有些水果，例如檸檬，是酸的）</span></div></td></tr><tr><td>順序</td><td>first、then、meanwhile、finally</td><td><div>Mix the flour. <b>Meanwhile</b>, heat the pan. <button class="sentence-btn" data-src="audio/all.mp3#t=96.48,99.29" type="button" data-say="Mix the flour. Meanwhile, heat the pan." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（攪拌麵粉，同時把鍋子加熱）</span></div></td></tr><tr><td>換句話說</td><td>in other words、that is</td><td><div>He is a night owl. <b>In other words</b>, he stays up late. <button class="sentence-btn" data-src="audio/all.mp3#t=99.74,103.12" type="button" data-say="He is a night owl. In other words, he stays up late." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他是夜貓子，也就是說他很晚睡）</span></div></td></tr><tr><td>結論</td><td>in short、in conclusion、overall</td><td><div><b>In short</b>, exercise makes us healthier. <button class="sentence-btn" data-src="audio/all.mp3#t=103.57,106.28" type="button" data-say="In short, exercise makes us healthier." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（簡單說，運動讓我們更健康）</span></div></td></tr></tbody></table></section>
+<section class="s paper"><h2>轉折語的標點與位置</h2><div class="cards n2"><div class="card g"><h3>轉折語是「副詞」，不是連接詞</h3><div class="sub">Punctuation</div><div class="ex g"><div class="en">It was late. <b>However,</b> he kept working. <button class="sentence-btn" data-src="audio/all.mp3#t=106.73,109.33" type="button" data-say="It was late. However, he kept working." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 句號＋However＋逗號</div></div><div class="ex g"><div class="en">It was late<b>; however,</b> he kept working. <button class="sentence-btn" data-src="audio/all.mp3#t=109.78,112.32" type="button" data-say="It was late; however, he kept working." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 分號＋however＋逗號</div></div><div class="ex g"><div class="en">He, <b>however,</b> kept working. <button class="sentence-btn" data-src="audio/all.mp3#t=112.77,114.58" type="button" data-say="He, however, kept working." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 也可以放句中</div></div><p class="row"><b>✗ </b><s>It was late, however he kept working.</s>　只用逗號不行</p></div><div class="card o"><h3>連接詞 vs 轉折語</h3><div class="sub">Conjunction vs adverb</div><p class="row"><b>連接詞：</b>but、so、and、although、because（可以直接連兩個子句）</p><p class="row"><b>轉折語：</b>however、therefore、moreover（要用句號或分號）</p><div class="ex o"><div class="en">It was late, <b>but</b> he kept working. <button class="sentence-btn" data-src="audio/all.mp3#t=115.03,117.21" type="button" data-say="It was late, but he kept working." aria-label="播放這個句子">🔊</button></div><div class="zh">→ but 是連接詞，逗號就可以</div></div><div class="note">寫作時想用 however，先檢查前面是不是句號或分號。</div></div></div></section>
+<section class="s paper"><h2>學測篇章結構：怎麼找線索</h2><div class="cards n2"><div class="card g"><h3>三種線索</h3><div class="sub">Clues</div><p class="row"><b>1. 指稱：</b>空格後面有 this、they、such → 前面要有它指的東西</p><p class="row"><b>2. 轉折：</b>空格後面是 However → 空格內容要和後面相反</p><p class="row"><b>3. 換詞：</b>同一個東西換說法，例如 bees → these insects</p><div class="note">先看空格「前一句」和「後一句」，再看選項。</div></div><div class="card o"><h3>小練習</h3><div class="sub">Practice</div><div class="card"><div class="ex"><div class="en">Bees are disappearing in many countries. ____ <b>These insects</b> pollinate a third of the food we eat. <b>Without them</b>, our meals would be much less colorful.<button class="sentence-btn" data-src="audio/all.mp3#t=117.66,126.88" type="button" data-say="Bees are disappearing in many countries. ____ These insects pollinate a third of the food we eat. Without them, our meals would be much less colorful." aria-label="播放這個句子">🔊</button></div></div></div><div class="qas"><div class="qa"><span class="n">1</span><span class="q">哪一句最適合放進空格？(A) This is a serious problem. (B) Bees can sting people.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>(A)：後面說蜜蜂很重要，「這是嚴重的問題」最連貫</span></div></div></div></div></section>
+<section class="s paper"><h2>易錯：指稱不清、轉折用錯</h2><div class="cards n2"><div class="card g"><h3>錯在哪裡？</h3><div class="sub">Common Mistakes</div><p class="row"><b>✗ </b><s>I like tea. Therefore, my sister likes coffee.</s>　→ <b>However／On the other hand</b></p><p class="row"><b>✗ </b><s>He was tired, however he kept going.</s>　→ tired<b>; however,</b></p><p class="row"><b>✗ </b><s>She isn't shy. On the other hand, she loves talking.</s>　→ <b>On the contrary</b></p><p class="row"><b>✗ </b><s>Tom met Ben and he gave him a book.</s>　→ 指稱不清，寫出名字</p></div><div class="card o"><h3>檢查三步驟</h3><div class="sub">Check</div><p class="row"><b>1. 關係：</b>前後是補充、對比，還是因果？</p><p class="row"><b>2. 選詞：</b>選同一類的轉折語</p><p class="row"><b>3. 標點：</b>however 前面用句號或分號</p><div class="ex o"><div class="en">I like tea. On the other hand, my sister likes coffee. <button class="sentence-btn" data-src="audio/all.mp3#t=127.33,130.93" type="button" data-say="I like tea. On the other hand, my sister likes coffee." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 改好了</div></div></div></div></section>
+<section class="s paper"><h2>示範：拆一段學測文章</h2><div class="card"><div class="ex"><div class="en">Many cities are building bike lanes. <b>This change</b> has made cycling safer. <b>However</b>, some drivers complain about the narrower roads. <b>The former group</b> wants more lanes; <b>the latter</b> wants fewer. <b>In short</b>, the debate is far from over.<button class="sentence-btn" data-src="audio/all.mp3#t=131.38,147.08" type="button" data-say="Many cities are building bike lanes. This change has made cycling safer. However, some drivers complain about the narrower roads. The former group wants more lanes; the latter wants fewer. In short, the debate is far from over." aria-label="播放這個句子">🔊</button></div></div></div><div class="two"><div><p class="lead">找出銜接詞</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">This change</span><button class="rv" type="button">看答案</button><span class="ans" hidden>摘要名詞：指「城市在蓋自行車道」</span></div><div class="qa"><span class="n">2</span><span class="q">However</span><button class="rv" type="button">看答案</button><span class="ans" hidden>對比：前面說好處，後面說抱怨</span></div><div class="qa"><span class="n">3</span><span class="q">The former group／the latter</span><button class="rv" type="button">看答案</button><span class="ans" hidden>前者（騎單車的人）／後者（開車的人）</span></div><div class="qa"><span class="n">4</span><span class="q">In short</span><button class="rv" type="button">看答案</button><span class="ans" hidden>結論：爭論還沒結束</span></div></div></div><div><p class="lead">翻譯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">中文？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>很多城市在蓋自行車道，這個改變讓騎單車更安全。然而，有些駕駛抱怨道路變窄。前者想要更多車道，後者想要更少。簡單說，這場爭論還遠遠沒有結束。</span></div><div class="qa"><span class="n">2</span><span class="q">注意</span><button class="rv" type="button">看答案</button><span class="ans" hidden>the former group 這裡指的是「騎單車的人」，要從上下文推出來。</span></div></div></div></div></section>
+<section class="s paper"><h2>學生最常錯的 5 句</h2><div class="top5"><div class="t5"><span class="rank">1</span><div><div class="en"><span class="bad">It rained. However the game went on.</span> → <span class="good">It rained. However, the game went on.</span></div><div class="why">However 放句首後面要加逗號。</div></div></div><div class="t5"><span class="rank">2</span><div><div class="en"><span class="bad">I was sick, therefore I stayed home.</span> → <span class="good">I was sick; therefore, I stayed home.</span></div><div class="why">therefore 前面要用分號或句號。</div></div></div><div class="t5"><span class="rank">3</span><div><div class="en"><span class="bad">He failed. As a result of, he cried.</span> → <span class="good">He failed. As a result, he cried.</span></div><div class="why">as a result of 後面要接名詞。</div></div></div><div class="t5"><span class="rank">4</span><div><div class="en"><span class="bad">He is smart, besides he is kind.</span> → <span class="good">He is smart. Besides, he is kind.</span></div><div class="why">besides 當「而且」是副詞，前面用句號或分號，後面加逗號。</div></div></div><div class="t5"><span class="rank">5</span><div><div class="en"><span class="bad">Some fruits, for example apples are sweet.</span> → <span class="good">Some fruits, such as apples, are sweet.</span></div><div class="why">for example 插在句中要前後加逗號；舉名詞的例子用 such as 最自然。</div></div></div></div></section>
+<section class="s paper"><h2>快問快答 8 題</h2><div class="qas"><div class="qa"><span class="n">1</span><span class="q">It was cold. ____, we went swimming. (However / Therefore)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>However</span></div><div class="qa"><span class="n">2</span><span class="q">She studied hard. ____, she passed. (As a result / In contrast)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>As a result</span></div><div class="qa"><span class="n">3</span><span class="q">The food is good. ____, it is cheap. (Moreover / Instead)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Moreover</span></div><div class="qa"><span class="n">4</span><span class="q">He isn't rich. ____, he is quite poor. (On the contrary / For example)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>On the contrary</span></div><div class="qa"><span class="n">5</span><span class="q">I have a pen and a pencil. ____ is red. (The former / The formers)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>The former</span></div><div class="qa"><span class="n">6</span><span class="q">Prices are rising. ____ worries people. (This trend / These trend)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>This trend</span></div><div class="qa"><span class="n">7</span><span class="q">He is a bookworm. ____, he loves reading. (In other words / Instead)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>In other words</span></div><div class="qa"><span class="n">8</span><span class="q">It was late; ____, he kept working. (however / but)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>however</span></div></div></section>
+<section class="s paper"><h2>挑錯練習與中譯英</h2><div class="two"><div><p class="lead">挑錯：每句有一個錯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">I love math. Therefore, my brother hates it.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Therefore → However</span></div><div class="qa"><span class="n">2</span><span class="q">She was tired, nevertheless she finished.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>tired; nevertheless, she finished</span></div><div class="qa"><span class="n">3</span><span class="q">He didn't take the bus. Instead of, he walked.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Instead of → Instead</span></div></div></div><div><p class="lead">中譯英</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">這家店很便宜，而且東西很好吃。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>The restaurant is cheap. Moreover, the food is delicious.</span></div><div class="qa"><span class="n">2</span><span class="q">他不懶，正好相反，他很勤勞。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>He isn't lazy. On the contrary, he is very hard-working.</span></div><div class="qa"><span class="n">3</span><span class="q">雨下很大，因此比賽延期了。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>It rained heavily. As a result, the game was postponed.</span></div></div></div></div></section>
+<section class="s paper"><h2>口說句型跟讀</h2><p class="lead">先按 🔊 聽，再跟著念；然後換成自己的想法。</p><div class="two"><div><div class="ex g"><div class="en">Living in the city is convenient. <b>On the other hand</b>, it is noisy. <button class="sentence-btn" data-src="audio/all.mp3#t=147.53,151.91" type="button" data-say="Living in the city is convenient. On the other hand, it is noisy." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 對比</div></div><div class="ex g"><div class="en">I didn't sleep well. <b>As a result</b>, I felt tired all day. <button class="sentence-btn" data-src="audio/all.mp3#t=152.36,156.22" type="button" data-say="I didn&#x27;t sleep well. As a result, I felt tired all day." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 因果</div></div><div class="ex g"><div class="en">Exercise is fun. <b>In addition</b>, it keeps us healthy. <button class="sentence-btn" data-src="audio/all.mp3#t=156.67,160.45" type="button" data-say="Exercise is fun. In addition, it keeps us healthy." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 補充</div></div></div><div><div class="ex o"><div class="en">I have a brother and a sister. <b>The former</b> loves sports; <b>the latter</b> loves music. <button class="sentence-btn" data-src="audio/all.mp3#t=160.90,165.93" type="button" data-say="I have a brother and a sister. The former loves sports; the latter loves music." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 前者／後者</div></div><div class="ex o"><div class="en">Many students use phones in class. <b>This problem</b> worries teachers. <button class="sentence-btn" data-src="audio/all.mp3#t=166.38,170.73" type="button" data-say="Many students use phones in class. This problem worries teachers." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 摘要名詞</div></div></div></div></section>
+<section class="s paper"><h2>重點整理與測驗說明</h2><div class="two"><div><table class="t"><thead><tr><th>類別</th><th>常見說法</th><th>用途</th></tr></thead><tbody><tr><td>指稱</td><td>it、they、this、such＋N</td><td>指前面的名詞或整句</td></tr><tr><td>前者後者</td><td>the former／the latter</td><td>兩個東西中的第一個／第二個</td></tr><tr><td>摘要名詞</td><td>this problem／trend／change</td><td>包住前一句</td></tr><tr><td>補充／對比</td><td>moreover、in addition／however、on the other hand</td><td>加資訊／相反</td></tr><tr><td>因果／舉例</td><td>therefore、as a result／for example、such as</td><td>結果／例子</td></tr><tr><td>換句話說／結論</td><td>in other words／in short、in conclusion</td><td>重說／總結</td></tr></tbody></table></div><div><div class="card o"><h3>本週測驗：64 題</h3><p class="row"><b>題型：</b>文法 20．閱讀 10．克漏字 4．單字 10．聽力 15．口說 5</p><ul class="b"><li>文法題分成指稱、轉折語、標點三類</li><li>閱讀是一篇「快時尚」的短文，有指稱題和篇章結構題</li></ul></div><div class="card g"><h3>回家作業</h3><ol class="b"><li>用 On the other hand 寫一個優點、一個缺點。</li><li>用 the former／the latter 介紹兩個家人或朋友。</li><li>用 This problem… 寫一個你們學校的問題。</li></ol></div></div></div></section>
+  </div>
+  <button class="arrow-btn next" id="nextBtn" aria-label="下一頁">›</button>
+</div>
+<footer>
+  <div class="counter" id="counter">1 / 1</div>
+  <div class="dots" id="dots"></div>
+</footer>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll('.s'));
+const counter = document.getElementById('counter'), dotsWrap = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+let current = 0, curAudio = null;
+const speechSupported = typeof window.speechSynthesis !== 'undefined';
+let cachedVoices = [];
+function refreshVoices(){ if(speechSupported) cachedVoices = window.speechSynthesis.getVoices(); }
+if(speechSupported){ refreshVoices(); window.speechSynthesis.onvoiceschanged = refreshVoices; }
+function pickVoice(){
+  const en = cachedVoices.filter(v => v.lang && v.lang.startsWith('en'));
+  const rank = v => (/natural|neural|online|google/i.test(v.name) ? 4 : 0) + (v.lang === 'en-US' ? 1 : 0);
+  return en.sort((a, b) => rank(b) - rank(a))[0] || null;
+}
+function stopAll(){
+  if(speechSupported) window.speechSynthesis.cancel();
+  if(curAudio){ curAudio.pause(); curAudio = null; }
+  document.querySelectorAll('.sentence-btn').forEach(b => b.classList.remove('playing'));
+}
+function speakTTS(text, btn){
+  if(!speechSupported){ return; }
+  if(!cachedVoices.length) refreshVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.82;
+  const v = pickVoice(); if(v) u.voice = v;
+  btn.classList.add('playing');
+  u.onend = u.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(u);
+}
+function play(btn){
+  stopAll();
+  const all = Array.prototype.slice.call(document.querySelectorAll('.sentence-btn'));
+  const idx = all.indexOf(btn) + 1;
+  const a = new Audio(btn.getAttribute('data-src') || 'audio/slide-' + (idx < 10 ? '0' : '') + idx + '.mp3');
+  let fell = false;
+  const fb = () => { if(fell) return; fell = true; speakTTS(btn.getAttribute('data-say'), btn); };
+  a.addEventListener('error', fb);
+  const clip = /#t=[\d.]+,([\d.]+)/.exec(a.src);
+  if(clip){ const end = +clip[1]; a.addEventListener('timeupdate', () => { if(a.currentTime >= end){ a.pause(); btn.classList.remove('playing'); } }); a.addEventListener('pause', () => btn.classList.remove('playing')); }
+  a.addEventListener('ended', () => btn.classList.remove('playing'));
+  btn.classList.add('playing');
+  const p = a.play();
+  if(p && p.catch) p.catch(e => { if(!(e && e.name === 'AbortError')) fb(); });
+  curAudio = a;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sentence-btn');
+  if(b){ e.stopPropagation(); play(b); return; }
+  const r = e.target.closest('.rv');
+  if(r){ const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? '看答案' : '收起'; }
+});
+function render(){
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+  prevBtn.disabled = current === 0; nextBtn.disabled = current === slides.length - 1;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  stopAll();
+  window.scrollTo(0, 0);
+  try{ history.replaceState(null, '', '#' + (current + 1)); }catch(e){}
+}
+function goTo(i){ if(i < 0 || i >= slides.length) return; current = i; render(); }
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+document.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') goTo(current - 1); if(e.key === 'ArrowRight') goTo(current + 1); });
+let tx = null;
+document.querySelector('.stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+document.querySelector('.stage').addEventListener('touchend', e => {
+  if(tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if(dx > 60) goTo(current - 1); if(dx < -60) goTo(current + 1); tx = null;
+});
+slides.forEach((_, i) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 頁'); b.addEventListener('click', () => goTo(i)); dotsWrap.appendChild(b); });
+const start = parseInt((location.hash || '').replace('#', ''), 10);
+current = isNaN(start) ? 0 : Math.max(0, Math.min(slides.length - 1, start - 1));
+render();
+</script>
+<script src="/dict/dict.js?v=20261118a" defer></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三期 第 9 週 投影片｜語氣與態度：情態的細微差別與作者語氣</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&family=Lato:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk-bg:#1B3A2F; --paper:#F7F3E8; --paper-2:#EFE9D8; --chalk-yellow:#E8B94A; --chalk-red:#D97A6C;
+  --chalk-green:#7FB69A; --ink:#2B2B2B; --ink-soft:#5B5B52; --line:#D8D0BA; --deep:#1F5E43; --orange:#B5651D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chalk-bg);font-family:'Noto Sans TC',sans-serif;color:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2A4A3C;flex-wrap:wrap;gap:10px}
+.title-block{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--chalk-yellow);font-weight:700}
+h1.page{font-family:'Kalam',cursive;font-size:18px;color:var(--paper)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.home-link{font-size:13px;color:var(--chalk-green);text-decoration:none;padding:8px 14px;border:1px solid #2A4A3C;border-radius:20px;transition:border-color .15s}
+.home-link:hover{border-color:var(--chalk-green)}
+.quiz-link{font-size:13px;color:var(--chalk-bg);background:var(--chalk-yellow);text-decoration:none;padding:8px 16px;border-radius:20px;font-weight:700;transition:opacity .15s}
+.quiz-link:hover{opacity:.85}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;overflow:hidden}
+.slide-frame{--u:1cqw;container-type:inline-size;max-width:100%;max-height:100%;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4);position:relative}
+.s{position:absolute;inset:0;display:none;padding:calc(var(--u)*3.2) calc(var(--u)*4.6);font-size:calc(var(--u)*1.55);line-height:1.55;overflow:hidden;color:var(--ink)}
+.s.active{display:block}
+.s.paper{background:var(--paper)}
+.s.dark{background:var(--chalk-bg);color:var(--paper)}
+.s h2{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*3);color:var(--ink);margin-bottom:calc(var(--u)*1.6)}
+.title{flex-direction:column;justify-content:center}
+.title.active{display:flex}
+.title .week{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.2em;color:var(--chalk-yellow);font-size:calc(var(--u)*1.3);margin-bottom:calc(var(--u)*1.6)}
+.title h1.big{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*6.2);line-height:1.2;color:var(--paper)}
+.title .en-sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*2);color:#9AA89C;margin-top:calc(var(--u)*1.2)}
+.venn{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*-4);width:calc(var(--u)*34);height:calc(var(--u)*20)}
+.venn span{position:absolute;top:0;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*1.5)}
+.venn .c1{left:0;background:rgba(127,182,154,.28);color:var(--chalk-green)}
+.venn .c2{left:calc(var(--u)*12);background:rgba(232,185,74,.25);color:var(--chalk-yellow)}
+.cards{display:grid;gap:calc(var(--u)*1.6)}
+.cards.n1{grid-template-columns:1fr}.cards.n2{grid-template-columns:1fr 1fr}.cards.n3{grid-template-columns:1fr 1fr 1fr}.cards.n4{grid-template-columns:1fr 1fr}
+.card{background:var(--paper-2);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.7) calc(var(--u)*2);min-width:0}
+.card h3{font-family:'Noto Serif TC',serif;font-size:calc(var(--u)*2.2);color:var(--deep);margin-bottom:calc(var(--u)*.2)}
+.card.o h3{color:var(--orange)}
+.card .sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-bottom:calc(var(--u)*.9)}
+.card .row{margin-bottom:calc(var(--u)*.5);font-size:calc(var(--u)*1.4)}
+.card .row b{display:block;font-size:calc(var(--u)*1.35);color:var(--ink)}
+.ex{background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.9) calc(var(--u)*1.3);margin-top:calc(var(--u)*.9)}
+.ex .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.ex .en b{color:var(--deep)}
+.ex .en i{color:var(--orange);font-style:normal;font-weight:700}
+.ex.o .en b{color:var(--orange)}
+.ex .zh{font-style:italic;font-size:calc(var(--u)*1.3);color:var(--ink-soft);margin-top:calc(var(--u)*.2)}
+.sentence-btn{display:inline-flex;vertical-align:middle;margin-left:calc(var(--u)*.6);width:max(22px,calc(var(--u)*2.1));height:max(22px,calc(var(--u)*2.1));border-radius:50%;border:1.5px solid var(--chalk-yellow);background:rgba(27,58,47,.9);color:var(--chalk-yellow);font-size:max(10px,calc(var(--u)*.95));cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s,background .15s}
+.sentence-btn:hover{transform:scale(1.12);background:var(--chalk-yellow);color:var(--chalk-bg)}
+.sentence-btn.playing{background:var(--chalk-yellow);color:var(--chalk-bg);animation:pulse .9s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.25)}50%{box-shadow:0 2px 16px rgba(232,185,74,.85)}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.6);margin-bottom:calc(var(--u)*1.4)}
+.chip{background:var(--deep);color:var(--paper);border-radius:999px;padding:calc(var(--u)*.4) calc(var(--u)*1.4);font-weight:700;font-size:calc(var(--u)*1.5)}
+.arrow{color:var(--ink-soft)}
+.note{background:var(--paper-2);border-left:calc(var(--u)*.35) solid var(--chalk-yellow);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*1.6);margin-top:calc(var(--u)*1.3);font-size:calc(var(--u)*1.45)}
+table.t{width:100%;border-collapse:collapse;font-size:calc(var(--u)*1.45);background:#fff;border-radius:calc(var(--u)*.8);overflow:hidden}
+table.t th{background:var(--deep);color:var(--paper);text-align:left;padding:calc(var(--u)*.8) calc(var(--u)*1.2);font-family:'Noto Sans TC';font-size:calc(var(--u)*1.3)}
+table.t td{padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-bottom:1px solid var(--line);vertical-align:top}
+.qas{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7) calc(var(--u)*2)}
+.qa{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);align-items:center;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-size:calc(var(--u)*1.45)}
+.qa .n{font-family:'Space Mono',monospace;color:var(--orange);font-weight:700}
+.qa .q{flex:1 1 55%;min-width:0}
+.rv{font:inherit;font-weight:700;font-size:calc(var(--u)*1.2);border:1px solid var(--deep);background:transparent;color:var(--deep);border-radius:999px;padding:calc(var(--u)*.2) calc(var(--u)*1);cursor:pointer}
+.rv:hover{background:var(--deep);color:var(--paper)}
+.ans{color:var(--deep);font-weight:700;flex-basis:100%;padding-left:calc(var(--u)*2)}
+.top5{display:grid;gap:calc(var(--u)*.8)}
+.t5{display:flex;gap:calc(var(--u)*1.2);align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.8) calc(var(--u)*1.3)}
+.t5 .rank{font-family:'Space Mono',monospace;font-weight:700;font-size:calc(var(--u)*2.2);color:var(--orange);line-height:1}
+.t5 .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.t5 .why{font-size:calc(var(--u)*1.3);color:var(--ink-soft)}
+.bad{color:#9C3B2C;text-decoration:line-through}
+.good{color:var(--deep);font-weight:700}
+.tight .card{padding:calc(var(--u)*1) calc(var(--u)*1.5)}
+.tight .card h3{font-size:calc(var(--u)*1.9)}
+.tight .ex{margin-top:calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*1)}
+.tight .ex .en{font-size:calc(var(--u)*1.5)}
+.tight .ex .zh{font-size:calc(var(--u)*1.2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.lead{font-size:calc(var(--u)*1.5);color:var(--ink-soft);margin:calc(var(--u)*-.8) 0 calc(var(--u)*1.2)}
+ul.b{margin-left:calc(var(--u)*1.8)}ul.b li{margin-bottom:calc(var(--u)*.4)}
+.wc{border-bottom:.2em solid var(--wc);padding:0 .08em;white-space:nowrap}
+.wc sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--wc);margin-left:.15em;font-weight:700}
+.wc.n{--wc:#1d6fa5}.wc.pr{--wc:#7a4bb0}.wc.v{--wc:#c0392b}.wc.aj{--wc:#1f7a4d}.wc.av{--wc:#b5651d}.wc.pp{--wc:#12847c}.wc.cj{--wc:#b03a76}.wc.it{--wc:#7d7d12}
+.sg{border-bottom:.2em solid var(--sg);padding:0 .08em}
+.sg sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--sg);margin-left:.15em;font-weight:700}
+.sg.S{--sg:#1f7a4d}.sg.V{--sg:#c0392b}.sg.O{--sg:#b5651d}.sg.C{--sg:#1d6fa5}.sg.IO{--sg:#c98a2b}.sg.DO{--sg:#a0521a}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5) calc(var(--u)*1.2);font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-top:calc(var(--u)*1)}
+.hl{border-bottom:.28em solid rgba(232,185,74,.8)}
+
+.hl2{border-bottom:.28em solid rgba(127,182,154,.9)}
+.arrow-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:var(--paper);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;z-index:6}
+.arrow-btn:hover{background:rgba(0,0,0,.7)}
+.arrow-btn:disabled{opacity:.25;cursor:default}
+.arrow-btn.prev{left:24px}.arrow-btn.next{right:24px}
+footer{padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #2A4A3C}
+.counter{font-family:'Space Mono',monospace;font-size:14px;color:var(--chalk-green);min-width:70px;text-align:center}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.dot{width:8px;height:8px;border-radius:50%;background:#3A5648;cursor:pointer;border:none;padding:0;transition:background .15s,transform .15s}
+.dot.active{background:var(--chalk-yellow);transform:scale(1.3)}
+@media (max-width:760px){
+  .arrow-btn{width:38px;height:38px;font-size:16px}.arrow-btn.prev{left:8px}.arrow-btn.next{right:8px}
+  h1.page{font-size:14px}footer{flex-wrap:wrap}
+  .stage{align-items:flex-start;overflow:auto;padding:10px}
+  .slide-frame{--u:2.7vw;aspect-ratio:auto;height:auto;min-height:calc(100vh - 200px);overflow:visible;container-type:normal}
+  .s{position:relative;inset:auto;min-height:calc(100vh - 200px);padding:18px 16px 60px;overflow:visible;font-size:15px}
+  .s h2{font-size:24px}.title h1.big{font-size:34px}.title .en-sub{font-size:16px}.title .week{font-size:12px}
+  .card h3{font-size:19px}.card .sub{font-size:13px}.card .row,.card .row b{font-size:14px}
+  .ex .en{font-size:16px}.ex .zh{font-size:13px}.chip{font-size:14px}.note,table.t,.qa{font-size:14px}table.t th{font-size:13px}
+  .t5 .en{font-size:16px}.t5 .why{font-size:13px}.t5 .rank{font-size:22px}.lead{font-size:14px}.rv{font-size:12px}
+  .cards.n2,.cards.n3,.cards.n4,.two,.qas{grid-template-columns:1fr}
+  .venn{display:none}.arrow-btn{position:fixed}
+  .sentence-btn{width:26px;height:26px;font-size:12px}
+}
+.tl{display:block;width:100%;height:auto;margin:calc(var(--u)*.6) 0 calc(var(--u)*.2)}
+.tl .ax{stroke:var(--ink-soft);stroke-width:2}
+.tl .axh{fill:var(--ink-soft)}
+.tl .nowl{stroke:var(--orange);stroke-width:2;stroke-dasharray:4 3}
+.tl text{font-family:'Noto Sans TC',sans-serif;font-size:11.5px;fill:var(--ink)}
+.tl .mut{fill:var(--ink-soft)}
+.tl .nowt{fill:var(--orange);font-weight:700}
+.tl .dc{fill:var(--orange)} .tl .dp{fill:var(--deep)} .tl .dq{fill:#7a4bb0}
+.tl .tc{fill:var(--orange);font-weight:700} .tl .tp{fill:var(--deep);font-weight:700} .tl .tq{fill:#7a4bb0;font-weight:700}
+.tl .arc{fill:none;stroke:var(--orange);stroke-width:2.5}
+.tl .arcq{fill:none;stroke:#7a4bb0;stroke-width:2.5}
+.tl .arh{fill:var(--orange)} .tl .arhq{fill:#7a4bb0}
+.tl .bc{fill:var(--orange)} .tl .bp{fill:var(--deep)}
+.tl .cap{stroke:var(--deep);stroke-width:3}
+.tl .dash{stroke:var(--orange);stroke-width:3;stroke-dasharray:3 4}
+.tl .dead{stroke:var(--deep);stroke-width:2.5}
+.tl .ck{fill:none;stroke:var(--deep);stroke-width:3}
+</style>
+<style>/* arrow-visible 2026-11-22 */
+.arrow-btn{z-index:6;background:rgba(247,243,232,.92);color:#1B3A2F;box-shadow:0 2px 10px rgba(0,0,0,.45);font-weight:900}
+.arrow-btn:hover{background:#E8B94A;color:#1B3A2F}
+.arrow-btn:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <div class="eyebrow">COURSE III · WEEK 9 · SLIDES</div>
+    <h1 class="page">語氣與態度：情態的細微差別與作者語氣</h1>
+  </div>
+  <div class="nav-actions">
+    <a class="home-link" href="../index.html">🏠 回總目錄</a>
+    <a class="quiz-link" href="quiz.html">📝 前往測驗</a>
+  </div>
+</header>
+<div class="stage">
+  <button class="arrow-btn prev" id="prevBtn" aria-label="上一頁">‹</button>
+  <div class="slide-frame">
+<section class="s dark title"><div class="week">WEEK 9 · COURSE III</div><h1 class="big">語氣與態度：情態的細微差別與作者語氣</h1><div class="en-sub">Shades of Meaning: Modals, Hedging and the Writer's Tone</div><div class="venn"><span class="c1">must / might</span><span class="c2">作者語氣</span></div></section>
+<section class="s paper"><h2>本週目標與暖身</h2><div class="cards n2"><div class="card g"><h3>本週目標</h3><ul class="b"><li>確定程度：must、will、should、may、might、can't 差多少？</li><li>義務與建議：must vs have to、mustn't vs don't have to、had better</li><li>過去的遺憾：should have、needn't have、could have p.p.</li><li>委婉與保留：Could you…、I was wondering if…、seem、tend to、likely</li><li>學測態度題：從用字判斷作者的語氣</li></ul></div><div class="card o"><h3>暖身：哪一句最確定？</h3><div class="qas"><div class="qa"><span class="n">1</span><span class="q">He must be at home.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>最確定（有證據的推測）：一定在家</span></div><div class="qa"><span class="n">2</span><span class="q">He might be at home.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>不太確定：可能在家（大約三成）</span></div><div class="qa"><span class="n">3</span><span class="q">He can't be at home.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>確定「不是」：不可能在家</span></div></div></div></div></section>
+<section class="s paper"><h2>確定程度的階梯</h2><table class="t"><thead><tr><th>確定程度</th><th>情態</th><th>例句</th></tr></thead><tbody><tr><td>幾乎 100%</td><td>must（推測）／will（預測）</td><td><div>The lights are on. Someone <b>must</b> be home. <button class="sentence-btn" data-src="audio/all.mp3#t=0.00,2.60" type="button" data-say="The lights are on. Someone must be home." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（燈亮著，一定有人在家）</span></div></td></tr><tr><td>很可能</td><td>should／ought to（照理說）</td><td><div>The package <b>should</b> arrive tomorrow. <button class="sentence-btn" data-src="audio/all.mp3#t=3.05,5.07" type="button" data-say="The package should arrive tomorrow." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（包裹照理說明天會到）</span></div></td></tr><tr><td>也許</td><td>may</td><td><div>It <b>may</b> rain this afternoon. <button class="sentence-btn" data-src="audio/all.mp3#t=5.52,7.29" type="button" data-say="It may rain this afternoon." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（下午也許會下雨）</span></div></td></tr><tr><td>有一點可能</td><td>might／could</td><td><div>She <b>might</b> be at the library. <button class="sentence-btn" data-src="audio/all.mp3#t=7.74,9.56" type="button" data-say="She might be at the library." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（她可能在圖書館）</span></div></td></tr><tr><td>幾乎 0%</td><td>can't／couldn't</td><td><div>That <b>can't</b> be true! <button class="sentence-btn" data-src="audio/all.mp3#t=10.01,11.42" type="button" data-say="That can&#x27;t be true!" aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（那不可能是真的）</span></div></td></tr></tbody></table><div class="note">推測的否定用 can't（不可能），不用 mustn't（mustn't 是「禁止」）。</div></section>
+<section class="s paper"><h2>推測過去：情態＋have p.p.</h2><div class="cards n2"><div class="card g"><h3>對過去的推測</h3><div class="sub">must／might／can't have p.p.</div><div class="ex g"><div class="en">The ground is wet. It <b>must have rained</b> last night. <button class="sentence-btn" data-src="audio/all.mp3#t=11.87,14.90" type="button" data-say="The ground is wet. It must have rained last night." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 昨晚一定下過雨</div></div><div class="ex g"><div class="en">She <b>might have missed</b> the bus. <button class="sentence-btn" data-src="audio/all.mp3#t=15.35,16.93" type="button" data-say="She might have missed the bus." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 她可能錯過公車了</div></div><div class="ex g"><div class="en">He <b>can't have finished</b> already! <button class="sentence-btn" data-src="audio/all.mp3#t=17.38,19.21" type="button" data-say="He can&#x27;t have finished already!" aria-label="播放這個句子">🔊</button></div><div class="zh">→ 他不可能已經做完了</div></div></div><div class="card o"><h3>對過去的遺憾、批評</h3><div class="sub">should／could have p.p.</div><div class="ex o"><div class="en">I <b>should have studied</b> harder. <button class="sentence-btn" data-src="audio/all.mp3#t=19.66,21.45" type="button" data-say="I should have studied harder." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我當時應該更用功（但沒有）</div></div><div class="ex o"><div class="en">You <b>shouldn't have told</b> her. <button class="sentence-btn" data-src="audio/all.mp3#t=21.90,23.44" type="button" data-say="You shouldn&#x27;t have told her." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 你當時不該告訴她（但說了）</div></div><div class="ex o"><div class="en">We <b>could have won</b> the game. <button class="sentence-btn" data-src="audio/all.mp3#t=23.89,25.43" type="button" data-say="We could have won the game." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我們本來可以贏的（但沒贏）</div></div><div class="note">should have p.p.＝該做卻沒做；could have p.p.＝能做卻沒做到。</div></div></div></section>
+<section class="s paper"><h2>needn't have p.p. vs didn't need to</h2><div class="cards n2"><div class="card g"><h3>needn't have p.p.：做了，但其實不必</h3><div class="sub">Did it, but unnecessary</div><div class="ex g"><div class="en">I <b>needn't have brought</b> an umbrella. It was sunny all day. <button class="sentence-btn" data-src="audio/all.mp3#t=25.88,29.19" type="button" data-say="I needn&#x27;t have brought an umbrella. It was sunny all day." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我帶了傘，但其實不必帶</div></div><div class="ex g"><div class="en">You <b>needn't have cooked</b>. We've already eaten. <button class="sentence-btn" data-src="audio/all.mp3#t=29.64,32.00" type="button" data-say="You needn&#x27;t have cooked. We&#x27;ve already eaten." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 你煮了，其實不必</div></div><p class="row"><b>重點：</b>事情「已經做了」</p></div><div class="card o"><h3>didn't need to：不必，所以（多半）沒做</h3><div class="sub">Didn't need to</div><div class="ex o"><div class="en">I <b>didn't need to bring</b> an umbrella, so I left it at home. <button class="sentence-btn" data-src="audio/all.mp3#t=32.45,35.72" type="button" data-say="I didn&#x27;t need to bring an umbrella, so I left it at home." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 不必帶，所以沒帶</div></div><div class="ex o"><div class="en">We <b>didn't have to</b> wait long. <button class="sentence-btn" data-src="audio/all.mp3#t=36.17,37.88" type="button" data-say="We didn&#x27;t have to wait long." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我們不用等很久</div></div><div class="note">考試最愛考：needn't have p.p. 表示「多此一舉」。</div></div></div></section>
+<section class="s paper"><h2>義務與建議：語氣差在哪？</h2><table class="t"><thead><tr><th>說法</th><th>語氣</th><th>例句</th></tr></thead><tbody><tr><td>must</td><td>說話者自己覺得必須</td><td><div>I <b>must</b> finish this today. <button class="sentence-btn" data-src="audio/all.mp3#t=38.33,40.03" type="button" data-say="I must finish this today." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我今天一定要做完）</span></div></td></tr><tr><td>have to</td><td>外在規定、不得不</td><td><div>We <b>have to</b> wear uniforms. <button class="sentence-btn" data-src="audio/all.mp3#t=40.48,42.25" type="button" data-say="We have to wear uniforms." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我們得穿制服（學校規定））</span></div></td></tr><tr><td>mustn't</td><td>禁止</td><td><div>You <b>mustn't</b> smoke here. <button class="sentence-btn" data-src="audio/all.mp3#t=42.70,44.22" type="button" data-say="You mustn&#x27;t smoke here." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（這裡禁止吸菸）</span></div></td></tr><tr><td>don't have to</td><td>不必（可以做，但不需要）</td><td><div>You <b>don't have to</b> come. <button class="sentence-btn" data-src="audio/all.mp3#t=44.67,46.14" type="button" data-say="You don&#x27;t have to come." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（你不必來）</span></div></td></tr><tr><td>should／ought to</td><td>建議</td><td><div>You <b>should</b> see a doctor. <button class="sentence-btn" data-src="audio/all.mp3#t=46.59,48.15" type="button" data-say="You should see a doctor." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（你應該去看醫生）</span></div></td></tr><tr><td>had better</td><td>警告（不然會有後果）</td><td><div>You'<b>d better</b> hurry, or you'll be late. <button class="sentence-btn" data-src="audio/all.mp3#t=48.60,50.78" type="button" data-say="You&#x27;d better hurry, or you&#x27;ll be late." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（你最好快一點，不然會遲到）</span></div></td></tr></tbody></table><div class="note">had better 比 should 強，帶有「不這樣做會怎樣」的意味；否定是 had better not。</div></section>
+<section class="s paper"><h2>委婉的說法：越長越客氣</h2><table class="t"><thead><tr><th>客氣程度</th><th>說法</th><th>例句</th></tr></thead><tbody><tr><td>直接</td><td>Can you…?</td><td><div><b>Can you</b> help me? <button class="sentence-btn" data-src="audio/all.mp3#t=51.23,52.49" type="button" data-say="Can you help me?" aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（你能幫我嗎？）</span></div></td></tr><tr><td>客氣</td><td>Could／Would you…?</td><td><div><b>Could you</b> open the window? <button class="sentence-btn" data-src="audio/all.mp3#t=52.94,54.56" type="button" data-say="Could you open the window?" aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（可以請你開窗嗎？）</span></div></td></tr><tr><td>更客氣</td><td>Would you mind V-ing…?</td><td><div><b>Would you mind</b> closing the door? <button class="sentence-btn" data-src="audio/all.mp3#t=55.01,56.91" type="button" data-say="Would you mind closing the door?" aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（你介意關一下門嗎？）</span></div></td></tr><tr><td>非常客氣</td><td>I was wondering if…</td><td><div><b>I was wondering if</b> you could lend me your notes. <button class="sentence-btn" data-src="audio/all.mp3#t=57.36,60.17" type="button" data-say="I was wondering if you could lend me your notes." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（不知道你能不能借我筆記）</span></div></td></tr><tr><td>委婉拒絕</td><td>I'm afraid…／I'd rather not</td><td><div><b>I'm afraid</b> I can't come. <button class="sentence-btn" data-src="audio/all.mp3#t=60.62,62.29" type="button" data-say="I&#x27;m afraid I can&#x27;t come." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（恐怕我沒辦法來）</span></div></td></tr></tbody></table><div class="note">Would you mind…? 回答「好」要說 No, not at all.（不介意）。</div></section>
+<section class="s paper"><h2>保留語氣（hedging）：不把話說死</h2><div class="cards n2"><div class="card g"><h3>讓說法比較保留</h3><div class="sub">Hedging</div><div class="ex g"><div class="en">Teenagers <b>tend to</b> sleep late. <button class="sentence-btn" data-src="audio/all.mp3#t=62.74,64.81" type="button" data-say="Teenagers tend to sleep late." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 青少年往往晚睡</div></div><div class="ex g"><div class="en">The plan <b>seems to</b> be working. <button class="sentence-btn" data-src="audio/all.mp3#t=65.26,67.14" type="button" data-say="The plan seems to be working." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 這個計畫似乎有效</div></div><div class="ex g"><div class="en">It is <b>likely</b> that prices will rise. <button class="sentence-btn" data-src="audio/all.mp3#t=67.59,69.96" type="button" data-say="It is likely that prices will rise." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 物價很可能會上漲</div></div><p class="row"><b>常見：</b>seem／appear、tend to、likely、probably、perhaps、may、might</p></div><div class="card o"><h3>為什麼要保留？</h3><div class="sub">Why hedge?</div><p class="row"><b>科學文章：</b>研究結果不一定 100%，用 may、suggest</p><div class="ex o"><div class="en">The study <b>suggests</b> that coffee <b>may</b> help memory. <button class="sentence-btn" data-src="audio/all.mp3#t=70.41,73.29" type="button" data-say="The study suggests that coffee may help memory." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 研究顯示咖啡可能有助記憶</div></div><p class="row"><b>比較：</b>Coffee helps memory.（太絕對）</p><div class="note">學測閱讀：選項太絕對（always、never、all）常常是錯的。</div></div></div></section>
+<section class="s paper"><h2>作者語氣（一）：看形容詞和副詞</h2><table class="t"><thead><tr><th>語氣</th><th>英文</th><th>常見線索</th></tr></thead><tbody><tr><td>樂觀</td><td>optimistic、hopeful</td><td>fortunately、promising、bright future</td></tr><tr><td>擔心</td><td>concerned、worried</td><td>unfortunately、alarming、serious problem</td></tr><tr><td>批評</td><td>critical、disapproving</td><td>should have、failed to、it is a shame</td></tr><tr><td>客觀</td><td>objective、neutral</td><td>數據、研究、兩邊都說</td></tr><tr><td>欣賞</td><td>admiring、appreciative</td><td>remarkable、impressive、amazing</td></tr><tr><td>諷刺</td><td>sarcastic、ironic</td><td>說反話：Oh, great. Another Monday.</td></tr></tbody></table><div class="note">學測態度題：先找文中帶感情的字（形容詞、副詞），再看整篇是正面、負面還是中立。</div></section>
+<section class="s paper"><h2>作者語氣（二）：一段話怎麼判斷</h2><div class="cards n2"><div class="card g"><h3>看這一段</h3><div class="sub">Read</div><div class="card"><div class="ex"><div class="en"><b>Sadly</b>, the city has <b>failed to</b> protect its old buildings. Many of them <b>could have been</b> saved, but they were torn down to build parking lots. <b>It is a shame</b> that so much history has been lost.<button class="sentence-btn" data-src="audio/all.mp3#t=73.74,85.53" type="button" data-say="Sadly, the city has failed to protect its old buildings. Many of them could have been saved, but they were torn down to build parking lots. It is a shame that so much history has been lost." aria-label="播放這個句子">🔊</button></div></div></div><p class="row"><b>線索：</b>Sadly、failed to、could have been、It is a shame</p></div><div class="card o"><h3>判斷</h3><div class="sub">Decide</div><div class="qas"><div class="qa"><span class="n">1</span><span class="q">作者的態度？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>critical and disappointed（批評、失望）</span></div><div class="qa"><span class="n">2</span><span class="q">為什麼不是 objective？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>用了很多帶情緒的字，只說一面</span></div><div class="qa"><span class="n">3</span><span class="q">could have been saved 的意思？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>本來可以保存（但沒有）→ 批評</span></div></div><div class="note">同樣的事，客觀的寫法：Several old buildings were replaced by parking lots last year.</div></div></div></section>
+<section class="s paper"><h2>易錯：語氣用錯，意思全變</h2><div class="cards n2"><div class="card g"><h3>錯在哪裡？</h3><div class="sub">Common Mistakes</div><p class="row"><b>✗ </b><s>He mustn't be at home. The lights are off.</s>　→ He <b>can't</b> be</p><p class="row"><b>✗ </b><s>You mustn't come if you are busy.</s>　→ You <b>don't have to</b> come</p><p class="row"><b>✗ </b><s>I should study harder last week.</s>　→ I <b>should have studied</b></p><p class="row"><b>✗ </b><s>Would you mind to help me?</s>　→ Would you mind <b>helping</b></p></div><div class="card o"><h3>檢查三步驟</h3><div class="sub">Check</div><p class="row"><b>1. 時間：</b>說過去要用情態＋have p.p.</p><p class="row"><b>2. 意思：</b>推測、義務、建議、禁止分清楚</p><p class="row"><b>3. 語氣：</b>對長輩、陌生人用委婉說法</p><div class="ex o"><div class="en">You don't have to come if you are busy. <button class="sentence-btn" data-src="audio/all.mp3#t=85.98,88.20" type="button" data-say="You don&#x27;t have to come if you are busy." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 改好了</div></div></div></div></section>
+<section class="s paper"><h2>示範：拆一段學測文章</h2><div class="card"><div class="ex"><div class="en">The new policy <b>may</b> reduce traffic, but it <b>seems</b> unfair to people who live far from the city. The government <b>should have</b> asked them first. <b>Unfortunately</b>, it did not.<button class="sentence-btn" data-src="audio/all.mp3#t=88.65,99.30" type="button" data-say="The new policy may reduce traffic, but it seems unfair to people who live far from the city. The government should have asked them first. Unfortunately, it did not." aria-label="播放這個句子">🔊</button></div></div></div><div class="two"><div><p class="lead">找出語氣線索</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">may reduce traffic</span><button class="rv" type="button">看答案</button><span class="ans" hidden>保留：也許能減少車流（不確定）</span></div><div class="qa"><span class="n">2</span><span class="q">seems unfair</span><button class="rv" type="button">看答案</button><span class="ans" hidden>保留但偏負面：似乎不公平</span></div><div class="qa"><span class="n">3</span><span class="q">should have asked them first</span><button class="rv" type="button">看答案</button><span class="ans" hidden>批評：當初應該先問（但沒問）</span></div><div class="qa"><span class="n">4</span><span class="q">Unfortunately</span><button class="rv" type="button">看答案</button><span class="ans" hidden>作者覺得可惜、不滿</span></div></div></div><div><p class="lead">作者態度與翻譯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">態度？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>critical（批評）：承認可能有好處，但認為做法不公平</span></div><div class="qa"><span class="n">2</span><span class="q">中文？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>新政策也許能減少車流，但對住得離市區遠的人似乎不公平。政府當初應該先問問他們。可惜政府沒有這樣做。</span></div></div></div></div></section>
+<section class="s paper"><h2>學生最常錯的 5 句</h2><div class="top5"><div class="t5"><span class="rank">1</span><div><div class="en"><span class="bad">She mustn't be tired. She slept ten hours.</span> → <span class="good">She can't be tired. She slept ten hours.</span></div><div class="why">推測「不可能」用 can't。</div></div></div><div class="t5"><span class="rank">2</span><div><div class="en"><span class="bad">You mustn't pay. It's free.</span> → <span class="good">You don't have to pay. It's free.</span></div><div class="why">「不必」用 don't have to；mustn't 是禁止。</div></div></div><div class="t5"><span class="rank">3</span><div><div class="en"><span class="bad">I needn't bring a coat yesterday, but I did.</span> → <span class="good">I needn't have brought a coat yesterday.</span></div><div class="why">做了但其實不必：needn't have p.p.</div></div></div><div class="t5"><span class="rank">4</span><div><div class="en"><span class="bad">You had better to go now.</span> → <span class="good">You had better go now.</span></div><div class="why">had better 後面接原形。</div></div></div><div class="t5"><span class="rank">5</span><div><div class="en"><span class="bad">I was wondering if you can help me.</span> → <span class="good">I was wondering if you could help me.</span></div><div class="why">委婉說法搭配 could。</div></div></div></div></section>
+<section class="s paper"><h2>快問快答 8 題</h2><div class="qas"><div class="qa"><span class="n">1</span><span class="q">The grass is wet. It ____ have rained. (must / should)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>must</span></div><div class="qa"><span class="n">2</span><span class="q">That ____ be Tom. He is in Japan now. (can't / mustn't)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>can't</span></div><div class="qa"><span class="n">3</span><span class="q">You ____ park here. It's not allowed. (mustn't / don't have to)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>mustn't</span></div><div class="qa"><span class="n">4</span><span class="q">Tomorrow is Sunday. You ____ get up early. (don't have to / mustn't)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>don't have to</span></div><div class="qa"><span class="n">5</span><span class="q">I failed. I ____ have studied more. (should / must)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>should</span></div><div class="qa"><span class="n">6</span><span class="q">You ____ hurry, or you'll miss the train. (had better / would rather)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>had better</span></div><div class="qa"><span class="n">7</span><span class="q">Would you mind ____ the window? (opening / to open)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>opening</span></div><div class="qa"><span class="n">8</span><span class="q">Teens ____ to stay up late. (tend / tends)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>tend</span></div></div></section>
+<section class="s paper"><h2>挑錯練習與中譯英</h2><div class="two"><div><p class="lead">挑錯：每句有一個錯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">He must have forget his key.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>forget → forgotten</span></div><div class="qa"><span class="n">2</span><span class="q">You had better not to eat that.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>not to eat → not eat</span></div><div class="qa"><span class="n">3</span><span class="q">I needn't have buy the ticket.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>buy → bought</span></div></div></div><div><p class="lead">中譯英</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">他一定是忘了我們的約會。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>He must have forgotten our date.</span></div><div class="qa"><span class="n">2</span><span class="q">你不必擔心，我會處理。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>You don't have to worry. I'll take care of it.</span></div><div class="qa"><span class="n">3</span><span class="q">不知道你能不能幫我拍張照。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>I was wondering if you could take a picture for me.</span></div></div></div></div></section>
+<section class="s paper"><h2>口說句型跟讀</h2><p class="lead">先按 🔊 聽，再跟著念；然後換成自己的生活。</p><div class="two"><div><div class="ex g"><div class="en">I <b>should have gone</b> to bed earlier last night. <button class="sentence-btn" data-src="audio/all.mp3#t=99.75,102.12" type="button" data-say="I should have gone to bed earlier last night." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 過去的遺憾</div></div><div class="ex g"><div class="en">I <b>needn't have brought</b> my jacket. It was warm all day. <button class="sentence-btn" data-src="audio/all.mp3#t=102.57,105.94" type="button" data-say="I needn&#x27;t have brought my jacket. It was warm all day." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 做了但不必</div></div><div class="ex g"><div class="en"><b>I was wondering if</b> you could help me with my homework. <button class="sentence-btn" data-src="audio/all.mp3#t=106.39,109.38" type="button" data-say="I was wondering if you could help me with my homework." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 委婉請求</div></div></div><div><div class="ex o"><div class="en">Students <b>tend to</b> feel sleepy after lunch. <button class="sentence-btn" data-src="audio/all.mp3#t=109.83,112.37" type="button" data-say="Students tend to feel sleepy after lunch." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 保留語氣</div></div><div class="ex o"><div class="en">My brother <b>must have eaten</b> my cake. There are crumbs on his shirt. <button class="sentence-btn" data-src="audio/all.mp3#t=112.82,116.47" type="button" data-say="My brother must have eaten my cake. There are crumbs on his shirt." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 推測過去</div></div></div></div></section>
+<section class="s paper"><h2>重點整理與測驗說明</h2><div class="two"><div><table class="t"><thead><tr><th>類別</th><th>說法</th><th>意思</th></tr></thead><tbody><tr><td>推測現在</td><td>must／may／might／can't＋原形</td><td>一定／也許／可能／不可能</td></tr><tr><td>推測過去</td><td>must／might／can't have p.p.</td><td>當時一定／可能／不可能</td></tr><tr><td>遺憾</td><td>should have p.p.／could have p.p.</td><td>當時該／本來可以</td></tr><tr><td>不必</td><td>needn't have p.p.／didn't need to</td><td>做了但不必／不必</td></tr><tr><td>義務</td><td>must／have to／mustn't／don't have to</td><td>必須／得／禁止／不必</td></tr><tr><td>委婉與保留</td><td>Would you mind…／I was wondering if…／tend to、seem</td><td>客氣請求／不把話說死</td></tr></tbody></table></div><div><div class="card o"><h3>本週測驗：64 題</h3><p class="row"><b>題型：</b>文法 20．閱讀 10．克漏字 4．單字 10．聽力 15．口說 5</p><ul class="b"><li>文法題分成推測、義務與遺憾、委婉與保留三類</li><li>閱讀是一篇「手機禁令」的評論，有作者態度題</li></ul></div><div class="card g"><h3>回家作業</h3><ol class="b"><li>用 should have p.p. 寫一件你後悔的事。</li><li>用 I was wondering if you could… 寫一個請求。</li><li>找一篇英文新聞，判斷作者的態度並寫出線索字。</li></ol></div></div></div></section>
+  </div>
+  <button class="arrow-btn next" id="nextBtn" aria-label="下一頁">›</button>
+</div>
+<footer>
+  <div class="counter" id="counter">1 / 1</div>
+  <div class="dots" id="dots"></div>
+</footer>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll('.s'));
+const counter = document.getElementById('counter'), dotsWrap = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+let current = 0, curAudio = null;
+const speechSupported = typeof window.speechSynthesis !== 'undefined';
+let cachedVoices = [];
+function refreshVoices(){ if(speechSupported) cachedVoices = window.speechSynthesis.getVoices(); }
+if(speechSupported){ refreshVoices(); window.speechSynthesis.onvoiceschanged = refreshVoices; }
+function pickVoice(){
+  const en = cachedVoices.filter(v => v.lang && v.lang.startsWith('en'));
+  const rank = v => (/natural|neural|online|google/i.test(v.name) ? 4 : 0) + (v.lang === 'en-US' ? 1 : 0);
+  return en.sort((a, b) => rank(b) - rank(a))[0] || null;
+}
+function stopAll(){
+  if(speechSupported) window.speechSynthesis.cancel();
+  if(curAudio){ curAudio.pause(); curAudio = null; }
+  document.querySelectorAll('.sentence-btn').forEach(b => b.classList.remove('playing'));
+}
+function speakTTS(text, btn){
+  if(!speechSupported){ return; }
+  if(!cachedVoices.length) refreshVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.82;
+  const v = pickVoice(); if(v) u.voice = v;
+  btn.classList.add('playing');
+  u.onend = u.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(u);
+}
+function play(btn){
+  stopAll();
+  const all = Array.prototype.slice.call(document.querySelectorAll('.sentence-btn'));
+  const idx = all.indexOf(btn) + 1;
+  const a = new Audio(btn.getAttribute('data-src') || 'audio/slide-' + (idx < 10 ? '0' : '') + idx + '.mp3');
+  let fell = false;
+  const fb = () => { if(fell) return; fell = true; speakTTS(btn.getAttribute('data-say'), btn); };
+  a.addEventListener('error', fb);
+  const clip = /#t=[\d.]+,([\d.]+)/.exec(a.src);
+  if(clip){ const end = +clip[1]; a.addEventListener('timeupdate', () => { if(a.currentTime >= end){ a.pause(); btn.classList.remove('playing'); } }); a.addEventListener('pause', () => btn.classList.remove('playing')); }
+  a.addEventListener('ended', () => btn.classList.remove('playing'));
+  btn.classList.add('playing');
+  const p = a.play();
+  if(p && p.catch) p.catch(e => { if(!(e && e.name === 'AbortError')) fb(); });
+  curAudio = a;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sentence-btn');
+  if(b){ e.stopPropagation(); play(b); return; }
+  const r = e.target.closest('.rv');
+  if(r){ const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? '看答案' : '收起'; }
+});
+function render(){
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+  prevBtn.disabled = current === 0; nextBtn.disabled = current === slides.length - 1;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  stopAll();
+  window.scrollTo(0, 0);
+  try{ history.replaceState(null, '', '#' + (current + 1)); }catch(e){}
+}
+function goTo(i){ if(i < 0 || i >= slides.length) return; current = i; render(); }
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+document.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') goTo(current - 1); if(e.key === 'ArrowRight') goTo(current + 1); });
+let tx = null;
+document.querySelector('.stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+document.querySelector('.stage').addEventListener('touchend', e => {
+  if(tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if(dx > 60) goTo(current - 1); if(dx < -60) goTo(current + 1); tx = null;
+});
+slides.forEach((_, i) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 頁'); b.addEventListener('click', () => goTo(i)); dotsWrap.appendChild(b); });
+const start = parseInt((location.hash || '').replace('#', ''), 10);
+current = isNaN(start) ? 0 : Math.max(0, Math.min(slides.length - 1, start - 1));
+render();
+</script>
+<script src="/dict/dict.js?v=20261118a" defer></script>
+</body>
+</html>

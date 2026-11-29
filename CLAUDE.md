@@ -75,11 +75,22 @@
 - **第 2 週 假設語氣進階：should 省略、were to、but for**（2026-11-29）：18 頁投影片、40 句語音（倒裝 Were／Had／Should、were to、but for／without／Were it not for／Had it not been for、otherwise／with、suggest／It is important that＋(should) 原形）；閱讀「A Day Without the Internet」、克漏字「給新鄰居的便條」。127.0.0.1（沒登入）作答：文法 20/20、閱讀 10/10、克漏字 4/4、聽力 15/15（單字、口說沒跑）。`checks3.js` 新增 `invcond`（省略 if 倒裝）、`wereto`、`butfor`；5 題口說範例都通過、反例被擋。最後一頁的提示框原本超出版面，已拿掉（資料檔和頁面都改了）。
 - **第 3 週 獨立分詞構句與 with 附帶狀況**（2026-11-29 手機雲端版）：18 頁投影片、54 句語音（主詞＋V-ing／p.p.／having p.p.、There being／It being、慣用獨立分詞 generally speaking／judging from／weather permitting…、with＋受詞＋V-ing／p.p.／形容詞／副詞／介系詞片語／to V、三種說法互換）；閱讀「My Uncle's First Marathon」、克漏字「Sports Day Notice」；看圖聽力用 lunch、soccer、laptop、grocery、girls-reading 五張照片。雲端用 Playwright 在 127.0.0.1（沒登入、擋掉所有外部連線）作答：文法 20/20、閱讀 10/10、克漏字 4/4、聽力 15/15（單字、口說沒跑），成績沒有回傳；18 頁投影片都沒有超出版面（第 1 頁的圓圈本來就超出，和第 2 週一樣）。`checks3.js` 新增 `absolute`（保留主詞的獨立分詞構句）、`ptcidiom`（慣用獨立分詞）、`withac`（with 附帶狀況）：5 題範例有標點、沒標點都通過，離題的句子被擋，另外用 node 測過 21 個正反例。`c3.py` 投影片標題的檢查原本擋「分詞構句」四個字，這週標題就有，改成只擋第二期 W14 的完整標題。
   - 雲端版錄音：`pip install kokoro-onnx soundfile`，模型從 kokoro-onnx 的 GitHub release 下載到 scratchpad，`KOKORO_DIR` 指過去就能跑 `build3.py`（libsndfile 1.2.2 可以直接寫 mp3）。
-  - 首頁 repo 的「學習進度對照表」（`tools/progress/build_catalog.py`）還沒有掃第三期，第 1～3 週都不會出現在進度表上。
+  - 首頁 repo 的「學習進度對照表」（`tools/progress/build_catalog.py`）還沒有掃第三期，第三期各週都不會出現在進度表上。
+- **第 4～10 週**（2026-11-29 手機雲端版，使用者：「繼續做到 10 週」）：做法同第 3 週（雲端裝 kokoro-onnx 錄音）。每週 64 題都在 127.0.0.1（沒登入、擋掉外部連線）作答文法／閱讀／克漏字／聽力全對（單字、口說沒跑），口說範例有標點、沒標點都通過、離題句被擋；投影片都沒超出版面。
+  - 第 4 週 虛主詞、虛受詞與同位語子句（18 頁、45 句）：閱讀「Phones and Sleep」；新檢查 `itsubj`、`itobj`，同位語用第二期的 `thatclause`。
+  - 第 5 週 複習（統整第 1–4 週）：新工具 `tools/course3_gen/make_review3.py w05`，依 `w05_review.py` 的 `PICK`（各週題號，從 0 開始）挑文法 20、單字 10（不重複）、聽力 15（看圖照片不重複，自動排成看圖→問答→對話→進階）、口說 5，閱讀 5 題、克漏字 4 題手寫在規格檔；產生 `w05_data.js`、`w05_meta.py`，再 `build3.py w05`（只有測驗）。
+  - 第 6 週 關係詞進階：介系詞＋關代、準關代 as／than（18 頁、41 句）：閱讀「Our School Garden」；新檢查 `quantof`、`quasias`，介系詞＋關代用第二期的 `relprep`。
+  - 第 7 週 讓步倒裝、省略與替代（17 頁、49 句）：閱讀「The Lighthouse Keeper」；新檢查 `concinv`、`ellipsis`、`subst`。
+  - 第 8 週 篇章銜接：指稱、替代與轉折（17 頁、37 句）：閱讀「The Real Cost of Cheap Clothes」，含篇章結構、指稱題；新檢查 `linker2`、`refer`。
+  - 第 9 週 語氣與態度（17 頁、38 句）：閱讀「Should Schools Ban Phones?」，含作者態度題；新檢查 `needhave`、`polite`、`hedge`，另用第二期的 `shouldhave`、`pastdeduce`。
+  - 第 10 週 複習（統整第 6–9 週）：`w10_review.py`，閱讀「The Library That Almost Closed」、克漏字「A Letter to the Mayor」。
+  - 看圖聽力照片裡的人看不出性別，題目一律寫 the student／the shopper／the person（第 3 週原本有兩題寫 she，已改）。
+  - 口說檢查的正反例（共 137 個）存在當次 scratchpad 的 `cases.json`／`tchk.js`，新增檢查時建議照樣測。
+  - **注意**：`build3.py` 一般模式在錄音時會寫 `course3/wNN/audio/`，錄音中不要對那個資料夾做 git stash／checkout（11-29 差點弄掉，結果沒少檔）。
 - 自動作答方法：測驗頁 `#quizCard` 的 `Q n / N` 對到資料陣列第 n-1 題，點 `.option-btn`（聽力題選項沒有文字，用 `data-i` = `q.answer`）→ `#nextBtn`（送出成績）→ `#nextBtn`（下一題）；一次跑完會超過工具 45 秒，用 `(async()=>{…})()` 背景跑、再另外讀結果。
 - 投影片標題頁的兩個圓圈文字要短（2～5 個字），太長會重疊（第 1 週原本寫 have been p.p. 重疊，已改）。
 - 自動作答比對選項要用「完全相同」，不要用 includes（Without 含 With、to stop 含 stop，會選錯）。
-- 下一步：第 4 週（虛主詞、虛受詞與同位語子句）起照目錄順序做；複習週（5、10、15、20、25、30）只有測驗（`build3.py` 沒有 `_slides.py` 時要有 `<id>_meta.py` 的 `T`）。
+- 下一步：第 11 週（第三階段．詞彙深化）起照目錄順序做；複習週（5、10、15、20、25、30）只有測驗（`build3.py` 沒有 `_slides.py` 時要有 `<id>_meta.py` 的 `T`）。
 
 ## 第二期的頁面格式（做新週次時照這個做）
 

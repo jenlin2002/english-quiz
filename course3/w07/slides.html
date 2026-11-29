@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三期 第 7 週 投影片｜讓步倒裝、省略與替代</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&family=Lato:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk-bg:#1B3A2F; --paper:#F7F3E8; --paper-2:#EFE9D8; --chalk-yellow:#E8B94A; --chalk-red:#D97A6C;
+  --chalk-green:#7FB69A; --ink:#2B2B2B; --ink-soft:#5B5B52; --line:#D8D0BA; --deep:#1F5E43; --orange:#B5651D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chalk-bg);font-family:'Noto Sans TC',sans-serif;color:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2A4A3C;flex-wrap:wrap;gap:10px}
+.title-block{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--chalk-yellow);font-weight:700}
+h1.page{font-family:'Kalam',cursive;font-size:18px;color:var(--paper)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.home-link{font-size:13px;color:var(--chalk-green);text-decoration:none;padding:8px 14px;border:1px solid #2A4A3C;border-radius:20px;transition:border-color .15s}
+.home-link:hover{border-color:var(--chalk-green)}
+.quiz-link{font-size:13px;color:var(--chalk-bg);background:var(--chalk-yellow);text-decoration:none;padding:8px 16px;border-radius:20px;font-weight:700;transition:opacity .15s}
+.quiz-link:hover{opacity:.85}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;overflow:hidden}
+.slide-frame{--u:1cqw;container-type:inline-size;max-width:100%;max-height:100%;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4);position:relative}
+.s{position:absolute;inset:0;display:none;padding:calc(var(--u)*3.2) calc(var(--u)*4.6);font-size:calc(var(--u)*1.55);line-height:1.55;overflow:hidden;color:var(--ink)}
+.s.active{display:block}
+.s.paper{background:var(--paper)}
+.s.dark{background:var(--chalk-bg);color:var(--paper)}
+.s h2{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*3);color:var(--ink);margin-bottom:calc(var(--u)*1.6)}
+.title{flex-direction:column;justify-content:center}
+.title.active{display:flex}
+.title .week{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.2em;color:var(--chalk-yellow);font-size:calc(var(--u)*1.3);margin-bottom:calc(var(--u)*1.6)}
+.title h1.big{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*6.2);line-height:1.2;color:var(--paper)}
+.title .en-sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*2);color:#9AA89C;margin-top:calc(var(--u)*1.2)}
+.venn{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*-4);width:calc(var(--u)*34);height:calc(var(--u)*20)}
+.venn span{position:absolute;top:0;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*1.5)}
+.venn .c1{left:0;background:rgba(127,182,154,.28);color:var(--chalk-green)}
+.venn .c2{left:calc(var(--u)*12);background:rgba(232,185,74,.25);color:var(--chalk-yellow)}
+.cards{display:grid;gap:calc(var(--u)*1.6)}
+.cards.n1{grid-template-columns:1fr}.cards.n2{grid-template-columns:1fr 1fr}.cards.n3{grid-template-columns:1fr 1fr 1fr}.cards.n4{grid-template-columns:1fr 1fr}
+.card{background:var(--paper-2);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.7) calc(var(--u)*2);min-width:0}
+.card h3{font-family:'Noto Serif TC',serif;font-size:calc(var(--u)*2.2);color:var(--deep);margin-bottom:calc(var(--u)*.2)}
+.card.o h3{color:var(--orange)}
+.card .sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-bottom:calc(var(--u)*.9)}
+.card .row{margin-bottom:calc(var(--u)*.5);font-size:calc(var(--u)*1.4)}
+.card .row b{display:block;font-size:calc(var(--u)*1.35);color:var(--ink)}
+.ex{background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.9) calc(var(--u)*1.3);margin-top:calc(var(--u)*.9)}
+.ex .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.ex .en b{color:var(--deep)}
+.ex .en i{color:var(--orange);font-style:normal;font-weight:700}
+.ex.o .en b{color:var(--orange)}
+.ex .zh{font-style:italic;font-size:calc(var(--u)*1.3);color:var(--ink-soft);margin-top:calc(var(--u)*.2)}
+.sentence-btn{display:inline-flex;vertical-align:middle;margin-left:calc(var(--u)*.6);width:max(22px,calc(var(--u)*2.1));height:max(22px,calc(var(--u)*2.1));border-radius:50%;border:1.5px solid var(--chalk-yellow);background:rgba(27,58,47,.9);color:var(--chalk-yellow);font-size:max(10px,calc(var(--u)*.95));cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s,background .15s}
+.sentence-btn:hover{transform:scale(1.12);background:var(--chalk-yellow);color:var(--chalk-bg)}
+.sentence-btn.playing{background:var(--chalk-yellow);color:var(--chalk-bg);animation:pulse .9s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.25)}50%{box-shadow:0 2px 16px rgba(232,185,74,.85)}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.6);margin-bottom:calc(var(--u)*1.4)}
+.chip{background:var(--deep);color:var(--paper);border-radius:999px;padding:calc(var(--u)*.4) calc(var(--u)*1.4);font-weight:700;font-size:calc(var(--u)*1.5)}
+.arrow{color:var(--ink-soft)}
+.note{background:var(--paper-2);border-left:calc(var(--u)*.35) solid var(--chalk-yellow);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*1.6);margin-top:calc(var(--u)*1.3);font-size:calc(var(--u)*1.45)}
+table.t{width:100%;border-collapse:collapse;font-size:calc(var(--u)*1.45);background:#fff;border-radius:calc(var(--u)*.8);overflow:hidden}
+table.t th{background:var(--deep);color:var(--paper);text-align:left;padding:calc(var(--u)*.8) calc(var(--u)*1.2);font-family:'Noto Sans TC';font-size:calc(var(--u)*1.3)}
+table.t td{padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-bottom:1px solid var(--line);vertical-align:top}
+.qas{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7) calc(var(--u)*2)}
+.qa{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);align-items:center;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-size:calc(var(--u)*1.45)}
+.qa .n{font-family:'Space Mono',monospace;color:var(--orange);font-weight:700}
+.qa .q{flex:1 1 55%;min-width:0}
+.rv{font:inherit;font-weight:700;font-size:calc(var(--u)*1.2);border:1px solid var(--deep);background:transparent;color:var(--deep);border-radius:999px;padding:calc(var(--u)*.2) calc(var(--u)*1);cursor:pointer}
+.rv:hover{background:var(--deep);color:var(--paper)}
+.ans{color:var(--deep);font-weight:700;flex-basis:100%;padding-left:calc(var(--u)*2)}
+.top5{display:grid;gap:calc(var(--u)*.8)}
+.t5{display:flex;gap:calc(var(--u)*1.2);align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.8) calc(var(--u)*1.3)}
+.t5 .rank{font-family:'Space Mono',monospace;font-weight:700;font-size:calc(var(--u)*2.2);color:var(--orange);line-height:1}
+.t5 .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.t5 .why{font-size:calc(var(--u)*1.3);color:var(--ink-soft)}
+.bad{color:#9C3B2C;text-decoration:line-through}
+.good{color:var(--deep);font-weight:700}
+.tight .card{padding:calc(var(--u)*1) calc(var(--u)*1.5)}
+.tight .card h3{font-size:calc(var(--u)*1.9)}
+.tight .ex{margin-top:calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*1)}
+.tight .ex .en{font-size:calc(var(--u)*1.5)}
+.tight .ex .zh{font-size:calc(var(--u)*1.2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.lead{font-size:calc(var(--u)*1.5);color:var(--ink-soft);margin:calc(var(--u)*-.8) 0 calc(var(--u)*1.2)}
+ul.b{margin-left:calc(var(--u)*1.8)}ul.b li{margin-bottom:calc(var(--u)*.4)}
+.wc{border-bottom:.2em solid var(--wc);padding:0 .08em;white-space:nowrap}
+.wc sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--wc);margin-left:.15em;font-weight:700}
+.wc.n{--wc:#1d6fa5}.wc.pr{--wc:#7a4bb0}.wc.v{--wc:#c0392b}.wc.aj{--wc:#1f7a4d}.wc.av{--wc:#b5651d}.wc.pp{--wc:#12847c}.wc.cj{--wc:#b03a76}.wc.it{--wc:#7d7d12}
+.sg{border-bottom:.2em solid var(--sg);padding:0 .08em}
+.sg sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--sg);margin-left:.15em;font-weight:700}
+.sg.S{--sg:#1f7a4d}.sg.V{--sg:#c0392b}.sg.O{--sg:#b5651d}.sg.C{--sg:#1d6fa5}.sg.IO{--sg:#c98a2b}.sg.DO{--sg:#a0521a}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5) calc(var(--u)*1.2);font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-top:calc(var(--u)*1)}
+.hl{border-bottom:.28em solid rgba(232,185,74,.8)}
+
+.hl2{border-bottom:.28em solid rgba(127,182,154,.9)}
+.arrow-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:var(--paper);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;z-index:6}
+.arrow-btn:hover{background:rgba(0,0,0,.7)}
+.arrow-btn:disabled{opacity:.25;cursor:default}
+.arrow-btn.prev{left:24px}.arrow-btn.next{right:24px}
+footer{padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #2A4A3C}
+.counter{font-family:'Space Mono',monospace;font-size:14px;color:var(--chalk-green);min-width:70px;text-align:center}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.dot{width:8px;height:8px;border-radius:50%;background:#3A5648;cursor:pointer;border:none;padding:0;transition:background .15s,transform .15s}
+.dot.active{background:var(--chalk-yellow);transform:scale(1.3)}
+@media (max-width:760px){
+  .arrow-btn{width:38px;height:38px;font-size:16px}.arrow-btn.prev{left:8px}.arrow-btn.next{right:8px}
+  h1.page{font-size:14px}footer{flex-wrap:wrap}
+  .stage{align-items:flex-start;overflow:auto;padding:10px}
+  .slide-frame{--u:2.7vw;aspect-ratio:auto;height:auto;min-height:calc(100vh - 200px);overflow:visible;container-type:normal}
+  .s{position:relative;inset:auto;min-height:calc(100vh - 200px);padding:18px 16px 60px;overflow:visible;font-size:15px}
+  .s h2{font-size:24px}.title h1.big{font-size:34px}.title .en-sub{font-size:16px}.title .week{font-size:12px}
+  .card h3{font-size:19px}.card .sub{font-size:13px}.card .row,.card .row b{font-size:14px}
+  .ex .en{font-size:16px}.ex .zh{font-size:13px}.chip{font-size:14px}.note,table.t,.qa{font-size:14px}table.t th{font-size:13px}
+  .t5 .en{font-size:16px}.t5 .why{font-size:13px}.t5 .rank{font-size:22px}.lead{font-size:14px}.rv{font-size:12px}
+  .cards.n2,.cards.n3,.cards.n4,.two,.qas{grid-template-columns:1fr}
+  .venn{display:none}.arrow-btn{position:fixed}
+  .sentence-btn{width:26px;height:26px;font-size:12px}
+}
+.tl{display:block;width:100%;height:auto;margin:calc(var(--u)*.6) 0 calc(var(--u)*.2)}
+.tl .ax{stroke:var(--ink-soft);stroke-width:2}
+.tl .axh{fill:var(--ink-soft)}
+.tl .nowl{stroke:var(--orange);stroke-width:2;stroke-dasharray:4 3}
+.tl text{font-family:'Noto Sans TC',sans-serif;font-size:11.5px;fill:var(--ink)}
+.tl .mut{fill:var(--ink-soft)}
+.tl .nowt{fill:var(--orange);font-weight:700}
+.tl .dc{fill:var(--orange)} .tl .dp{fill:var(--deep)} .tl .dq{fill:#7a4bb0}
+.tl .tc{fill:var(--orange);font-weight:700} .tl .tp{fill:var(--deep);font-weight:700} .tl .tq{fill:#7a4bb0;font-weight:700}
+.tl .arc{fill:none;stroke:var(--orange);stroke-width:2.5}
+.tl .arcq{fill:none;stroke:#7a4bb0;stroke-width:2.5}
+.tl .arh{fill:var(--orange)} .tl .arhq{fill:#7a4bb0}
+.tl .bc{fill:var(--orange)} .tl .bp{fill:var(--deep)}
+.tl .cap{stroke:var(--deep);stroke-width:3}
+.tl .dash{stroke:var(--orange);stroke-width:3;stroke-dasharray:3 4}
+.tl .dead{stroke:var(--deep);stroke-width:2.5}
+.tl .ck{fill:none;stroke:var(--deep);stroke-width:3}
+</style>
+<style>/* arrow-visible 2026-11-22 */
+.arrow-btn{z-index:6;background:rgba(247,243,232,.92);color:#1B3A2F;box-shadow:0 2px 10px rgba(0,0,0,.45);font-weight:900}
+.arrow-btn:hover{background:#E8B94A;color:#1B3A2F}
+.arrow-btn:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <div class="eyebrow">COURSE III · WEEK 7 · SLIDES</div>
+    <h1 class="page">讓步倒裝、省略與替代</h1>
+  </div>
+  <div class="nav-actions">
+    <a class="home-link" href="../index.html">🏠 回總目錄</a>
+    <a class="quiz-link" href="quiz.html">📝 前往測驗</a>
+  </div>
+</header>
+<div class="stage">
+  <button class="arrow-btn prev" id="prevBtn" aria-label="上一頁">‹</button>
+  <div class="slide-frame">
+<section class="s dark title"><div class="week">WEEK 7 · COURSE III</div><h1 class="big">讓步倒裝、省略與替代</h1><div class="en-sub">Concessive Inversion, Ellipsis and Substitution</div><div class="venn"><span class="c1">Tired as I was</span><span class="c2">I hope so</span></div></section>
+<section class="s paper"><h2>本週目標與暖身</h2><div class="cards n2"><div class="card g"><h3>本週目標</h3><ul class="b"><li>讓步倒裝：Tired as he was…、Much as I like it…</li><li>however／no matter how＋形容詞＋主詞＋動詞、whatever、wherever…</li><li>省略：When young…、If possible…、Though tired…</li><li>替代：I think so／I hope not、do so、one／ones、that／those</li><li>在閱讀裡找回被省略、被替代的東西</li></ul></div><div class="card o"><h3>暖身：這幾句少了什麼？</h3><div class="qas"><div class="qa"><span class="n">1</span><span class="q">Though tired, she kept running.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>少了 she was：Though she was tired</span></div><div class="qa"><span class="n">2</span><span class="q">"Will it rain?" "I hope not."</span><button class="rv" type="button">看答案</button><span class="ans" hidden>not 代替 it won't rain</span></div><div class="qa"><span class="n">3</span><span class="q">The weather here is hotter than that in Taipei.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>that 代替 the weather</span></div></div></div></div></section>
+<section class="s paper"><h2>回收：讓步的基本說法</h2><table class="t"><thead><tr><th>連接詞／介系詞</th><th>後面接</th><th>例句</th></tr></thead><tbody><tr><td>although／though</td><td>子句</td><td><div><b>Although</b> it was late, he kept studying. <button class="sentence-btn" data-src="audio/all.mp3#t=0.00,2.38" type="button" data-say="Although it was late, he kept studying." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（雖然很晚了，他還在讀書）</span></div></td></tr><tr><td>even though／even if</td><td>子句（even if＝即使）</td><td><div><b>Even if</b> it rains, we will go. <button class="sentence-btn" data-src="audio/all.mp3#t=2.83,4.95" type="button" data-say="Even if it rains, we will go." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（即使下雨我們也會去）</span></div></td></tr><tr><td>despite／in spite of</td><td>名詞、V-ing</td><td><div><b>Despite</b> the rain, we went out. <button class="sentence-btn" data-src="audio/all.mp3#t=5.40,7.38" type="button" data-say="Despite the rain, we went out." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（儘管下雨，我們還是出門）</span></div></td></tr><tr><td>while</td><td>子句（雖然、然而）</td><td><div><b>While</b> I like the idea, I can't agree. <button class="sentence-btn" data-src="audio/all.mp3#t=7.83,10.26" type="button" data-say="While I like the idea, I can&#x27;t agree." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（雖然我喜歡這個想法，但不能同意）</span></div></td></tr></tbody></table><div class="note">第二期學過：although 和 but 不能一起用。本週學更「書面」的讓步說法。</div></section>
+<section class="s paper"><h2>讓步倒裝：形容詞／副詞／名詞＋as＋主詞＋動詞</h2><div class="cards n2"><div class="card g"><h3>把要強調的字搬到最前面</h3><div class="sub">Adj./Adv. + as + S + V</div><div class="ex g"><div class="en">Although he was tired, he kept working. <button class="sentence-btn" data-src="audio/all.mp3#t=10.71,13.27" type="button" data-say="Although he was tired, he kept working." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 一般寫法</div></div><div class="ex g"><div class="en"><b>Tired as he was</b>, he kept working. <button class="sentence-btn" data-src="audio/all.mp3#t=13.72,16.16" type="button" data-say="Tired as he was, he kept working." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 雖然很累，他還是繼續工作</div></div><div class="ex g"><div class="en"><b>Hard as she tried</b>, she couldn't open the jar. <button class="sentence-btn" data-src="audio/all.mp3#t=16.61,19.47" type="button" data-say="Hard as she tried, she couldn&#x27;t open the jar." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 不管她多努力，就是打不開罐子</div></div><div class="ex g"><div class="en"><b>Much as I like</b> him, I can't lend him money. <button class="sentence-btn" data-src="audio/all.mp3#t=19.92,22.67" type="button" data-say="Much as I like him, I can&#x27;t lend him money." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 雖然我很喜歡他，但不能借他錢</div></div></div><div class="card o"><h3>名詞放前面：去掉冠詞</h3><div class="sub">N (no article) + as</div><div class="ex o"><div class="en">Although he is a child, he knows a lot. <button class="sentence-btn" data-src="audio/all.mp3#t=23.12,25.68" type="button" data-say="Although he is a child, he knows a lot." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 一般寫法</div></div><div class="ex o"><div class="en"><b>Child as he is</b>, he knows a lot. <button class="sentence-btn" data-src="audio/all.mp3#t=26.13,28.43" type="button" data-say="Child as he is, he knows a lot." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 雖然是個孩子，他懂很多</div></div><p class="row"><b>✗ </b><s>A child as he is…</s>　冠詞要去掉</p><div class="ex o"><div class="en"><b>Try as he might</b>, he couldn't win. <button class="sentence-btn" data-src="audio/all.mp3#t=28.88,30.93" type="button" data-say="Try as he might, he couldn&#x27;t win." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 不管他怎麼努力，都贏不了</div></div><div class="note">as 也可以換成 though：Tired though he was…</div></div></div></section>
+<section class="s paper"><h2>however／no matter how：無論多麼…</h2><div class="cards n2"><div class="card g"><h3>however＋形容詞／副詞＋主詞＋動詞</h3><div class="sub">however + adj.</div><div class="ex g"><div class="en"><b>However hard</b> you try, you can't please everyone. <button class="sentence-btn" data-src="audio/all.mp3#t=31.38,34.45" type="button" data-say="However hard you try, you can&#x27;t please everyone." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 無論你多努力，都不能讓每個人滿意</div></div><div class="ex g"><div class="en"><b>However tired</b> I am, I always brush my teeth. <button class="sentence-btn" data-src="audio/all.mp3#t=34.90,38.17" type="button" data-say="However tired I am, I always brush my teeth." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 無論多累，我都會刷牙</div></div><p class="row"><b>＝</b>No matter how hard you try, …</p><div class="note">✗ <s>However you try hard…</s>　形容詞／副詞要緊跟在 however 後面。</div></div><div class="card o"><h3>whatever、whoever、wherever、whenever</h3><div class="sub">-ever words</div><div class="ex o"><div class="en"><b>Whatever</b> you decide, I will support you. <button class="sentence-btn" data-src="audio/all.mp3#t=38.62,41.27" type="button" data-say="Whatever you decide, I will support you." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 不論你決定什麼，我都支持你</div></div><div class="ex o"><div class="en"><b>Wherever</b> you go, I'll be thinking of you. <button class="sentence-btn" data-src="audio/all.mp3#t=41.72,44.17" type="button" data-say="Wherever you go, I&#x27;ll be thinking of you." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 不論你去哪裡，我都會想著你</div></div><div class="ex o"><div class="en">Call me <b>whenever</b> you need help. <button class="sentence-btn" data-src="audio/all.mp3#t=44.62,46.45" type="button" data-say="Call me whenever you need help." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 你需要幫忙時隨時打給我</div></div><p class="row"><b>＝</b>no matter what／where／when…</p></div></div></section>
+<section class="s paper"><h2>讓步說法一次比較</h2><table class="t"><thead><tr><th>說法</th><th>例句</th><th>中文</th></tr></thead><tbody><tr><td>Although＋子句</td><td><div>Although it was cold, we swam. <button class="sentence-btn" data-src="audio/all.mp3#t=46.90,48.97" type="button" data-say="Although it was cold, we swam." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（雖然很冷，我們還是游泳）</span></div></td><td>最基本</td></tr><tr><td>形容詞＋as＋S＋V</td><td><div>Cold as it was, we swam. <button class="sentence-btn" data-src="audio/all.mp3#t=49.42,51.24" type="button" data-say="Cold as it was, we swam." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（雖然很冷，我們還是游泳）</span></div></td><td>強調 cold</td></tr><tr><td>However＋形容詞＋S＋V</td><td><div>However cold it was, we swam. <button class="sentence-btn" data-src="audio/all.mp3#t=51.69,53.84" type="button" data-say="However cold it was, we swam." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（不管多冷，我們都游泳）</span></div></td><td>「再怎麼…都」</td></tr><tr><td>Despite＋名詞</td><td><div>Despite the cold, we swam. <button class="sentence-btn" data-src="audio/all.mp3#t=54.29,56.13" type="button" data-say="Despite the cold, we swam." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（儘管天冷，我們還是游泳）</span></div></td><td>後面接名詞</td></tr><tr><td>Whether…or not</td><td><div>Whether it is cold or not, we swim. <button class="sentence-btn" data-src="audio/all.mp3#t=56.58,58.97" type="button" data-say="Whether it is cold or not, we swim." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（不管冷不冷，我們都游泳）</span></div></td><td>兩種情況都一樣</td></tr></tbody></table></section>
+<section class="s paper"><h2>省略（一）：副詞子句省略「主詞＋be」</h2><div class="cards n2"><div class="card g"><h3>主詞相同＋be 動詞 → 可以省略</h3><div class="sub">Conj. + adj./V-ing/p.p.</div><div class="ex g"><div class="en">When (I was) young, I lived in Hualien. <button class="sentence-btn" data-src="audio/all.mp3#t=59.42,62.00" type="button" data-say="When (I was) young, I lived in Hualien." aria-label="播放這個句子">🔊</button></div><div class="zh">→ <b>When young</b>, I lived in Hualien.</div></div><div class="ex g"><div class="en">Though (she was) tired, she kept running. <button class="sentence-btn" data-src="audio/all.mp3#t=62.45,64.93" type="button" data-say="Though (she was) tired, she kept running." aria-label="播放這個句子">🔊</button></div><div class="zh">→ <b>Though tired</b>, she kept running.</div></div><div class="ex g"><div class="en">While (I was) waiting for the bus, I read a book. <button class="sentence-btn" data-src="audio/all.mp3#t=65.38,68.19" type="button" data-say="While (I was) waiting for the bus, I read a book." aria-label="播放這個句子">🔊</button></div><div class="zh">→ <b>While waiting</b>…</div></div><div class="note">只有「主詞一樣」而且「動詞是 be」時才能省略。</div></div><div class="card o"><h3>固定說法：If possible、When necessary</h3><div class="sub">Fixed phrases</div><div class="ex o"><div class="en">Please reply <b>as soon as possible</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=68.64,70.93" type="button" data-say="Please reply as soon as possible." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 請盡快回覆</div></div><div class="ex o"><div class="en"><b>If necessary</b>, we can change the plan. <button class="sentence-btn" data-src="audio/all.mp3#t=71.38,73.85" type="button" data-say="If necessary, we can change the plan." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 必要的話，我們可以改計畫</div></div><div class="ex o"><div class="en"><b>When in doubt</b>, ask your teacher. <button class="sentence-btn" data-src="audio/all.mp3#t=74.30,76.35" type="button" data-say="When in doubt, ask your teacher." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 不確定時，問老師</div></div><div class="ex o"><div class="en"><b>Unless told</b> otherwise, keep your seat. <button class="sentence-btn" data-src="audio/all.mp3#t=76.80,79.21" type="button" data-say="Unless told otherwise, keep your seat." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 除非另外通知，請留在座位上</div></div></div></div></section>
+<section class="s paper"><h2>省略（二）：重複的部分不必再說</h2><table class="t"><thead><tr><th>省略的地方</th><th>例句</th><th>補回來</th></tr></thead><tbody><tr><td>對等句的動詞</td><td><div>I like coffee, and my sister tea. <button class="sentence-btn" data-src="audio/all.mp3#t=79.66,82.07" type="button" data-say="I like coffee, and my sister tea." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我喜歡咖啡，我妹妹喜歡茶）</span></div></td><td>my sister (likes) tea</td></tr><tr><td>不定詞後的動詞</td><td><div>"Do you want to come?" "I'd love to." <button class="sentence-btn" data-src="audio/all.mp3#t=82.52,84.87" type="button" data-say="&quot;Do you want to come?&quot; &quot;I&#x27;d love to.&quot;" aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（「你要來嗎？」「我很想來」）</span></div></td><td>love to (come)</td></tr><tr><td>助動詞後的動詞</td><td><div>He can swim, but I can't. <button class="sentence-btn" data-src="audio/all.mp3#t=85.32,87.09" type="button" data-say="He can swim, but I can&#x27;t." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他會游泳，但我不會）</span></div></td><td>can't (swim)</td></tr><tr><td>比較的後半</td><td><div>She runs faster than I do. <button class="sentence-btn" data-src="audio/all.mp3#t=87.54,89.38" type="button" data-say="She runs faster than I do." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（她跑得比我快）</span></div></td><td>than I (run)</td></tr></tbody></table><div class="note">閱讀時遇到「少一半」的句子，往前找同樣的結構把它補回來。</div></section>
+<section class="s paper"><h2>替代（一）：so／not 代替子句</h2><div class="cards n2"><div class="card g"><h3>肯定用 so</h3><div class="sub">so</div><div class="ex g"><div class="en">"Is the store open?" "I <b>think so</b>." <button class="sentence-btn" data-src="audio/all.mp3#t=89.83,92.28" type="button" data-say="&quot;Is the store open?&quot; &quot;I think so.&quot;" aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我想是開著的</div></div><div class="ex g"><div class="en">"Will he come?" "I <b>hope so</b>." <button class="sentence-btn" data-src="audio/all.mp3#t=92.73,94.72" type="button" data-say="&quot;Will he come?&quot; &quot;I hope so.&quot;" aria-label="播放這個句子">🔊</button></div><div class="zh">→ 希望他會來</div></div><div class="ex g"><div class="en">"Is it true?" "I'm <b>afraid so</b>." <button class="sentence-btn" data-src="audio/all.mp3#t=95.17,97.45" type="button" data-say="&quot;Is it true?&quot; &quot;I&#x27;m afraid so.&quot;" aria-label="播放這個句子">🔊</button></div><div class="zh">→ 恐怕是真的</div></div><p class="row"><b>常見：</b>think、hope、guess、suppose、believe、be afraid＋so</p></div><div class="card o"><h3>否定用 not 或 don't think so</h3><div class="sub">not</div><div class="ex o"><div class="en">"Will it rain?" "I <b>hope not</b>." <button class="sentence-btn" data-src="audio/all.mp3#t=97.90,100.05" type="button" data-say="&quot;Will it rain?&quot; &quot;I hope not.&quot;" aria-label="播放這個句子">🔊</button></div><div class="zh">→ 希望不會</div></div><div class="ex o"><div class="en">"Did we win?" "I'm <b>afraid not</b>." <button class="sentence-btn" data-src="audio/all.mp3#t=100.50,102.72" type="button" data-say="&quot;Did we win?&quot; &quot;I&#x27;m afraid not.&quot;" aria-label="播放這個句子">🔊</button></div><div class="zh">→ 恐怕沒有</div></div><div class="ex o"><div class="en">"Is he coming?" "I <b>don't think so</b>." <button class="sentence-btn" data-src="audio/all.mp3#t=103.17,105.46" type="button" data-say="&quot;Is he coming?&quot; &quot;I don&#x27;t think so.&quot;" aria-label="播放這個句子">🔊</button></div><div class="zh">→ 我想他不會來</div></div><div class="note">think 習慣說 I don't think so；hope、be afraid 說 I hope not、I'm afraid not。</div></div></div></section>
+<section class="s paper"><h2>替代（二）：do so、one／ones、that／those</h2><table class="t"><thead><tr><th>替代</th><th>代替什麼</th><th>例句</th></tr></thead><tbody><tr><td>do so</td><td>前面的動作</td><td><div>The teacher asked us to clean up, and we <b>did so</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=105.91,108.94" type="button" data-say="The teacher asked us to clean up, and we did so." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（老師要我們打掃，我們就照做）</span></div></td></tr><tr><td>one／ones</td><td>同類的另一個（可數）</td><td><div>This shirt is too small. Do you have a bigger <b>one</b>? <button class="sentence-btn" data-src="audio/all.mp3#t=109.39,112.27" type="button" data-say="This shirt is too small. Do you have a bigger one?" aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（這件太小，有大一點的嗎？）</span></div></td></tr><tr><td>that（單數、不可數）</td><td>前面提過的名詞</td><td><div>The weather here is warmer than <b>that</b> in Taipei. <button class="sentence-btn" data-src="audio/all.mp3#t=112.72,115.56" type="button" data-say="The weather here is warmer than that in Taipei." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（這裡的天氣比台北的暖和）</span></div></td></tr><tr><td>those（複數）</td><td>前面提過的複數名詞</td><td><div>The prices here are lower than <b>those</b> in the city. <button class="sentence-btn" data-src="audio/all.mp3#t=116.01,119.06" type="button" data-say="The prices here are lower than those in the city." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（這裡的價格比城市的低）</span></div></td></tr></tbody></table><div class="note">比較句兩邊要比「同一種東西」：天氣比天氣，不是天氣比台北。</div></section>
+<section class="s paper"><h2>易錯：倒裝、省略、替代</h2><div class="cards n2"><div class="card g"><h3>錯在哪裡？</h3><div class="sub">Common Mistakes</div><p class="row"><b>✗ </b><s>A child as he is, he knows a lot.</s>　→ <b>Child</b> as he is</p><p class="row"><b>✗ </b><s>However you work hard, you can't finish it.</s>　→ <b>However hard you work</b></p><p class="row"><b>✗ </b><s>When young, my father took me fishing.</s>　→ When <b>I was</b> young（主詞不同不能省）</p><p class="row"><b>✗ </b><s>Her voice is sweeter than her sister.</s>　→ than <b>that of</b> her sister</p></div><div class="card o"><h3>檢查三步驟</h3><div class="sub">Check</div><p class="row"><b>1. 倒裝：</b>要強調的字放 as 前面，名詞去冠詞</p><p class="row"><b>2. 省略：</b>主詞一樣、動詞是 be 才能省</p><p class="row"><b>3. 替代：</b>找到它代替的東西，單複數要對</p><div class="ex o"><div class="en">Her voice is sweeter than that of her sister. <button class="sentence-btn" data-src="audio/all.mp3#t=119.51,122.13" type="button" data-say="Her voice is sweeter than that of her sister." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 改好了</div></div></div></div></section>
+<section class="s paper"><h2>示範：拆一個學測長句</h2><div class="card"><div class="ex"><div class="en"><b>Small as it is</b>, the island attracts more visitors each year than <b>those</b> much larger, and <b>whatever</b> the season, tourists keep coming, <b>some by boat and others by plane</b>.<button class="sentence-btn" data-src="audio/all.mp3#t=122.58,133.53" type="button" data-say="Small as it is, the island attracts more visitors each year than those much larger, and whatever the season, tourists keep coming, some by boat and others by plane." aria-label="播放這個句子">🔊</button></div></div></div><div class="two"><div><p class="lead">找出四個重點形式</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">Small as it is</span><button class="rv" type="button">看答案</button><span class="ans" hidden>讓步倒裝：雖然它很小</span></div><div class="qa"><span class="n">2</span><span class="q">than those much larger</span><button class="rv" type="button">看答案</button><span class="ans" hidden>those＝islands：比那些大很多的島</span></div><div class="qa"><span class="n">3</span><span class="q">whatever the season</span><button class="rv" type="button">看答案</button><span class="ans" hidden>＝whatever the season is：不論什麼季節（省略 is）</span></div><div class="qa"><span class="n">4</span><span class="q">some by boat and others by plane</span><button class="rv" type="button">看答案</button><span class="ans" hidden>省略 come：有些人搭船來、有些搭飛機來</span></div></div></div><div><p class="lead">主幹與翻譯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">主幹？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>The island attracts more visitors…, and tourists keep coming.</span></div><div class="qa"><span class="n">2</span><span class="q">中文？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>這座島雖然小，每年吸引的遊客卻比那些大得多的島還多；不論什麼季節，遊客都不斷前來，有的搭船，有的搭飛機。</span></div></div></div></div></section>
+<section class="s paper"><h2>學生最常錯的 5 句</h2><div class="top5"><div class="t5"><span class="rank">1</span><div><div class="en"><span class="bad">A student as she is, she runs a company.</span> → <span class="good">Student as she is, she runs a company.</span></div><div class="why">名詞放在 as 前面時去掉冠詞。</div></div></div><div class="t5"><span class="rank">2</span><div><div class="en"><span class="bad">However you are busy, call your mom.</span> → <span class="good">However busy you are, call your mom.</span></div><div class="why">形容詞要緊跟在 however 後面。</div></div></div><div class="t5"><span class="rank">3</span><div><div class="en"><span class="bad">"Is it going to rain?" "I don't hope so."</span> → <span class="good">"Is it going to rain?" "I hope not."</span></div><div class="why">hope 的否定說 I hope not。</div></div></div><div class="t5"><span class="rank">4</span><div><div class="en"><span class="bad">While walk to school, I saw an accident.</span> → <span class="good">While walking to school, I saw an accident.</span></div><div class="why">省略主詞和 be 後，留下的是 V-ing。</div></div></div><div class="t5"><span class="rank">5</span><div><div class="en"><span class="bad">The population of Taipei is larger than Tainan.</span> → <span class="good">The population of Taipei is larger than that of Tainan.</span></div><div class="why">人口比人口，要用 that of。</div></div></div></div></section>
+<section class="s paper"><h2>快問快答 8 題</h2><div class="qas"><div class="qa"><span class="n">1</span><span class="q">____ as he was, he finished the race. (Tired / Tiring)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Tired</span></div><div class="qa"><span class="n">2</span><span class="q">____ as he is, he is very wise. (Child / A child)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Child</span></div><div class="qa"><span class="n">3</span><span class="q">However ____ you are, you must sleep. (busy / busily)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>busy</span></div><div class="qa"><span class="n">4</span><span class="q">____ you say, I won't change my mind. (Whatever / However)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Whatever</span></div><div class="qa"><span class="n">5</span><span class="q">When ____, I lived in the country. (young / was young)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>young</span></div><div class="qa"><span class="n">6</span><span class="q">"Will it be sunny?" "I hope ____." (so / it)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>so</span></div><div class="qa"><span class="n">7</span><span class="q">"Did you lose your key?" "I'm afraid ____." (so / yes)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>so</span></div><div class="qa"><span class="n">8</span><span class="q">Her grades are better than ____ of her brother. (those / that)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>those</span></div></div></section>
+<section class="s paper"><h2>挑錯練習與中譯英</h2><div class="two"><div><p class="lead">挑錯：每句有一個錯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">Much as I like it, but I can't buy it.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>刪掉 but</span></div><div class="qa"><span class="n">2</span><span class="q">However the box is heavy, I can carry it.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>However heavy the box is</span></div><div class="qa"><span class="n">3</span><span class="q">If possibly, please come early.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>possibly → possible</span></div></div></div><div><p class="lead">中譯英</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">雖然很累，他還是幫我搬家。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Tired as he was, he helped me move.</span></div><div class="qa"><span class="n">2</span><span class="q">不論你去哪裡，都要注意安全。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Wherever you go, be careful.</span></div><div class="qa"><span class="n">3</span><span class="q">「他會贏嗎？」「我想會。」</span><button class="rv" type="button">看答案</button><span class="ans" hidden>"Will he win?" "I think so."</span></div></div></div></div></section>
+<section class="s paper"><h2>口說句型跟讀</h2><p class="lead">先按 🔊 聽，再跟著念；然後換成自己的生活。</p><div class="two"><div><div class="ex g"><div class="en"><b>Tired as I was</b>, I finished my homework before bed. <button class="sentence-btn" data-src="audio/all.mp3#t=133.98,137.45" type="button" data-say="Tired as I was, I finished my homework before bed." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 讓步倒裝</div></div><div class="ex g"><div class="en"><b>However busy</b> my mom is, she always cooks dinner for us. <button class="sentence-btn" data-src="audio/all.mp3#t=137.90,141.49" type="button" data-say="However busy my mom is, she always cooks dinner for us." aria-label="播放這個句子">🔊</button></div><div class="zh">→ however＋形容詞</div></div><div class="ex g"><div class="en"><b>When young</b>, I was afraid of dogs. <button class="sentence-btn" data-src="audio/all.mp3#t=141.94,144.18" type="button" data-say="When young, I was afraid of dogs." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 省略主詞＋be</div></div></div><div><div class="ex o"><div class="en">"Will you join the club?" "<b>I think so.</b>" <button class="sentence-btn" data-src="audio/all.mp3#t=144.63,147.15" type="button" data-say="&quot;Will you join the club?&quot; &quot;I think so.&quot;" aria-label="播放這個句子">🔊</button></div><div class="zh">→ 替代 so</div></div><div class="ex o"><div class="en">My phone is newer than <b>the one</b> my brother has. <button class="sentence-btn" data-src="audio/all.mp3#t=147.60,150.46" type="button" data-say="My phone is newer than the one my brother has." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 替代 one</div></div></div></div></section>
+<section class="s paper"><h2>重點整理與測驗說明</h2><div class="two"><div><table class="t"><thead><tr><th>形式</th><th>公式</th><th>意思</th></tr></thead><tbody><tr><td>讓步倒裝</td><td>Adj.／Adv.／N＋as＋S＋V</td><td>雖然…</td></tr><tr><td>however</td><td>However＋adj.／adv.＋S＋V</td><td>無論多麼…</td></tr><tr><td>-ever</td><td>whatever／wherever／whoever＋S＋V</td><td>不論什麼／哪裡／誰</td></tr><tr><td>省略</td><td>When／Though／If＋adj.／V-ing／p.p.</td><td>省掉相同主詞＋be</td></tr><tr><td>替代 so／not</td><td>I think so、I hope not、I'm afraid not</td><td>代替整個子句</td></tr><tr><td>替代名詞</td><td>one／ones、that／those (of)</td><td>代替前面的名詞</td></tr></tbody></table></div><div><div class="card o"><h3>本週測驗：64 題</h3><p class="row"><b>題型：</b>文法 20．閱讀 10．克漏字 4．單字 10．聽力 15．口說 5</p><ul class="b"><li>文法題分成讓步倒裝、省略、替代三類</li><li>閱讀是一篇「小島上的燈塔守護者」的短文，文中用了很多本週句型</li></ul></div><div class="card g"><h3>回家作業</h3><ol class="b"><li>用「形容詞＋as I was」寫一件你很累還是完成的事。</li><li>用 However＋形容詞＋S＋V 寫一個你一定會做的習慣。</li><li>用 that of／those of 比較兩個地方或兩個人。</li></ol></div></div></div></section>
+  </div>
+  <button class="arrow-btn next" id="nextBtn" aria-label="下一頁">›</button>
+</div>
+<footer>
+  <div class="counter" id="counter">1 / 1</div>
+  <div class="dots" id="dots"></div>
+</footer>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll('.s'));
+const counter = document.getElementById('counter'), dotsWrap = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+let current = 0, curAudio = null;
+const speechSupported = typeof window.speechSynthesis !== 'undefined';
+let cachedVoices = [];
+function refreshVoices(){ if(speechSupported) cachedVoices = window.speechSynthesis.getVoices(); }
+if(speechSupported){ refreshVoices(); window.speechSynthesis.onvoiceschanged = refreshVoices; }
+function pickVoice(){
+  const en = cachedVoices.filter(v => v.lang && v.lang.startsWith('en'));
+  const rank = v => (/natural|neural|online|google/i.test(v.name) ? 4 : 0) + (v.lang === 'en-US' ? 1 : 0);
+  return en.sort((a, b) => rank(b) - rank(a))[0] || null;
+}
+function stopAll(){
+  if(speechSupported) window.speechSynthesis.cancel();
+  if(curAudio){ curAudio.pause(); curAudio = null; }
+  document.querySelectorAll('.sentence-btn').forEach(b => b.classList.remove('playing'));
+}
+function speakTTS(text, btn){
+  if(!speechSupported){ return; }
+  if(!cachedVoices.length) refreshVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.82;
+  const v = pickVoice(); if(v) u.voice = v;
+  btn.classList.add('playing');
+  u.onend = u.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(u);
+}
+function play(btn){
+  stopAll();
+  const all = Array.prototype.slice.call(document.querySelectorAll('.sentence-btn'));
+  const idx = all.indexOf(btn) + 1;
+  const a = new Audio(btn.getAttribute('data-src') || 'audio/slide-' + (idx < 10 ? '0' : '') + idx + '.mp3');
+  let fell = false;
+  const fb = () => { if(fell) return; fell = true; speakTTS(btn.getAttribute('data-say'), btn); };
+  a.addEventListener('error', fb);
+  const clip = /#t=[\d.]+,([\d.]+)/.exec(a.src);
+  if(clip){ const end = +clip[1]; a.addEventListener('timeupdate', () => { if(a.currentTime >= end){ a.pause(); btn.classList.remove('playing'); } }); a.addEventListener('pause', () => btn.classList.remove('playing')); }
+  a.addEventListener('ended', () => btn.classList.remove('playing'));
+  btn.classList.add('playing');
+  const p = a.play();
+  if(p && p.catch) p.catch(e => { if(!(e && e.name === 'AbortError')) fb(); });
+  curAudio = a;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sentence-btn');
+  if(b){ e.stopPropagation(); play(b); return; }
+  const r = e.target.closest('.rv');
+  if(r){ const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? '看答案' : '收起'; }
+});
+function render(){
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+  prevBtn.disabled = current === 0; nextBtn.disabled = current === slides.length - 1;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  stopAll();
+  window.scrollTo(0, 0);
+  try{ history.replaceState(null, '', '#' + (current + 1)); }catch(e){}
+}
+function goTo(i){ if(i < 0 || i >= slides.length) return; current = i; render(); }
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+document.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') goTo(current - 1); if(e.key === 'ArrowRight') goTo(current + 1); });
+let tx = null;
+document.querySelector('.stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+document.querySelector('.stage').addEventListener('touchend', e => {
+  if(tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if(dx > 60) goTo(current - 1); if(dx < -60) goTo(current + 1); tx = null;
+});
+slides.forEach((_, i) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 頁'); b.addEventListener('click', () => goTo(i)); dotsWrap.appendChild(b); });
+const start = parseInt((location.hash || '').replace('#', ''), 10);
+current = isNaN(start) ? 0 : Math.max(0, Math.min(slides.length - 1, start - 1));
+render();
+</script>
+<script src="/dict/dict.js?v=20261118a" defer></script>
+</body>
+</html>
