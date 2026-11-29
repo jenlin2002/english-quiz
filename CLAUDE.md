@@ -72,9 +72,11 @@
 - **家裡電腦 Kokoro 模型**在 `H:\githubdata\daily_life_listening\tools\models`（`$env:KOKORO_DIR` 指到那裡）。
 - 已做（2026-11-29 家裡電腦）：**先修 1 長句拆解**（16 頁投影片、34 句語音）、**先修 2 構詞入門**（15 頁、23 句）、**銜接前測**（第二期重點 15 題文法）。在 127.0.0.1（沒登入）檢查過：題數、選項不重複、看圖照片載入、5 題口說範例都通過 `analyzeSpeaking` 檢查、投影片沒有超出版面。**沒有逐題作答整份測驗**。
 - **第 1 週 完成式被動與完成式不定詞、分詞**（2026-11-29）：16 頁投影片、36 句語音；測驗在 127.0.0.1（沒登入）用正確答案作答：文法 20/20、閱讀 10/10、克漏字 4/4、聽力 15/15（單字、口說沒跑），成績沒有回傳。新口說檢查放在 `tools/course3_gen/checks3.js`（`perfpass` 完成被動、`perfinf` to have p.p.、`havingpp` having p.p.），`c3.build_quiz` 會自動接在第二期 checks.js 後面（先修 1、2 產生時還沒有這個檔，不影響）。
+- **第 2 週 假設語氣進階：should 省略、were to、but for**（2026-11-29）：18 頁投影片、40 句語音（倒裝 Were／Had／Should、were to、but for／without／Were it not for／Had it not been for、otherwise／with、suggest／It is important that＋(should) 原形）；閱讀「A Day Without the Internet」、克漏字「給新鄰居的便條」。127.0.0.1（沒登入）作答：文法 20/20、閱讀 10/10、克漏字 4/4、聽力 15/15（單字、口說沒跑）。`checks3.js` 新增 `invcond`（省略 if 倒裝）、`wereto`、`butfor`；5 題口說範例都通過、反例被擋。最後一頁的提示框原本超出版面，已拿掉（資料檔和頁面都改了）。
 - 自動作答方法：測驗頁 `#quizCard` 的 `Q n / N` 對到資料陣列第 n-1 題，點 `.option-btn`（聽力題選項沒有文字，用 `data-i` = `q.answer`）→ `#nextBtn`（送出成績）→ `#nextBtn`（下一題）；一次跑完會超過工具 45 秒，用 `(async()=>{…})()` 背景跑、再另外讀結果。
 - 投影片標題頁的兩個圓圈文字要短（2～5 個字），太長會重疊（第 1 週原本寫 have been p.p. 重疊，已改）。
-- 下一步：第 2 週「假設語氣進階：should 省略、were to、but for」起，照目錄順序做；複習週（5、10、15、20、25、30）只有測驗（`build3.py` 沒有 `_slides.py` 時要有 `<id>_meta.py` 的 `T`）。
+- 自動作答比對選項要用「完全相同」，不要用 includes（Without 含 With、to stop 含 stop，會選錯）。
+- 下一步：第 3 週起照目錄順序做；複習週（5、10、15、20、25、30）只有測驗（`build3.py` 沒有 `_slides.py` 時要有 `<id>_meta.py` 的 `T`）。
 
 ## 第二期的頁面格式（做新週次時照這個做）
 

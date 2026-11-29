@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三期 第 2 週 投影片｜假設語氣進階：should 省略、were to、but for</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&family=Lato:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk-bg:#1B3A2F; --paper:#F7F3E8; --paper-2:#EFE9D8; --chalk-yellow:#E8B94A; --chalk-red:#D97A6C;
+  --chalk-green:#7FB69A; --ink:#2B2B2B; --ink-soft:#5B5B52; --line:#D8D0BA; --deep:#1F5E43; --orange:#B5651D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chalk-bg);font-family:'Noto Sans TC',sans-serif;color:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2A4A3C;flex-wrap:wrap;gap:10px}
+.title-block{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--chalk-yellow);font-weight:700}
+h1.page{font-family:'Kalam',cursive;font-size:18px;color:var(--paper)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.home-link{font-size:13px;color:var(--chalk-green);text-decoration:none;padding:8px 14px;border:1px solid #2A4A3C;border-radius:20px;transition:border-color .15s}
+.home-link:hover{border-color:var(--chalk-green)}
+.quiz-link{font-size:13px;color:var(--chalk-bg);background:var(--chalk-yellow);text-decoration:none;padding:8px 16px;border-radius:20px;font-weight:700;transition:opacity .15s}
+.quiz-link:hover{opacity:.85}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;overflow:hidden}
+.slide-frame{--u:1cqw;container-type:inline-size;max-width:100%;max-height:100%;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4);position:relative}
+.s{position:absolute;inset:0;display:none;padding:calc(var(--u)*3.2) calc(var(--u)*4.6);font-size:calc(var(--u)*1.55);line-height:1.55;overflow:hidden;color:var(--ink)}
+.s.active{display:block}
+.s.paper{background:var(--paper)}
+.s.dark{background:var(--chalk-bg);color:var(--paper)}
+.s h2{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*3);color:var(--ink);margin-bottom:calc(var(--u)*1.6)}
+.title{flex-direction:column;justify-content:center}
+.title.active{display:flex}
+.title .week{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.2em;color:var(--chalk-yellow);font-size:calc(var(--u)*1.3);margin-bottom:calc(var(--u)*1.6)}
+.title h1.big{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*6.2);line-height:1.2;color:var(--paper)}
+.title .en-sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*2);color:#9AA89C;margin-top:calc(var(--u)*1.2)}
+.venn{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*-4);width:calc(var(--u)*34);height:calc(var(--u)*20)}
+.venn span{position:absolute;top:0;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*1.5)}
+.venn .c1{left:0;background:rgba(127,182,154,.28);color:var(--chalk-green)}
+.venn .c2{left:calc(var(--u)*12);background:rgba(232,185,74,.25);color:var(--chalk-yellow)}
+.cards{display:grid;gap:calc(var(--u)*1.6)}
+.cards.n1{grid-template-columns:1fr}.cards.n2{grid-template-columns:1fr 1fr}.cards.n3{grid-template-columns:1fr 1fr 1fr}.cards.n4{grid-template-columns:1fr 1fr}
+.card{background:var(--paper-2);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.7) calc(var(--u)*2);min-width:0}
+.card h3{font-family:'Noto Serif TC',serif;font-size:calc(var(--u)*2.2);color:var(--deep);margin-bottom:calc(var(--u)*.2)}
+.card.o h3{color:var(--orange)}
+.card .sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-bottom:calc(var(--u)*.9)}
+.card .row{margin-bottom:calc(var(--u)*.5);font-size:calc(var(--u)*1.4)}
+.card .row b{display:block;font-size:calc(var(--u)*1.35);color:var(--ink)}
+.ex{background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.9) calc(var(--u)*1.3);margin-top:calc(var(--u)*.9)}
+.ex .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.ex .en b{color:var(--deep)}
+.ex .en i{color:var(--orange);font-style:normal;font-weight:700}
+.ex.o .en b{color:var(--orange)}
+.ex .zh{font-style:italic;font-size:calc(var(--u)*1.3);color:var(--ink-soft);margin-top:calc(var(--u)*.2)}
+.sentence-btn{display:inline-flex;vertical-align:middle;margin-left:calc(var(--u)*.6);width:max(22px,calc(var(--u)*2.1));height:max(22px,calc(var(--u)*2.1));border-radius:50%;border:1.5px solid var(--chalk-yellow);background:rgba(27,58,47,.9);color:var(--chalk-yellow);font-size:max(10px,calc(var(--u)*.95));cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s,background .15s}
+.sentence-btn:hover{transform:scale(1.12);background:var(--chalk-yellow);color:var(--chalk-bg)}
+.sentence-btn.playing{background:var(--chalk-yellow);color:var(--chalk-bg);animation:pulse .9s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.25)}50%{box-shadow:0 2px 16px rgba(232,185,74,.85)}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.6);margin-bottom:calc(var(--u)*1.4)}
+.chip{background:var(--deep);color:var(--paper);border-radius:999px;padding:calc(var(--u)*.4) calc(var(--u)*1.4);font-weight:700;font-size:calc(var(--u)*1.5)}
+.arrow{color:var(--ink-soft)}
+.note{background:var(--paper-2);border-left:calc(var(--u)*.35) solid var(--chalk-yellow);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*1.6);margin-top:calc(var(--u)*1.3);font-size:calc(var(--u)*1.45)}
+table.t{width:100%;border-collapse:collapse;font-size:calc(var(--u)*1.45);background:#fff;border-radius:calc(var(--u)*.8);overflow:hidden}
+table.t th{background:var(--deep);color:var(--paper);text-align:left;padding:calc(var(--u)*.8) calc(var(--u)*1.2);font-family:'Noto Sans TC';font-size:calc(var(--u)*1.3)}
+table.t td{padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-bottom:1px solid var(--line);vertical-align:top}
+.qas{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7) calc(var(--u)*2)}
+.qa{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);align-items:center;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-size:calc(var(--u)*1.45)}
+.qa .n{font-family:'Space Mono',monospace;color:var(--orange);font-weight:700}
+.qa .q{flex:1 1 55%;min-width:0}
+.rv{font:inherit;font-weight:700;font-size:calc(var(--u)*1.2);border:1px solid var(--deep);background:transparent;color:var(--deep);border-radius:999px;padding:calc(var(--u)*.2) calc(var(--u)*1);cursor:pointer}
+.rv:hover{background:var(--deep);color:var(--paper)}
+.ans{color:var(--deep);font-weight:700;flex-basis:100%;padding-left:calc(var(--u)*2)}
+.top5{display:grid;gap:calc(var(--u)*.8)}
+.t5{display:flex;gap:calc(var(--u)*1.2);align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.8) calc(var(--u)*1.3)}
+.t5 .rank{font-family:'Space Mono',monospace;font-weight:700;font-size:calc(var(--u)*2.2);color:var(--orange);line-height:1}
+.t5 .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.t5 .why{font-size:calc(var(--u)*1.3);color:var(--ink-soft)}
+.bad{color:#9C3B2C;text-decoration:line-through}
+.good{color:var(--deep);font-weight:700}
+.tight .card{padding:calc(var(--u)*1) calc(var(--u)*1.5)}
+.tight .card h3{font-size:calc(var(--u)*1.9)}
+.tight .ex{margin-top:calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*1)}
+.tight .ex .en{font-size:calc(var(--u)*1.5)}
+.tight .ex .zh{font-size:calc(var(--u)*1.2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.lead{font-size:calc(var(--u)*1.5);color:var(--ink-soft);margin:calc(var(--u)*-.8) 0 calc(var(--u)*1.2)}
+ul.b{margin-left:calc(var(--u)*1.8)}ul.b li{margin-bottom:calc(var(--u)*.4)}
+.wc{border-bottom:.2em solid var(--wc);padding:0 .08em;white-space:nowrap}
+.wc sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--wc);margin-left:.15em;font-weight:700}
+.wc.n{--wc:#1d6fa5}.wc.pr{--wc:#7a4bb0}.wc.v{--wc:#c0392b}.wc.aj{--wc:#1f7a4d}.wc.av{--wc:#b5651d}.wc.pp{--wc:#12847c}.wc.cj{--wc:#b03a76}.wc.it{--wc:#7d7d12}
+.sg{border-bottom:.2em solid var(--sg);padding:0 .08em}
+.sg sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--sg);margin-left:.15em;font-weight:700}
+.sg.S{--sg:#1f7a4d}.sg.V{--sg:#c0392b}.sg.O{--sg:#b5651d}.sg.C{--sg:#1d6fa5}.sg.IO{--sg:#c98a2b}.sg.DO{--sg:#a0521a}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5) calc(var(--u)*1.2);font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-top:calc(var(--u)*1)}
+.hl{border-bottom:.28em solid rgba(232,185,74,.8)}
+
+.hl2{border-bottom:.28em solid rgba(127,182,154,.9)}
+.arrow-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:var(--paper);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;z-index:6}
+.arrow-btn:hover{background:rgba(0,0,0,.7)}
+.arrow-btn:disabled{opacity:.25;cursor:default}
+.arrow-btn.prev{left:24px}.arrow-btn.next{right:24px}
+footer{padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #2A4A3C}
+.counter{font-family:'Space Mono',monospace;font-size:14px;color:var(--chalk-green);min-width:70px;text-align:center}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.dot{width:8px;height:8px;border-radius:50%;background:#3A5648;cursor:pointer;border:none;padding:0;transition:background .15s,transform .15s}
+.dot.active{background:var(--chalk-yellow);transform:scale(1.3)}
+@media (max-width:760px){
+  .arrow-btn{width:38px;height:38px;font-size:16px}.arrow-btn.prev{left:8px}.arrow-btn.next{right:8px}
+  h1.page{font-size:14px}footer{flex-wrap:wrap}
+  .stage{align-items:flex-start;overflow:auto;padding:10px}
+  .slide-frame{--u:2.7vw;aspect-ratio:auto;height:auto;min-height:calc(100vh - 200px);overflow:visible;container-type:normal}
+  .s{position:relative;inset:auto;min-height:calc(100vh - 200px);padding:18px 16px 60px;overflow:visible;font-size:15px}
+  .s h2{font-size:24px}.title h1.big{font-size:34px}.title .en-sub{font-size:16px}.title .week{font-size:12px}
+  .card h3{font-size:19px}.card .sub{font-size:13px}.card .row,.card .row b{font-size:14px}
+  .ex .en{font-size:16px}.ex .zh{font-size:13px}.chip{font-size:14px}.note,table.t,.qa{font-size:14px}table.t th{font-size:13px}
+  .t5 .en{font-size:16px}.t5 .why{font-size:13px}.t5 .rank{font-size:22px}.lead{font-size:14px}.rv{font-size:12px}
+  .cards.n2,.cards.n3,.cards.n4,.two,.qas{grid-template-columns:1fr}
+  .venn{display:none}.arrow-btn{position:fixed}
+  .sentence-btn{width:26px;height:26px;font-size:12px}
+}
+.tl{display:block;width:100%;height:auto;margin:calc(var(--u)*.6) 0 calc(var(--u)*.2)}
+.tl .ax{stroke:var(--ink-soft);stroke-width:2}
+.tl .axh{fill:var(--ink-soft)}
+.tl .nowl{stroke:var(--orange);stroke-width:2;stroke-dasharray:4 3}
+.tl text{font-family:'Noto Sans TC',sans-serif;font-size:11.5px;fill:var(--ink)}
+.tl .mut{fill:var(--ink-soft)}
+.tl .nowt{fill:var(--orange);font-weight:700}
+.tl .dc{fill:var(--orange)} .tl .dp{fill:var(--deep)} .tl .dq{fill:#7a4bb0}
+.tl .tc{fill:var(--orange);font-weight:700} .tl .tp{fill:var(--deep);font-weight:700} .tl .tq{fill:#7a4bb0;font-weight:700}
+.tl .arc{fill:none;stroke:var(--orange);stroke-width:2.5}
+.tl .arcq{fill:none;stroke:#7a4bb0;stroke-width:2.5}
+.tl .arh{fill:var(--orange)} .tl .arhq{fill:#7a4bb0}
+.tl .bc{fill:var(--orange)} .tl .bp{fill:var(--deep)}
+.tl .cap{stroke:var(--deep);stroke-width:3}
+.tl .dash{stroke:var(--orange);stroke-width:3;stroke-dasharray:3 4}
+.tl .dead{stroke:var(--deep);stroke-width:2.5}
+.tl .ck{fill:none;stroke:var(--deep);stroke-width:3}
+</style>
+<style>/* arrow-visible 2026-11-22 */
+.arrow-btn{z-index:6;background:rgba(247,243,232,.92);color:#1B3A2F;box-shadow:0 2px 10px rgba(0,0,0,.45);font-weight:900}
+.arrow-btn:hover{background:#E8B94A;color:#1B3A2F}
+.arrow-btn:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <div class="eyebrow">COURSE III · WEEK 2 · SLIDES</div>
+    <h1 class="page">假設語氣進階：should 省略、were to、but for</h1>
+  </div>
+  <div class="nav-actions">
+    <a class="home-link" href="../index.html">🏠 回總目錄</a>
+    <a class="quiz-link" href="quiz.html">📝 前往測驗</a>
+  </div>
+</header>
+<div class="stage">
+  <button class="arrow-btn prev" id="prevBtn" aria-label="上一頁">‹</button>
+  <div class="slide-frame">
+<section class="s dark title"><div class="week">WEEK 2 · COURSE III</div><h1 class="big">假設語氣進階：should 省略、were to、but for</h1><div class="en-sub">Advanced Conditionals: Inversion, were to and but for</div><div class="venn"><span class="c1">were to</span><span class="c2">but for</span></div></section>
+<section class="s paper"><h2>本週目標與暖身</h2><div class="cards n2"><div class="card g"><h3>本週目標</h3><ul class="b"><li>回收三種條件句：與現在相反、與過去相反、未來可能</li><li>省略 if 的倒裝：Were I…、Had I p.p.…、Should you…</li><li>用 were to 說「萬一、假如真的」不太可能的未來</li><li>用 but for／without／if it were not for 說「要不是…」</li><li>suggest／insist／It is important that＋主詞＋(should) 原形</li></ul></div><div class="card o"><h3>暖身：這句話在說哪個時間？</h3><div class="qas"><div class="qa"><span class="n">1</span><span class="q">If I had wings, I would fly to school.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>與現在相反（現在沒有翅膀）</span></div><div class="qa"><span class="n">2</span><span class="q">If I had left earlier, I would have caught the bus.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>與過去相反（當時沒早走）</span></div><div class="qa"><span class="n">3</span><span class="q">If it rains tomorrow, we will stay home.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>未來真的可能發生（不是假設語氣）</span></div></div></div></div></section>
+<section class="s paper"><h2>回收：第二期學過的三種條件句</h2><table class="t"><thead><tr><th>類型</th><th>公式</th><th>例句</th></tr></thead><tbody><tr><td>與現在相反</td><td>If＋過去式（be 用 were）, would＋原形</td><td><div>If I <b>were</b> you, I <b>would</b> take the job. <button class="sentence-btn" data-src="audio/all.mp3#t=0.00,2.34" type="button" data-say="If I were you, I would take the job." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（如果我是你，我會接受這份工作）</span></div></td></tr><tr><td>與過去相反</td><td>If＋had p.p., would have p.p.</td><td><div>If she <b>had studied</b>, she <b>would have passed</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=2.79,5.01" type="button" data-say="If she had studied, she would have passed." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（如果她當時有讀書，就會及格了）</span></div></td></tr><tr><td>混合型</td><td>If＋had p.p., would＋原形（now）</td><td><div>If I <b>had slept</b> more, I <b>wouldn't be</b> so tired now. <button class="sentence-btn" data-src="audio/all.mp3#t=5.46,8.55" type="button" data-say="If I had slept more, I wouldn&#x27;t be so tired now." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（如果我昨晚多睡一點，現在就不會這麼累）</span></div></td></tr></tbody></table><div class="note">混合型：條件是「過去」，結果是「現在」。看到 now、today 就用 would＋原形。</div></section>
+<section class="s paper"><h2>省略 if 的倒裝（一）：Were／Had</h2><div class="cards n2"><div class="card g"><h3>Were＋主詞…（與現在相反）</h3><div class="sub">Were I…</div><div class="ex g"><div class="en">If I were rich, I would buy a farm. <button class="sentence-btn" data-src="audio/all.mp3#t=9.00,11.29" type="button" data-say="If I were rich, I would buy a farm." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 一般寫法</div></div><div class="ex g"><div class="en"><b>Were I</b> rich, I would buy a farm. <button class="sentence-btn" data-src="audio/all.mp3#t=11.74,13.98" type="button" data-say="Were I rich, I would buy a farm." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 省略 if，were 搬到主詞前</div></div><div class="ex g"><div class="en"><b>Were he</b> here, he would help us. <button class="sentence-btn" data-src="audio/all.mp3#t=14.43,16.41" type="button" data-say="Were he here, he would help us." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 如果他在這裡，他就會幫我們</div></div></div><div class="card o"><h3>Had＋主詞＋p.p.…（與過去相反）</h3><div class="sub">Had I known…</div><div class="ex o"><div class="en">If we had known, we would have come. <button class="sentence-btn" data-src="audio/all.mp3#t=16.86,18.93" type="button" data-say="If we had known, we would have come." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 一般寫法</div></div><div class="ex o"><div class="en"><b>Had we known</b>, we would have come. <button class="sentence-btn" data-src="audio/all.mp3#t=19.38,21.30" type="button" data-say="Had we known, we would have come." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 省略 if，had 搬到主詞前</div></div><div class="note">否定：Had I not seen it… 不能寫成 Hadn't I seen it…</div></div></div></section>
+<section class="s paper"><h2>省略 if 的倒裝（二）：Should（萬一）</h2><div class="cards n2"><div class="card g"><h3>If＋主詞＋should＋原形</h3><div class="sub">Should = 萬一</div><div class="ex g"><div class="en">If you should need help, please call me. <button class="sentence-btn" data-src="audio/all.mp3#t=21.75,24.10" type="button" data-say="If you should need help, please call me." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 萬一你需要幫忙，請打給我</div></div><p class="row"><b>語氣：</b>比 If you need… 更客氣、更「不太可能」</p><p class="row"><b>後半句：</b>常用祈使句、will、can</p></div><div class="card o"><h3>省略 if：Should＋主詞＋原形</h3><div class="sub">Should you…</div><div class="ex o"><div class="en"><b>Should you need</b> help, please call me. <button class="sentence-btn" data-src="audio/all.mp3#t=24.55,26.62" type="button" data-say="Should you need help, please call me." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 萬一你需要幫忙</div></div><div class="ex o"><div class="en"><b>Should the flight be</b> delayed, we will text you. <button class="sentence-btn" data-src="audio/all.mp3#t=27.07,29.67" type="button" data-say="Should the flight be delayed, we will text you." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 萬一班機延誤，我們會傳簡訊給你</div></div><div class="note">常見於公告、信件、說明書：Should you have any questions, …</div></div></div></section>
+<section class="s paper"><h2>三種倒裝一次整理</h2><table class="t"><thead><tr><th>原本</th><th>倒裝</th><th>例句</th></tr></thead><tbody><tr><td>If I were…</td><td>Were I…</td><td><div><b>Were I</b> taller, I would join the basketball team. <button class="sentence-btn" data-src="audio/all.mp3#t=30.12,33.22" type="button" data-say="Were I taller, I would join the basketball team." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（如果我高一點，我就會加入籃球隊）</span></div></td></tr><tr><td>If I had p.p.…</td><td>Had I p.p.…</td><td><div><b>Had I left</b> earlier, I wouldn't have missed the train. <button class="sentence-btn" data-src="audio/all.mp3#t=33.67,36.57" type="button" data-say="Had I left earlier, I wouldn&#x27;t have missed the train." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（要是我早點出門，就不會錯過火車）</span></div></td></tr><tr><td>If you should V…</td><td>Should you V…</td><td><div><b>Should you see</b> Tom, please say hello for me. <button class="sentence-btn" data-src="audio/all.mp3#t=37.02,39.75" type="button" data-say="Should you see Tom, please say hello for me." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（萬一你見到湯姆，請幫我問好）</span></div></td></tr></tbody></table><div class="note">只有 were、had、should 可以這樣倒裝；If I knew… 不能寫成 Knew I…</div></section>
+<section class="s paper"><h2>were to：萬一、假如真的（不太可能的未來）</h2><div class="cards n2"><div class="card g"><h3>If＋主詞＋were to＋原形, would＋原形</h3><div class="sub">were to</div><div class="ex g"><div class="en">If the sun <b>were to</b> disappear, all life would end. <button class="sentence-btn" data-src="audio/all.mp3#t=40.20,43.21" type="button" data-say="If the sun were to disappear, all life would end." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 假如太陽消失，所有生命都會結束</div></div><div class="ex g"><div class="en">If you <b>were to</b> win the lottery, what would you do? <button class="sentence-btn" data-src="audio/all.mp3#t=43.66,46.39" type="button" data-say="If you were to win the lottery, what would you do?" aria-label="播放這個句子">🔊</button></div><div class="zh">→ 假如你中了樂透，你會做什麼？</div></div><p class="row"><b>語氣：</b>比 If＋過去式 更「不太可能」、更像想像</p></div><div class="card o"><h3>倒裝：Were＋主詞＋to＋原形</h3><div class="sub">Were it to…</div><div class="ex o"><div class="en"><b>Were it to</b> rain tomorrow, the game would be canceled. <button class="sentence-btn" data-src="audio/all.mp3#t=46.84,49.96" type="button" data-say="Were it to rain tomorrow, the game would be canceled." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 假如明天下雨，比賽就會取消</div></div><div class="ex o"><div class="en"><b>Were you to</b> move abroad, where would you go? <button class="sentence-btn" data-src="audio/all.mp3#t=50.41,52.82" type="button" data-say="Were you to move abroad, where would you go?" aria-label="播放這個句子">🔊</button></div><div class="zh">→ 假如你要搬到國外，你會去哪裡？</div></div><div class="note">were to 主詞不分單複數都用 were。</div></div></div></section>
+<section class="s paper"><h2>比較：should vs were to</h2><div class="cards n2"><div class="card g"><h3>If＋should：萬一（有一點可能）</h3><div class="sub">should</div><p class="row"><b>後半句：</b>祈使句、will、can 都可以</p><div class="ex g"><div class="en">If it <b>should</b> rain, take an umbrella. <button class="sentence-btn" data-src="audio/all.mp3#t=53.27,55.61" type="button" data-say="If it should rain, take an umbrella." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 萬一下雨，帶把傘</div></div><div class="ex g"><div class="en">If anyone <b>should</b> call, I will be in the office. <button class="sentence-btn" data-src="audio/all.mp3#t=56.06,58.92" type="button" data-say="If anyone should call, I will be in the office." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 萬一有人打來，我會在辦公室</div></div></div><div class="card o"><h3>If＋were to：假如真的（很不可能）</h3><div class="sub">were to</div><p class="row"><b>後半句：</b>一定用 would／could＋原形</p><div class="ex o"><div class="en">If it <b>were to</b> snow in Taipei, people would be shocked. <button class="sentence-btn" data-src="audio/all.mp3#t=59.37,62.51" type="button" data-say="If it were to snow in Taipei, people would be shocked." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 假如台北下雪，大家會很震驚</div></div><div class="ex o"><div class="en">If I <b>were to</b> meet a famous singer, I would ask for a photo. <button class="sentence-btn" data-src="audio/all.mp3#t=62.96,66.52" type="button" data-say="If I were to meet a famous singer, I would ask for a photo." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 假如我遇到名歌手，我會要求合照</div></div></div></div></section>
+<section class="s paper"><h2>but for／without：要不是…</h2><div class="cards n2"><div class="card g"><h3>與現在相反</h3><div class="sub">現在</div><div class="ex g"><div class="en"><b>But for</b> your help, I would fail. <button class="sentence-btn" data-src="audio/all.mp3#t=66.97,69.07" type="button" data-say="But for your help, I would fail." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 要不是有你幫忙，我會失敗</div></div><div class="ex g"><div class="en"><b>Without</b> water, nothing could live. <button class="sentence-btn" data-src="audio/all.mp3#t=69.52,71.80" type="button" data-say="Without water, nothing could live." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 沒有水，什麼都活不了</div></div><p class="row"><b>＝</b>If it were not for your help, I would fail.</p><p class="row"><b>倒裝：</b><b>Were it not for</b> your help, I would fail.</p></div><div class="card o"><h3>與過去相反</h3><div class="sub">過去</div><div class="ex o"><div class="en"><b>But for</b> the map, we would have gotten lost. <button class="sentence-btn" data-src="audio/all.mp3#t=72.25,74.70" type="button" data-say="But for the map, we would have gotten lost." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 要不是有地圖，我們早就迷路了</div></div><p class="row"><b>＝</b>If it had not been for the map, we would have gotten lost.</p><p class="row"><b>倒裝：</b><b>Had it not been for</b> the map, we would have gotten lost.</p><div class="note">but for／without 後面接名詞；看後半句判斷是現在還是過去。</div></div></div></section>
+<section class="s paper"><h2>其他「暗藏條件」的說法</h2><table class="t"><thead><tr><th>說法</th><th>意思</th><th>例句</th></tr></thead><tbody><tr><td>otherwise</td><td>否則（前面是事實）</td><td><div>I took a taxi; <b>otherwise</b> I would have been late. <button class="sentence-btn" data-src="audio/all.mp3#t=75.15,78.31" type="button" data-say="I took a taxi; otherwise I would have been late." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（我搭了計程車，不然就會遲到）</span></div></td></tr><tr><td>or</td><td>否則</td><td><div>Hurry up, <b>or</b> you will miss the bus. <button class="sentence-btn" data-src="audio/all.mp3#t=78.76,80.89" type="button" data-say="Hurry up, or you will miss the bus." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（快一點，否則你會錯過公車）</span></div></td></tr><tr><td>with</td><td>有了…的話</td><td><div><b>With</b> a little more time, I could finish it. <button class="sentence-btn" data-src="audio/all.mp3#t=81.34,83.78" type="button" data-say="With a little more time, I could finish it." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（再多一點時間的話，我就能完成）</span></div></td></tr><tr><td>supposing／suppose</td><td>假設</td><td><div><b>Supposing</b> you lost your job, what would you do? <button class="sentence-btn" data-src="audio/all.mp3#t=84.23,87.15" type="button" data-say="Supposing you lost your job, what would you do?" aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（假設你丟了工作，你會怎麼辦？）</span></div></td></tr></tbody></table></section>
+<section class="s paper"><h2>should 省略：建議、要求、必要 that 子句</h2><div class="cards n2"><div class="card g"><h3>動詞＋that＋主詞＋(should)＋原形</h3><div class="sub">Verb + that</div><div class="ex g"><div class="en">The doctor suggested that he <b>(should) rest</b> for a week. <button class="sentence-btn" data-src="audio/all.mp3#t=87.60,90.61" type="button" data-say="The doctor suggested that he (should) rest for a week." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 醫生建議他休息一週</div></div><div class="ex g"><div class="en">She insisted that her son <b>be</b> home by ten. <button class="sentence-btn" data-src="audio/all.mp3#t=91.06,93.75" type="button" data-say="She insisted that her son be home by ten." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 她堅持兒子十點前到家</div></div><p class="row"><b>常見動詞：</b>suggest、recommend、insist、demand、require、request、propose</p></div><div class="card o"><h3>It is＋形容詞＋that＋主詞＋(should)＋原形</h3><div class="sub">It is + adj. + that</div><div class="ex o"><div class="en">It is important that every student <b>attend</b> the meeting. <button class="sentence-btn" data-src="audio/all.mp3#t=94.20,97.33" type="button" data-say="It is important that every student attend the meeting." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 每位學生都參加會議很重要</div></div><div class="ex o"><div class="en">It is necessary that the report <b>be finished</b> today. <button class="sentence-btn" data-src="audio/all.mp3#t=97.78,100.86" type="button" data-say="It is necessary that the report be finished today." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 報告今天必須完成</div></div><p class="row"><b>常見形容詞：</b>important、necessary、essential、urgent</p><div class="note">省略 should 後，不管主詞是誰都用原形：he rest（不是 rests）、be（不是 is）。</div></div></div></section>
+<section class="s paper"><h2>易錯：形式和時間對不上</h2><div class="cards n2"><div class="card g"><h3>錯在哪裡？</h3><div class="sub">Common Mistakes</div><p class="row"><b>✗ </b><s>Had I know the truth, I would have told you.</s>　→ Had I <b>known</b></p><p class="row"><b>✗ </b><s>Hadn't she helped me, I would have failed.</s>　→ <b>Had she not</b> helped me</p><p class="row"><b>✗ </b><s>He suggested that she goes to bed early.</s>　→ she <b>(should) go</b></p><p class="row"><b>✗ </b><s>But for your advice, I would make a mistake yesterday.</s>　→ would <b>have made</b></p></div><div class="card o"><h3>檢查三步驟</h3><div class="sub">Check</div><p class="row"><b>1. 看時間：</b>現在相反用過去式；過去相反用 had p.p.</p><p class="row"><b>2. 看倒裝：</b>只有 Were／Had／Should 能搬到前面</p><p class="row"><b>3. 看後半：</b>would／would have 要和時間配合</p><div class="ex o"><div class="en">Had she not helped me, I would have failed. <button class="sentence-btn" data-src="audio/all.mp3#t=101.31,103.74" type="button" data-say="Had she not helped me, I would have failed." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 改好了</div></div></div></div></section>
+<section class="s paper"><h2>示範：拆一個學測長句</h2><div class="card"><div class="ex"><div class="en"><b>Had it not been for</b> the volunteers who worked day and night after the earthquake, many more people <b>would have lost</b> their homes, and <b>were</b> another disaster <b>to</b> happen, the town <b>would</b> still <b>need</b> their help.<button class="sentence-btn" data-src="audio/all.mp3#t=104.19,115.71" type="button" data-say="Had it not been for the volunteers who worked day and night after the earthquake, many more people would have lost their homes, and were another disaster to happen, the town would still need their help." aria-label="播放這個句子">🔊</button></div></div></div><div class="two"><div><p class="lead">找出三個重點形式</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">Had it not been for…</span><button class="rv" type="button">看答案</button><span class="ans" hidden>＝If it had not been for…：要不是有志工（過去）</span></div><div class="qa"><span class="n">2</span><span class="q">would have lost</span><button class="rv" type="button">看答案</button><span class="ans" hidden>與過去相反的結果：當時更多人會失去家園</span></div><div class="qa"><span class="n">3</span><span class="q">were another disaster to happen</span><button class="rv" type="button">看答案</button><span class="ans" hidden>＝if another disaster were to happen：萬一再發生災難（未來）</span></div></div></div><div><p class="lead">主幹與翻譯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">主幹？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Many more people would have lost their homes, and the town would still need their help.</span></div><div class="qa"><span class="n">2</span><span class="q">中文？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>要不是地震後日夜工作的志工，會有更多人失去家園；而萬一再發生災難，小鎮仍會需要他們的幫助。</span></div></div></div></div></section>
+<section class="s paper"><h2>學生最常錯的 5 句</h2><div class="top5"><div class="t5"><span class="rank">1</span><div><div class="en"><span class="bad">If I was you, I would apologize.</span> → <span class="good">If I were you, I would apologize.</span></div><div class="why">與現在相反的假設，be 動詞一律用 were。</div></div></div><div class="t5"><span class="rank">2</span><div><div class="en"><span class="bad">Had I knew it, I would have come.</span> → <span class="good">Had I known it, I would have come.</span></div><div class="why">Had 後面要接過去分詞 known。</div></div></div><div class="t5"><span class="rank">3</span><div><div class="en"><span class="bad">Should you will need help, call me.</span> → <span class="good">Should you need help, call me.</span></div><div class="why">Should 後面直接接原形動詞。</div></div></div><div class="t5"><span class="rank">4</span><div><div class="en"><span class="bad">Without your help, I would not finish it last week.</span> → <span class="good">Without your help, I would not have finished it last week.</span></div><div class="why">last week 是過去，要用 would have p.p.。</div></div></div><div class="t5"><span class="rank">5</span><div><div class="en"><span class="bad">It is important that he knows the rules.</span> → <span class="good">It is important that he (should) know the rules.</span></div><div class="why">It is important that 後面用原形。</div></div></div></div></section>
+<section class="s paper"><h2>快問快答 8 題</h2><div class="qas"><div class="qa"><span class="n">1</span><span class="q">____ I you, I would take the offer. (Were / Was)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Were</span></div><div class="qa"><span class="n">2</span><span class="q">____ I known, I would have helped. (Had / Have)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Had</span></div><div class="qa"><span class="n">3</span><span class="q">____ you have any questions, please ask. (Should / Would)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Should</span></div><div class="qa"><span class="n">4</span><span class="q">If the earth ____ stop turning, what would happen? (were to / will)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>were to</span></div><div class="qa"><span class="n">5</span><span class="q">But for the rain, we ____ the game yesterday. (would have won / would win)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>would have won</span></div><div class="qa"><span class="n">6</span><span class="q">____ it not for music, life would be boring. (Were / Had)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Were</span></div><div class="qa"><span class="n">7</span><span class="q">The teacher insisted that he ____ the test again. (take / takes)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>take</span></div><div class="qa"><span class="n">8</span><span class="q">I left early; ____ I would have been stuck in traffic. (otherwise / unless)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>otherwise</span></div></div></section>
+<section class="s paper"><h2>挑錯練習與中譯英</h2><div class="two"><div><p class="lead">挑錯：每句有一個錯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">Were I to won the prize, I would buy a car.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>won → win</span></div><div class="qa"><span class="n">2</span><span class="q">Had not it been for you, I would have failed.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Had it not been for you</span></div><div class="qa"><span class="n">3</span><span class="q">She demanded that he pays back the money.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>pays → (should) pay</span></div></div></div><div><p class="lead">中譯英</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">要是我早知道，我就會告訴你了。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Had I known, I would have told you.</span></div><div class="qa"><span class="n">2</span><span class="q">萬一你迷路了，就打電話給我。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Should you get lost, call me.</span></div><div class="qa"><span class="n">3</span><span class="q">要不是有網路，我們的生活會很不一樣。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>But for the Internet, our lives would be very different.</span></div></div></div></div></section>
+<section class="s paper"><h2>口說句型跟讀</h2><p class="lead">先按 🔊 聽，再跟著念；然後換成自己的想法。</p><div class="two"><div><div class="ex g"><div class="en"><b>Had I known</b> about the test, I would have studied harder. <button class="sentence-btn" data-src="audio/all.mp3#t=116.16,119.30" type="button" data-say="Had I known about the test, I would have studied harder." aria-label="播放這個句子">🔊</button></div><div class="zh">→ Had 倒裝（過去）</div></div><div class="ex g"><div class="en"><b>Should you need</b> anything, just let me know. <button class="sentence-btn" data-src="audio/all.mp3#t=119.75,122.18" type="button" data-say="Should you need anything, just let me know." aria-label="播放這個句子">🔊</button></div><div class="zh">→ Should 倒裝（萬一）</div></div><div class="ex g"><div class="en">If I <b>were to</b> live on the moon, I would miss my family. <button class="sentence-btn" data-src="audio/all.mp3#t=122.63,125.96" type="button" data-say="If I were to live on the moon, I would miss my family." aria-label="播放這個句子">🔊</button></div><div class="zh">→ were to（想像未來）</div></div></div><div><div class="ex o"><div class="en"><b>But for</b> my friends, I would feel lonely at school. <button class="sentence-btn" data-src="audio/all.mp3#t=126.41,129.46" type="button" data-say="But for my friends, I would feel lonely at school." aria-label="播放這個句子">🔊</button></div><div class="zh">→ but for（要不是）</div></div><div class="ex o"><div class="en">My mom suggested that I <b>go</b> to bed earlier. <button class="sentence-btn" data-src="audio/all.mp3#t=129.91,132.90" type="button" data-say="My mom suggested that I go to bed earlier." aria-label="播放這個句子">🔊</button></div><div class="zh">→ suggest that＋原形</div></div></div></div></section>
+<section class="s paper"><h2>重點整理與測驗說明</h2><div class="two"><div><table class="t"><thead><tr><th>形式</th><th>公式</th><th>意思</th></tr></thead><tbody><tr><td>Were 倒裝</td><td>Were＋主詞…, would＋原形</td><td>如果（現在）…</td></tr><tr><td>Had 倒裝</td><td>Had＋主詞＋p.p., would have p.p.</td><td>要是當時…</td></tr><tr><td>Should 倒裝</td><td>Should＋主詞＋原形, 祈使句／will</td><td>萬一…</td></tr><tr><td>were to</td><td>If＋主詞＋were to＋原形, would…</td><td>假如真的（很不可能）</td></tr><tr><td>but for／without</td><td>＋名詞, would (have)…</td><td>要不是…</td></tr><tr><td>(should) 原形</td><td>suggest／It is important that＋S＋原形</td><td>建議、必要</td></tr></tbody></table></div><div><div class="card o"><h3>本週測驗：64 題</h3><p class="row"><b>題型：</b>文法 20．閱讀 10．克漏字 4．單字 10．聽力 15．口說 5</p><ul class="b"><li>文法題分成倒裝條件句、were to、but for、should 省略四類</li><li>閱讀是一篇「沒有網路的一天」的短文，文中用了很多本週句型</li></ul></div><div class="card g"><h3>回家作業</h3><ol class="b"><li>用 Had I known… 寫一句你後悔的事。</li><li>用 If I were to… 想像一件不太可能的事，說出你會怎麼做。</li><li>用 But for… 說一個你很感謝的人或東西。</li></ol></div></div></div></section>
+  </div>
+  <button class="arrow-btn next" id="nextBtn" aria-label="下一頁">›</button>
+</div>
+<footer>
+  <div class="counter" id="counter">1 / 1</div>
+  <div class="dots" id="dots"></div>
+</footer>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll('.s'));
+const counter = document.getElementById('counter'), dotsWrap = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+let current = 0, curAudio = null;
+const speechSupported = typeof window.speechSynthesis !== 'undefined';
+let cachedVoices = [];
+function refreshVoices(){ if(speechSupported) cachedVoices = window.speechSynthesis.getVoices(); }
+if(speechSupported){ refreshVoices(); window.speechSynthesis.onvoiceschanged = refreshVoices; }
+function pickVoice(){
+  const en = cachedVoices.filter(v => v.lang && v.lang.startsWith('en'));
+  const rank = v => (/natural|neural|online|google/i.test(v.name) ? 4 : 0) + (v.lang === 'en-US' ? 1 : 0);
+  return en.sort((a, b) => rank(b) - rank(a))[0] || null;
+}
+function stopAll(){
+  if(speechSupported) window.speechSynthesis.cancel();
+  if(curAudio){ curAudio.pause(); curAudio = null; }
+  document.querySelectorAll('.sentence-btn').forEach(b => b.classList.remove('playing'));
+}
+function speakTTS(text, btn){
+  if(!speechSupported){ return; }
+  if(!cachedVoices.length) refreshVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.82;
+  const v = pickVoice(); if(v) u.voice = v;
+  btn.classList.add('playing');
+  u.onend = u.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(u);
+}
+function play(btn){
+  stopAll();
+  const all = Array.prototype.slice.call(document.querySelectorAll('.sentence-btn'));
+  const idx = all.indexOf(btn) + 1;
+  const a = new Audio(btn.getAttribute('data-src') || 'audio/slide-' + (idx < 10 ? '0' : '') + idx + '.mp3');
+  let fell = false;
+  const fb = () => { if(fell) return; fell = true; speakTTS(btn.getAttribute('data-say'), btn); };
+  a.addEventListener('error', fb);
+  const clip = /#t=[\d.]+,([\d.]+)/.exec(a.src);
+  if(clip){ const end = +clip[1]; a.addEventListener('timeupdate', () => { if(a.currentTime >= end){ a.pause(); btn.classList.remove('playing'); } }); a.addEventListener('pause', () => btn.classList.remove('playing')); }
+  a.addEventListener('ended', () => btn.classList.remove('playing'));
+  btn.classList.add('playing');
+  const p = a.play();
+  if(p && p.catch) p.catch(e => { if(!(e && e.name === 'AbortError')) fb(); });
+  curAudio = a;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sentence-btn');
+  if(b){ e.stopPropagation(); play(b); return; }
+  const r = e.target.closest('.rv');
+  if(r){ const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? '看答案' : '收起'; }
+});
+function render(){
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+  prevBtn.disabled = current === 0; nextBtn.disabled = current === slides.length - 1;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  stopAll();
+  window.scrollTo(0, 0);
+  try{ history.replaceState(null, '', '#' + (current + 1)); }catch(e){}
+}
+function goTo(i){ if(i < 0 || i >= slides.length) return; current = i; render(); }
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+document.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') goTo(current - 1); if(e.key === 'ArrowRight') goTo(current + 1); });
+let tx = null;
+document.querySelector('.stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+document.querySelector('.stage').addEventListener('touchend', e => {
+  if(tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if(dx > 60) goTo(current - 1); if(dx < -60) goTo(current + 1); tx = null;
+});
+slides.forEach((_, i) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 頁'); b.addEventListener('click', () => goTo(i)); dotsWrap.appendChild(b); });
+const start = parseInt((location.hash || '').replace('#', ''), 10);
+current = isNaN(start) ? 0 : Math.max(0, Math.min(slides.length - 1, start - 1));
+render();
+</script>
+<script src="/dict/dict.js?v=20261118a" defer></script>
+</body>
+</html>
