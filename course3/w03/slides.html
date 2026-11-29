@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三期 第 3 週 投影片｜獨立分詞構句與 with 附帶狀況</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&family=Lato:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk-bg:#1B3A2F; --paper:#F7F3E8; --paper-2:#EFE9D8; --chalk-yellow:#E8B94A; --chalk-red:#D97A6C;
+  --chalk-green:#7FB69A; --ink:#2B2B2B; --ink-soft:#5B5B52; --line:#D8D0BA; --deep:#1F5E43; --orange:#B5651D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chalk-bg);font-family:'Noto Sans TC',sans-serif;color:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2A4A3C;flex-wrap:wrap;gap:10px}
+.title-block{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--chalk-yellow);font-weight:700}
+h1.page{font-family:'Kalam',cursive;font-size:18px;color:var(--paper)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.home-link{font-size:13px;color:var(--chalk-green);text-decoration:none;padding:8px 14px;border:1px solid #2A4A3C;border-radius:20px;transition:border-color .15s}
+.home-link:hover{border-color:var(--chalk-green)}
+.quiz-link{font-size:13px;color:var(--chalk-bg);background:var(--chalk-yellow);text-decoration:none;padding:8px 16px;border-radius:20px;font-weight:700;transition:opacity .15s}
+.quiz-link:hover{opacity:.85}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;overflow:hidden}
+.slide-frame{--u:1cqw;container-type:inline-size;max-width:100%;max-height:100%;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4);position:relative}
+.s{position:absolute;inset:0;display:none;padding:calc(var(--u)*3.2) calc(var(--u)*4.6);font-size:calc(var(--u)*1.55);line-height:1.55;overflow:hidden;color:var(--ink)}
+.s.active{display:block}
+.s.paper{background:var(--paper)}
+.s.dark{background:var(--chalk-bg);color:var(--paper)}
+.s h2{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*3);color:var(--ink);margin-bottom:calc(var(--u)*1.6)}
+.title{flex-direction:column;justify-content:center}
+.title.active{display:flex}
+.title .week{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.2em;color:var(--chalk-yellow);font-size:calc(var(--u)*1.3);margin-bottom:calc(var(--u)*1.6)}
+.title h1.big{font-family:'Noto Serif TC',serif;font-weight:700;font-size:calc(var(--u)*6.2);line-height:1.2;color:var(--paper)}
+.title .en-sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*2);color:#9AA89C;margin-top:calc(var(--u)*1.2)}
+.venn{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*-4);width:calc(var(--u)*34);height:calc(var(--u)*20)}
+.venn span{position:absolute;top:0;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*1.5)}
+.venn .c1{left:0;background:rgba(127,182,154,.28);color:var(--chalk-green)}
+.venn .c2{left:calc(var(--u)*12);background:rgba(232,185,74,.25);color:var(--chalk-yellow)}
+.cards{display:grid;gap:calc(var(--u)*1.6)}
+.cards.n1{grid-template-columns:1fr}.cards.n2{grid-template-columns:1fr 1fr}.cards.n3{grid-template-columns:1fr 1fr 1fr}.cards.n4{grid-template-columns:1fr 1fr}
+.card{background:var(--paper-2);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.7) calc(var(--u)*2);min-width:0}
+.card h3{font-family:'Noto Serif TC',serif;font-size:calc(var(--u)*2.2);color:var(--deep);margin-bottom:calc(var(--u)*.2)}
+.card.o h3{color:var(--orange)}
+.card .sub{font-family:'Lato',sans-serif;font-style:italic;font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-bottom:calc(var(--u)*.9)}
+.card .row{margin-bottom:calc(var(--u)*.5);font-size:calc(var(--u)*1.4)}
+.card .row b{display:block;font-size:calc(var(--u)*1.35);color:var(--ink)}
+.ex{background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.9) calc(var(--u)*1.3);margin-top:calc(var(--u)*.9)}
+.ex .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.ex .en b{color:var(--deep)}
+.ex .en i{color:var(--orange);font-style:normal;font-weight:700}
+.ex.o .en b{color:var(--orange)}
+.ex .zh{font-style:italic;font-size:calc(var(--u)*1.3);color:var(--ink-soft);margin-top:calc(var(--u)*.2)}
+.sentence-btn{display:inline-flex;vertical-align:middle;margin-left:calc(var(--u)*.6);width:max(22px,calc(var(--u)*2.1));height:max(22px,calc(var(--u)*2.1));border-radius:50%;border:1.5px solid var(--chalk-yellow);background:rgba(27,58,47,.9);color:var(--chalk-yellow);font-size:max(10px,calc(var(--u)*.95));cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s,background .15s}
+.sentence-btn:hover{transform:scale(1.12);background:var(--chalk-yellow);color:var(--chalk-bg)}
+.sentence-btn.playing{background:var(--chalk-yellow);color:var(--chalk-bg);animation:pulse .9s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.25)}50%{box-shadow:0 2px 16px rgba(232,185,74,.85)}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.6);margin-bottom:calc(var(--u)*1.4)}
+.chip{background:var(--deep);color:var(--paper);border-radius:999px;padding:calc(var(--u)*.4) calc(var(--u)*1.4);font-weight:700;font-size:calc(var(--u)*1.5)}
+.arrow{color:var(--ink-soft)}
+.note{background:var(--paper-2);border-left:calc(var(--u)*.35) solid var(--chalk-yellow);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*1.6);margin-top:calc(var(--u)*1.3);font-size:calc(var(--u)*1.45)}
+table.t{width:100%;border-collapse:collapse;font-size:calc(var(--u)*1.45);background:#fff;border-radius:calc(var(--u)*.8);overflow:hidden}
+table.t th{background:var(--deep);color:var(--paper);text-align:left;padding:calc(var(--u)*.8) calc(var(--u)*1.2);font-family:'Noto Sans TC';font-size:calc(var(--u)*1.3)}
+table.t td{padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-bottom:1px solid var(--line);vertical-align:top}
+.qas{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7) calc(var(--u)*2)}
+.qa{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);align-items:center;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-size:calc(var(--u)*1.45)}
+.qa .n{font-family:'Space Mono',monospace;color:var(--orange);font-weight:700}
+.qa .q{flex:1 1 55%;min-width:0}
+.rv{font:inherit;font-weight:700;font-size:calc(var(--u)*1.2);border:1px solid var(--deep);background:transparent;color:var(--deep);border-radius:999px;padding:calc(var(--u)*.2) calc(var(--u)*1);cursor:pointer}
+.rv:hover{background:var(--deep);color:var(--paper)}
+.ans{color:var(--deep);font-weight:700;flex-basis:100%;padding-left:calc(var(--u)*2)}
+.top5{display:grid;gap:calc(var(--u)*.8)}
+.t5{display:flex;gap:calc(var(--u)*1.2);align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.8) calc(var(--u)*1.3)}
+.t5 .rank{font-family:'Space Mono',monospace;font-weight:700;font-size:calc(var(--u)*2.2);color:var(--orange);line-height:1}
+.t5 .en{font-size:calc(var(--u)*1.7);font-weight:500}
+.t5 .why{font-size:calc(var(--u)*1.3);color:var(--ink-soft)}
+.bad{color:#9C3B2C;text-decoration:line-through}
+.good{color:var(--deep);font-weight:700}
+.tight .card{padding:calc(var(--u)*1) calc(var(--u)*1.5)}
+.tight .card h3{font-size:calc(var(--u)*1.9)}
+.tight .ex{margin-top:calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*1)}
+.tight .ex .en{font-size:calc(var(--u)*1.5)}
+.tight .ex .zh{font-size:calc(var(--u)*1.2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.lead{font-size:calc(var(--u)*1.5);color:var(--ink-soft);margin:calc(var(--u)*-.8) 0 calc(var(--u)*1.2)}
+ul.b{margin-left:calc(var(--u)*1.8)}ul.b li{margin-bottom:calc(var(--u)*.4)}
+.wc{border-bottom:.2em solid var(--wc);padding:0 .08em;white-space:nowrap}
+.wc sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--wc);margin-left:.15em;font-weight:700}
+.wc.n{--wc:#1d6fa5}.wc.pr{--wc:#7a4bb0}.wc.v{--wc:#c0392b}.wc.aj{--wc:#1f7a4d}.wc.av{--wc:#b5651d}.wc.pp{--wc:#12847c}.wc.cj{--wc:#b03a76}.wc.it{--wc:#7d7d12}
+.sg{border-bottom:.2em solid var(--sg);padding:0 .08em}
+.sg sub{font-family:'Space Mono',monospace;font-size:.58em;color:var(--sg);margin-left:.15em;font-weight:700}
+.sg.S{--sg:#1f7a4d}.sg.V{--sg:#c0392b}.sg.O{--sg:#b5651d}.sg.C{--sg:#1d6fa5}.sg.IO{--sg:#c98a2b}.sg.DO{--sg:#a0521a}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5) calc(var(--u)*1.2);font-size:calc(var(--u)*1.2);color:var(--ink-soft);margin-top:calc(var(--u)*1)}
+.hl{border-bottom:.28em solid rgba(232,185,74,.8)}
+
+.hl2{border-bottom:.28em solid rgba(127,182,154,.9)}
+.arrow-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:var(--paper);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;z-index:6}
+.arrow-btn:hover{background:rgba(0,0,0,.7)}
+.arrow-btn:disabled{opacity:.25;cursor:default}
+.arrow-btn.prev{left:24px}.arrow-btn.next{right:24px}
+footer{padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #2A4A3C}
+.counter{font-family:'Space Mono',monospace;font-size:14px;color:var(--chalk-green);min-width:70px;text-align:center}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.dot{width:8px;height:8px;border-radius:50%;background:#3A5648;cursor:pointer;border:none;padding:0;transition:background .15s,transform .15s}
+.dot.active{background:var(--chalk-yellow);transform:scale(1.3)}
+@media (max-width:760px){
+  .arrow-btn{width:38px;height:38px;font-size:16px}.arrow-btn.prev{left:8px}.arrow-btn.next{right:8px}
+  h1.page{font-size:14px}footer{flex-wrap:wrap}
+  .stage{align-items:flex-start;overflow:auto;padding:10px}
+  .slide-frame{--u:2.7vw;aspect-ratio:auto;height:auto;min-height:calc(100vh - 200px);overflow:visible;container-type:normal}
+  .s{position:relative;inset:auto;min-height:calc(100vh - 200px);padding:18px 16px 60px;overflow:visible;font-size:15px}
+  .s h2{font-size:24px}.title h1.big{font-size:34px}.title .en-sub{font-size:16px}.title .week{font-size:12px}
+  .card h3{font-size:19px}.card .sub{font-size:13px}.card .row,.card .row b{font-size:14px}
+  .ex .en{font-size:16px}.ex .zh{font-size:13px}.chip{font-size:14px}.note,table.t,.qa{font-size:14px}table.t th{font-size:13px}
+  .t5 .en{font-size:16px}.t5 .why{font-size:13px}.t5 .rank{font-size:22px}.lead{font-size:14px}.rv{font-size:12px}
+  .cards.n2,.cards.n3,.cards.n4,.two,.qas{grid-template-columns:1fr}
+  .venn{display:none}.arrow-btn{position:fixed}
+  .sentence-btn{width:26px;height:26px;font-size:12px}
+}
+.tl{display:block;width:100%;height:auto;margin:calc(var(--u)*.6) 0 calc(var(--u)*.2)}
+.tl .ax{stroke:var(--ink-soft);stroke-width:2}
+.tl .axh{fill:var(--ink-soft)}
+.tl .nowl{stroke:var(--orange);stroke-width:2;stroke-dasharray:4 3}
+.tl text{font-family:'Noto Sans TC',sans-serif;font-size:11.5px;fill:var(--ink)}
+.tl .mut{fill:var(--ink-soft)}
+.tl .nowt{fill:var(--orange);font-weight:700}
+.tl .dc{fill:var(--orange)} .tl .dp{fill:var(--deep)} .tl .dq{fill:#7a4bb0}
+.tl .tc{fill:var(--orange);font-weight:700} .tl .tp{fill:var(--deep);font-weight:700} .tl .tq{fill:#7a4bb0;font-weight:700}
+.tl .arc{fill:none;stroke:var(--orange);stroke-width:2.5}
+.tl .arcq{fill:none;stroke:#7a4bb0;stroke-width:2.5}
+.tl .arh{fill:var(--orange)} .tl .arhq{fill:#7a4bb0}
+.tl .bc{fill:var(--orange)} .tl .bp{fill:var(--deep)}
+.tl .cap{stroke:var(--deep);stroke-width:3}
+.tl .dash{stroke:var(--orange);stroke-width:3;stroke-dasharray:3 4}
+.tl .dead{stroke:var(--deep);stroke-width:2.5}
+.tl .ck{fill:none;stroke:var(--deep);stroke-width:3}
+</style>
+<style>/* arrow-visible 2026-11-22 */
+.arrow-btn{z-index:6;background:rgba(247,243,232,.92);color:#1B3A2F;box-shadow:0 2px 10px rgba(0,0,0,.45);font-weight:900}
+.arrow-btn:hover{background:#E8B94A;color:#1B3A2F}
+.arrow-btn:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <div class="eyebrow">COURSE III · WEEK 3 · SLIDES</div>
+    <h1 class="page">獨立分詞構句與 with 附帶狀況</h1>
+  </div>
+  <div class="nav-actions">
+    <a class="home-link" href="../index.html">🏠 回總目錄</a>
+    <a class="quiz-link" href="quiz.html">📝 前往測驗</a>
+  </div>
+</header>
+<div class="stage">
+  <button class="arrow-btn prev" id="prevBtn" aria-label="上一頁">‹</button>
+  <div class="slide-frame">
+<section class="s dark title"><div class="week">WEEK 3 · COURSE III</div><h1 class="big">獨立分詞構句與 with 附帶狀況</h1><div class="en-sub">Absolute Phrases and the "with" Structure</div><div class="venn"><span class="c1">主詞＋V-ing</span><span class="c2">with＋O</span></div></section>
+<section class="s paper"><h2>本週目標與暖身</h2><div class="cards n2"><div class="card g"><h3>本週目標</h3><ul class="b"><li>回收第二期第 14 週的分詞構句：主詞要一致</li><li>主詞不一樣時，保留主詞：獨立分詞構句</li><li>There being／It being、主詞＋p.p.、主詞＋having p.p.</li><li>慣用的獨立分詞：generally speaking、judging from、weather permitting…</li><li>with＋受詞＋V-ing／p.p.／形容詞／副詞／介系詞片語</li></ul></div><div class="card o"><h3>暖身：這兩句哪裡不一樣？</h3><div class="qas"><div class="qa"><span class="n">1</span><span class="q">Finishing my homework, I went to bed.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>寫完功課的是「我」，主詞一樣，可以省略</span></div><div class="qa"><span class="n">2</span><span class="q">My homework finished, I went to bed.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>「功課」被寫完，主詞不一樣，要保留 my homework</span></div><div class="qa"><span class="n">3</span><span class="q">He sat there with his eyes closed.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>with＋受詞＋p.p.：他閉著眼睛坐著（附帶狀況）</span></div></div></div></div></section>
+<section class="s paper"><h2>回收：分詞構句的主詞要一致</h2><div class="cards n2"><div class="card g"><h3>第二期學過：主詞一樣才能省略</h3><div class="sub">Review</div><div class="ex g"><div class="en">When I opened the door, I saw a cat. <button class="sentence-btn" data-src="audio/all.mp3#t=0.00,2.34" type="button" data-say="When I opened the door, I saw a cat." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 兩個子句的主詞都是 I</div></div><div class="ex g"><div class="en"><b>Opening</b> the door, I saw a cat. <button class="sentence-btn" data-src="audio/all.mp3#t=2.79,4.95" type="button" data-say="Opening the door, I saw a cat." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 省略 When 和 I，動詞改 V-ing</div></div><div class="note">分詞的「動作者」就是主要子句的主詞。</div></div><div class="card o"><h3>主詞不一樣，不能直接省略</h3><div class="sub">Different subjects</div><div class="ex o"><div class="en">When the bell rang, the students left. <button class="sentence-btn" data-src="audio/all.mp3#t=5.40,7.66" type="button" data-say="When the bell rang, the students left." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 響的是鈴、離開的是學生</div></div><p class="row"><b>✗ </b><s>Ringing, the students left.</s>　→ 變成「學生在響」</p><div class="ex o"><div class="en"><b>The bell ringing</b>, the students left. <button class="sentence-btn" data-src="audio/all.mp3#t=8.11,10.26" type="button" data-say="The bell ringing, the students left." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 保留主詞 the bell：獨立分詞構句</div></div></div></div></section>
+<section class="s paper"><h2>獨立分詞構句（一）：主詞＋V-ing（主動）</h2><div class="cards n2"><div class="card g"><h3>怎麼改</h3><div class="sub">Subject + V-ing</div><p class="row"><b>1.</b>去掉連接詞（because、when、after…）</p><p class="row"><b>2.</b>保留這個子句自己的主詞</p><p class="row"><b>3.</b>動詞改成 V-ing（be 動詞改成 being）</p><div class="ex g"><div class="en">Because my parents were away, I cooked dinner. <button class="sentence-btn" data-src="audio/all.mp3#t=10.71,13.51" type="button" data-say="Because my parents were away, I cooked dinner." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 一般寫法</div></div><div class="ex g"><div class="en"><b>My parents being away</b>, I cooked dinner. <button class="sentence-btn" data-src="audio/all.mp3#t=13.96,16.45" type="button" data-say="My parents being away, I cooked dinner." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 爸媽不在，我自己煮晚餐</div></div></div><div class="card o"><h3>更多例句</h3><div class="sub">Examples</div><div class="ex o"><div class="en"><b>The sun setting</b>, the farmers went home. <button class="sentence-btn" data-src="audio/all.mp3#t=16.90,19.38" type="button" data-say="The sun setting, the farmers went home." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 太陽下山，農夫們回家了</div></div><div class="ex o"><div class="en"><b>The phone ringing</b>, I ran to answer it. <button class="sentence-btn" data-src="audio/all.mp3#t=19.83,22.26" type="button" data-say="The phone ringing, I ran to answer it." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 電話響了，我跑去接</div></div><div class="ex o"><div class="en"><b>Night falling</b>, the streets became quiet. <button class="sentence-btn" data-src="audio/all.mp3#t=22.71,25.25" type="button" data-say="Night falling, the streets became quiet." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 夜幕降臨，街道安靜下來</div></div><div class="note">多用在書面語、故事、新聞；口語常用 because、when 句。</div></div></div></section>
+<section class="s paper"><h2>獨立分詞構句（二）：主詞＋p.p.／having p.p.</h2><div class="cards n2"><div class="card g"><h3>主詞＋p.p.（被動、完成）</h3><div class="sub">Subject + p.p.</div><div class="ex g"><div class="en">After the work was done, we went to the movies. <button class="sentence-btn" data-src="audio/all.mp3#t=25.70,28.50" type="button" data-say="After the work was done, we went to the movies." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 一般寫法</div></div><div class="ex g"><div class="en"><b>The work done</b>, we went to the movies. <button class="sentence-btn" data-src="audio/all.mp3#t=28.95,31.19" type="button" data-say="The work done, we went to the movies." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 工作做完了，我們去看電影</div></div><div class="ex g"><div class="en"><b>All things considered</b>, it was a good trip. <button class="sentence-btn" data-src="audio/all.mp3#t=31.64,34.33" type="button" data-say="All things considered, it was a good trip." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 全部考慮進去，這是一趟不錯的旅行</div></div><div class="note">being 常常省略：The work (being) done…</div></div><div class="card o"><h3>主詞＋having p.p.（先發生）</h3><div class="sub">Subject + having p.p.</div><div class="ex o"><div class="en">After the rain had stopped, we went out. <button class="sentence-btn" data-src="audio/all.mp3#t=34.78,37.21" type="button" data-say="After the rain had stopped, we went out." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 一般寫法</div></div><div class="ex o"><div class="en"><b>The rain having stopped</b>, we went out. <button class="sentence-btn" data-src="audio/all.mp3#t=37.66,39.96" type="button" data-say="The rain having stopped, we went out." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 雨停了以後，我們出門</div></div><div class="ex o"><div class="en"><b>The guests having left</b>, Mom began to clean up. <button class="sentence-btn" data-src="audio/all.mp3#t=40.41,43.34" type="button" data-say="The guests having left, Mom began to clean up." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 客人走了以後，媽媽開始收拾</div></div><p class="row"><b>意思：</b>這件事比主要子句更早發生</p></div></div></section>
+<section class="s paper"><h2>There being／It being：虛主詞也要保留</h2><div class="cards n2"><div class="card g"><h3>There being＋名詞</h3><div class="sub">There being</div><div class="ex g"><div class="en">Because there was no bus, we walked home. <button class="sentence-btn" data-src="audio/all.mp3#t=43.79,46.24" type="button" data-say="Because there was no bus, we walked home." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 一般寫法</div></div><div class="ex g"><div class="en"><b>There being</b> no bus, we walked home. <button class="sentence-btn" data-src="audio/all.mp3#t=46.69,48.87" type="button" data-say="There being no bus, we walked home." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 沒有公車，我們走路回家</div></div><div class="ex g"><div class="en"><b>There being</b> nothing to do, the kids went to bed early. <button class="sentence-btn" data-src="audio/all.mp3#t=49.32,52.63" type="button" data-say="There being nothing to do, the kids went to bed early." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 沒事可做，孩子們早早上床</div></div></div><div class="card o"><h3>It being＋時間、天氣</h3><div class="sub">It being</div><div class="ex o"><div class="en">Because it was Sunday, the bank was closed. <button class="sentence-btn" data-src="audio/all.mp3#t=53.08,55.64" type="button" data-say="Because it was Sunday, the bank was closed." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 一般寫法</div></div><div class="ex o"><div class="en"><b>It being</b> Sunday, the bank was closed. <button class="sentence-btn" data-src="audio/all.mp3#t=56.09,58.54" type="button" data-say="It being Sunday, the bank was closed." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 因為是星期天，銀行沒開</div></div><div class="ex o"><div class="en"><b>It being</b> a sunny day, we went to the beach. <button class="sentence-btn" data-src="audio/all.mp3#t=58.99,61.55" type="button" data-say="It being a sunny day, we went to the beach." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 天氣晴朗，我們去了海邊</div></div><div class="note">✗ <s>Being Sunday, the bank was closed.</s>　It 不能省略，否則變成「銀行是星期天」。</div></div></div></section>
+<section class="s paper"><h2>慣用的獨立分詞（主詞省略也可以）</h2><table class="t"><thead><tr><th>說法</th><th>意思</th><th>例句</th></tr></thead><tbody><tr><td>generally speaking</td><td>一般來說</td><td><div><b>Generally speaking</b>, girls learn languages faster than boys. <button class="sentence-btn" data-src="audio/all.mp3#t=62.00,65.86" type="button" data-say="Generally speaking, girls learn languages faster than boys." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（一般來說，女生學語言比男生快）</span></div></td></tr><tr><td>frankly／honestly speaking</td><td>坦白說</td><td><div><b>Frankly speaking</b>, I don't like this movie. <button class="sentence-btn" data-src="audio/all.mp3#t=66.31,69.07" type="button" data-say="Frankly speaking, I don&#x27;t like this movie." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（坦白說，我不喜歡這部電影）</span></div></td></tr><tr><td>judging from／by</td><td>從…判斷</td><td><div><b>Judging from</b> his accent, he must be from Tainan. <button class="sentence-btn" data-src="audio/all.mp3#t=69.52,72.69" type="button" data-say="Judging from his accent, he must be from Tainan." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（從他的口音判斷，他一定是台南人）</span></div></td></tr><tr><td>considering</td><td>考慮到、以…來說</td><td><div><b>Considering</b> his age, he runs very fast. <button class="sentence-btn" data-src="audio/all.mp3#t=73.14,75.94" type="button" data-say="Considering his age, he runs very fast." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（以他的年紀來說，他跑得很快）</span></div></td></tr><tr><td>weather permitting</td><td>天氣許可的話</td><td><div><b>Weather permitting</b>, we will go hiking tomorrow. <button class="sentence-btn" data-src="audio/all.mp3#t=76.39,79.25" type="button" data-say="Weather permitting, we will go hiking tomorrow." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（天氣許可的話，我們明天去爬山）</span></div></td></tr><tr><td>speaking of</td><td>說到</td><td><div><b>Speaking of</b> music, have you heard her new song? <button class="sentence-btn" data-src="audio/all.mp3#t=79.70,82.35" type="button" data-say="Speaking of music, have you heard her new song?" aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（說到音樂，你聽過她的新歌嗎？）</span></div></td></tr></tbody></table><div class="note">這些說法的主詞是「說話的人」或「大家」，已經變成固定用法，不算主詞不一致。</div></section>
+<section class="s paper"><h2>with 附帶狀況（一）：with＋受詞＋V-ing／p.p.</h2><div class="cards n2"><div class="card g"><h3>with＋受詞＋V-ing（受詞主動在做）</h3><div class="sub">with + O + V-ing</div><div class="ex g"><div class="en">She stood there <b>with tears running</b> down her face. <button class="sentence-btn" data-src="audio/all.mp3#t=82.80,85.42" type="button" data-say="She stood there with tears running down her face." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 她站在那裡，眼淚流下臉頰</div></div><div class="ex g"><div class="en"><b>With winter coming</b>, we need warm clothes. <button class="sentence-btn" data-src="audio/all.mp3#t=85.87,88.56" type="button" data-say="With winter coming, we need warm clothes." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 冬天快到了，我們需要保暖的衣服</div></div><div class="ex g"><div class="en">He fell asleep <b>with the radio playing</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=89.01,91.46" type="button" data-say="He fell asleep with the radio playing." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 他開著收音機睡著了</div></div><p class="row"><b>判斷：</b>眼淚「在流」、冬天「在來」→ 主動 V-ing</p></div><div class="card o"><h3>with＋受詞＋p.p.（受詞被…）</h3><div class="sub">with + O + p.p.</div><div class="ex o"><div class="en">He sat on the sofa <b>with his arms folded</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=91.91,94.67" type="button" data-say="He sat on the sofa with his arms folded." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 他雙手交叉坐在沙發上</div></div><div class="ex o"><div class="en">She listened <b>with her eyes closed</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=95.12,97.33" type="button" data-say="She listened with her eyes closed." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 她閉著眼睛聆聽</div></div><div class="ex o"><div class="en"><b>With the homework done</b>, I can relax. <button class="sentence-btn" data-src="audio/all.mp3#t=97.78,100.13" type="button" data-say="With the homework done, I can relax." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 功課做完了，我可以放鬆</div></div><p class="row"><b>判斷：</b>手臂「被交叉」、眼睛「被閉上」→ 被動 p.p.</p></div></div></section>
+<section class="s paper"><h2>with 附帶狀況（二）：形容詞、副詞、介系詞片語、to V</h2><table class="t"><thead><tr><th>with＋受詞＋…</th><th>例句</th><th>中文</th></tr></thead><tbody><tr><td>形容詞</td><td><div>Don't talk <b>with your mouth full</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=100.58,102.40" type="button" data-say="Don&#x27;t talk with your mouth full." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（嘴巴塞滿東西時別說話）</span></div></td><td>嘴巴（是）滿的</td></tr><tr><td>副詞 on／off</td><td><div>He fell asleep <b>with the TV on</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=102.85,105.04" type="button" data-say="He fell asleep with the TV on." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他開著電視睡著了）</span></div></td><td>電視（是）開著的</td></tr><tr><td>介系詞片語</td><td><div>She came in <b>with a book in her hand</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=105.49,107.52" type="button" data-say="She came in with a book in her hand." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（她手裡拿著一本書走進來）</span></div></td><td>書（在）手上</td></tr><tr><td>to V（還沒做）</td><td><div><b>With so much work to do</b>, I can't go out. <button class="sentence-btn" data-src="audio/all.mp3#t=107.97,110.70" type="button" data-say="With so much work to do, I can&#x27;t go out." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（有這麼多工作要做，我不能出去）</span></div></td><td>工作（要）做</td></tr></tbody></table><div class="note">with 附帶狀況＝「with＋受詞＋（省略 being 的）補語」，說明主要動作發生時的狀態或原因。</div></section>
+<section class="s paper"><h2>判斷 V-ing 還是 p.p.：看受詞和動作的關係</h2><table class="t"><thead><tr><th>句子</th><th>關係</th><th>答案</th></tr></thead><tbody><tr><td><div>He walked in with his shoes <b>covered</b> in mud. <button class="sentence-btn" data-src="audio/all.mp3#t=111.15,113.52" type="button" data-say="He walked in with his shoes covered in mud." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（他走進來，鞋子沾滿泥巴）</span></div></td><td>鞋子「被」泥巴覆蓋</td><td>p.p.</td></tr><tr><td><div>She sat there with her legs <b>crossed</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=113.97,116.02" type="button" data-say="She sat there with her legs crossed." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（她翹著腿坐在那裡）</span></div></td><td>腿「被」交叉</td><td>p.p.</td></tr><tr><td><div>With the clock <b>ticking</b>, we had to hurry. <button class="sentence-btn" data-src="audio/all.mp3#t=116.47,118.84" type="button" data-say="With the clock ticking, we had to hurry." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（時間一分一秒過去，我們得趕快）</span></div></td><td>時鐘自己「在走」</td><td>V-ing</td></tr><tr><td><div>The bus <b>having left</b>, we took a taxi. <button class="sentence-btn" data-src="audio/all.mp3#t=119.29,121.72" type="button" data-say="The bus having left, we took a taxi." aria-label="播放這個句子">🔊</button> <span style="color:var(--ink-soft);font-size:.9em">（公車已經開走，我們搭計程車）</span></div></td><td>公車自己開走，而且先發生</td><td>having p.p.</td></tr></tbody></table><div class="note">問自己：「受詞／主詞自己在做嗎？」是 → V-ing；被做 → p.p.；先做完 → having p.p.</div></section>
+<section class="s paper"><h2>三種說法互換</h2><div class="cards n2"><div class="card g"><h3>同一個意思，三種寫法</h3><div class="sub">Rewrite</div><div class="ex g"><div class="en">Because the exam was over, the students cheered. <button class="sentence-btn" data-src="audio/all.mp3#t=122.17,125.09" type="button" data-say="Because the exam was over, the students cheered." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 連接詞子句</div></div><div class="ex g"><div class="en"><b>The exam (being) over</b>, the students cheered. <button class="sentence-btn" data-src="audio/all.mp3#t=125.54,128.32" type="button" data-say="The exam (being) over, the students cheered." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 獨立分詞構句</div></div><div class="ex g"><div class="en"><b>With the exam over</b>, the students cheered. <button class="sentence-btn" data-src="audio/all.mp3#t=128.77,131.24" type="button" data-say="With the exam over, the students cheered." aria-label="播放這個句子">🔊</button></div><div class="zh">→ with 附帶狀況</div></div></div><div class="card o"><h3>再練一次</h3><div class="sub">Practice</div><div class="ex o"><div class="en">As the door was locked, the thief couldn't get in. <button class="sentence-btn" data-src="audio/all.mp3#t=131.69,134.45" type="button" data-say="As the door was locked, the thief couldn&#x27;t get in." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 連接詞子句</div></div><div class="ex o"><div class="en"><b>The door locked</b>, the thief couldn't get in. <button class="sentence-btn" data-src="audio/all.mp3#t=134.90,137.35" type="button" data-say="The door locked, the thief couldn&#x27;t get in." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 獨立分詞構句</div></div><div class="ex o"><div class="en"><b>With the door locked</b>, the thief couldn't get in. <button class="sentence-btn" data-src="audio/all.mp3#t=137.80,140.43" type="button" data-say="With the door locked, the thief couldn&#x27;t get in." aria-label="播放這個句子">🔊</button></div><div class="zh">→ with 附帶狀況</div></div><div class="note">with 版本最常見，口語、寫作都好用。</div></div></div></section>
+<section class="s paper"><h2>易錯：主詞、時間、形式</h2><div class="cards n2"><div class="card g"><h3>錯在哪裡？</h3><div class="sub">Common Mistakes</div><p class="row"><b>✗ </b><s>Being a holiday, the shops were crowded.</s>　→ <b>It being</b> a holiday</p><p class="row"><b>✗ </b><s>The bell rang, the students left.</s>　→ The bell <b>ringing／having rung</b></p><p class="row"><b>✗ </b><s>He sat with his eyes closing.</s>　→ with his eyes <b>closed</b></p><p class="row"><b>✗ </b><s>Don't sleep with the light turning on.</s>　→ with the light <b>on</b></p></div><div class="card o"><h3>檢查三步驟</h3><div class="sub">Check</div><p class="row"><b>1. 找主詞：</b>兩邊主詞一樣才能省略，不一樣就保留</p><p class="row"><b>2. 看主被動：</b>自己在做用 V-ing，被做用 p.p.</p><p class="row"><b>3. 看時間：</b>更早發生用 having p.p.</p><div class="ex o"><div class="en">It being a holiday, the shops were crowded. <button class="sentence-btn" data-src="audio/all.mp3#t=140.88,143.56" type="button" data-say="It being a holiday, the shops were crowded." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 改好了</div></div></div></div></section>
+<section class="s paper"><h2>示範：拆一個學測長句</h2><div class="card"><div class="ex"><div class="en"><b>The typhoon having passed</b>, the villagers returned to their homes, <b>some of them carrying</b> boxes of food <b>and others walking</b> slowly <b>with their children asleep in their arms</b>.<button class="sentence-btn" data-src="audio/all.mp3#t=144.01,154.70" type="button" data-say="The typhoon having passed, the villagers returned to their homes, some of them carrying boxes of food and others walking slowly with their children asleep in their arms." aria-label="播放這個句子">🔊</button></div></div></div><div class="two"><div><p class="lead">找出三個重點形式</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">The typhoon having passed</span><button class="rv" type="button">看答案</button><span class="ans" hidden>主詞＋having p.p.：颱風過去以後（先發生）</span></div><div class="qa"><span class="n">2</span><span class="q">some of them carrying… others walking…</span><button class="rv" type="button">看答案</button><span class="ans" hidden>主詞＋V-ing：有些人搬著、有些人走著（同時的狀況）</span></div><div class="qa"><span class="n">3</span><span class="q">with their children asleep in their arms</span><button class="rv" type="button">看答案</button><span class="ans" hidden>with＋受詞＋形容詞＋介系詞片語：孩子在懷裡睡著</span></div></div></div><div><p class="lead">主幹與翻譯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">主幹？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>The villagers returned to their homes.</span></div><div class="qa"><span class="n">2</span><span class="q">中文？</span><button class="rv" type="button">看答案</button><span class="ans" hidden>颱風過後，村民回到家中，有些人搬著一箱箱食物，有些人抱著懷裡熟睡的孩子慢慢走著。</span></div></div></div></div></section>
+<section class="s paper"><h2>學生最常錯的 5 句</h2><div class="top5"><div class="t5"><span class="rank">1</span><div><div class="en"><span class="bad">Being Sunday, the museum was closed.</span> → <span class="good">It being Sunday, the museum was closed.</span></div><div class="why">主詞不一樣，It 要保留：It being Sunday。</div></div></div><div class="t5"><span class="rank">2</span><div><div class="en"><span class="bad">There was no taxi, we had to walk.</span> → <span class="good">There being no taxi, we had to walk.</span></div><div class="why">兩個子句中間只有逗號，前面要改成 There being。</div></div></div><div class="t5"><span class="rank">3</span><div><div class="en"><span class="bad">She listened to music with her eyes closing.</span> → <span class="good">She listened to music with her eyes closed.</span></div><div class="why">眼睛是「被閉上」，用 p.p. closed。</div></div></div><div class="t5"><span class="rank">4</span><div><div class="en"><span class="bad">With the clock ticked, we hurried.</span> → <span class="good">With the clock ticking, we hurried.</span></div><div class="why">時鐘自己在走，用 V-ing。</div></div></div><div class="t5"><span class="rank">5</span><div><div class="en"><span class="bad">Generally speak, the food here is good.</span> → <span class="good">Generally speaking, the food here is good.</span></div><div class="why">慣用說法是 generally speaking。</div></div></div></div></section>
+<section class="s paper"><h2>快問快答 8 題</h2><div class="qas"><div class="qa"><span class="n">1</span><span class="q">____ no bus, we walked home. (There being / There was)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>There being</span></div><div class="qa"><span class="n">2</span><span class="q">____ Sunday, the bank was closed. (It being / Being)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>It being</span></div><div class="qa"><span class="n">3</span><span class="q">The rain ____, we went out. (having stopped / has stopped)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>having stopped</span></div><div class="qa"><span class="n">4</span><span class="q">The work ____, we went to the movies. (done / doing)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>done</span></div><div class="qa"><span class="n">5</span><span class="q">____, we will go hiking tomorrow. (Weather permitting / Weather permitted)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Weather permitting</span></div><div class="qa"><span class="n">6</span><span class="q">He sat with his arms ____. (folded / folding)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>folded</span></div><div class="qa"><span class="n">7</span><span class="q">She stood there with tears ____ down her face. (running / run)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>running</span></div><div class="qa"><span class="n">8</span><span class="q">Don't talk with your mouth ____. (full / filling)</span><button class="rv" type="button">看答案</button><span class="ans" hidden>full</span></div></div></section>
+<section class="s paper"><h2>挑錯練習與中譯英</h2><div class="two"><div><p class="lead">挑錯：每句有一個錯</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">Being a rainy day, we stayed home.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Being → It being</span></div><div class="qa"><span class="n">2</span><span class="q">He came in with his shoes covering in mud.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>covering → covered</span></div><div class="qa"><span class="n">3</span><span class="q">Judged from her smile, she passed the test.</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Judged → Judging</span></div></div></div><div><p class="lead">中譯英</p><div class="qas"><div class="qa"><span class="n">1</span><span class="q">功課寫完了，我去打籃球。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>My homework finished, I went to play basketball.</span></div><div class="qa"><span class="n">2</span><span class="q">他閉著眼睛聽音樂。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>He listened to music with his eyes closed.</span></div><div class="qa"><span class="n">3</span><span class="q">天氣許可的話，我們週末去露營。</span><button class="rv" type="button">看答案</button><span class="ans" hidden>Weather permitting, we will go camping this weekend.</span></div></div></div></div></section>
+<section class="s paper"><h2>口說句型跟讀</h2><p class="lead">先按 🔊 聽，再跟著念；然後換成自己的生活。</p><div class="two"><div><div class="ex g"><div class="en"><b>It being</b> a holiday, my family went to the beach. <button class="sentence-btn" data-src="audio/all.mp3#t=155.15,158.20" type="button" data-say="It being a holiday, my family went to the beach." aria-label="播放這個句子">🔊</button></div><div class="zh">→ It being（因為是假日）</div></div><div class="ex g"><div class="en"><b>My homework finished</b>, I played basketball with my friends. <button class="sentence-btn" data-src="audio/all.mp3#t=158.65,162.20" type="button" data-say="My homework finished, I played basketball with my friends." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 主詞＋p.p.（做完以後）</div></div><div class="ex g"><div class="en"><b>Generally speaking</b>, the teachers at my school are very kind. <button class="sentence-btn" data-src="audio/all.mp3#t=162.65,166.44" type="button" data-say="Generally speaking, the teachers at my school are very kind." aria-label="播放這個句子">🔊</button></div><div class="zh">→ 慣用獨立分詞</div></div></div><div><div class="ex o"><div class="en">My dad often falls asleep <b>with the TV on</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=166.89,169.92" type="button" data-say="My dad often falls asleep with the TV on." aria-label="播放這個句子">🔊</button></div><div class="zh">→ with＋受詞＋副詞</div></div><div class="ex o"><div class="en">In this photo, I am standing on the beach <b>with my arms raised</b>. <button class="sentence-btn" data-src="audio/all.mp3#t=170.37,174.39" type="button" data-say="In this photo, I am standing on the beach with my arms raised." aria-label="播放這個句子">🔊</button></div><div class="zh">→ with＋受詞＋p.p.</div></div></div></div></section>
+<section class="s paper"><h2>重點整理與測驗說明</h2><div class="two"><div><table class="t"><thead><tr><th>形式</th><th>公式</th><th>意思</th></tr></thead><tbody><tr><td>獨立分詞（主動）</td><td>主詞＋V-ing（be → being）, 主要子句</td><td>因為、當…的時候</td></tr><tr><td>獨立分詞（被動）</td><td>主詞＋p.p., 主要子句</td><td>…被做了以後</td></tr><tr><td>獨立分詞（先發生）</td><td>主詞＋having p.p., 主要子句</td><td>…已經…以後</td></tr><tr><td>虛主詞</td><td>There being／It being…</td><td>因為有／因為是…</td></tr><tr><td>慣用說法</td><td>generally speaking、judging from…</td><td>一般來說、從…判斷</td></tr><tr><td>with 附帶狀況</td><td>with＋受詞＋V-ing／p.p.／adj.／adv.／介片</td><td>帶著…的狀態</td></tr></tbody></table></div><div><div class="card o"><h3>本週測驗：64 題</h3><p class="row"><b>題型：</b>文法 20．閱讀 10．克漏字 4．單字 10．聽力 15．口說 5</p><ul class="b"><li>文法題分成獨立分詞構句、慣用說法、with 附帶狀況三類</li><li>閱讀是一篇「第一次跑馬拉松」的短文，文中用了很多本週句型</li></ul></div><div class="card g"><h3>回家作業</h3><ol class="b"><li>用 It being… 或 There being… 寫一句假日發生的事。</li><li>用「主詞＋p.p.」寫一句做完某件事以後做了什麼。</li><li>用 with＋受詞＋分詞，描述一張你最喜歡的照片。</li></ol></div></div></div></section>
+  </div>
+  <button class="arrow-btn next" id="nextBtn" aria-label="下一頁">›</button>
+</div>
+<footer>
+  <div class="counter" id="counter">1 / 1</div>
+  <div class="dots" id="dots"></div>
+</footer>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll('.s'));
+const counter = document.getElementById('counter'), dotsWrap = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+let current = 0, curAudio = null;
+const speechSupported = typeof window.speechSynthesis !== 'undefined';
+let cachedVoices = [];
+function refreshVoices(){ if(speechSupported) cachedVoices = window.speechSynthesis.getVoices(); }
+if(speechSupported){ refreshVoices(); window.speechSynthesis.onvoiceschanged = refreshVoices; }
+function pickVoice(){
+  const en = cachedVoices.filter(v => v.lang && v.lang.startsWith('en'));
+  const rank = v => (/natural|neural|online|google/i.test(v.name) ? 4 : 0) + (v.lang === 'en-US' ? 1 : 0);
+  return en.sort((a, b) => rank(b) - rank(a))[0] || null;
+}
+function stopAll(){
+  if(speechSupported) window.speechSynthesis.cancel();
+  if(curAudio){ curAudio.pause(); curAudio = null; }
+  document.querySelectorAll('.sentence-btn').forEach(b => b.classList.remove('playing'));
+}
+function speakTTS(text, btn){
+  if(!speechSupported){ return; }
+  if(!cachedVoices.length) refreshVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.82;
+  const v = pickVoice(); if(v) u.voice = v;
+  btn.classList.add('playing');
+  u.onend = u.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(u);
+}
+function play(btn){
+  stopAll();
+  const all = Array.prototype.slice.call(document.querySelectorAll('.sentence-btn'));
+  const idx = all.indexOf(btn) + 1;
+  const a = new Audio(btn.getAttribute('data-src') || 'audio/slide-' + (idx < 10 ? '0' : '') + idx + '.mp3');
+  let fell = false;
+  const fb = () => { if(fell) return; fell = true; speakTTS(btn.getAttribute('data-say'), btn); };
+  a.addEventListener('error', fb);
+  const clip = /#t=[\d.]+,([\d.]+)/.exec(a.src);
+  if(clip){ const end = +clip[1]; a.addEventListener('timeupdate', () => { if(a.currentTime >= end){ a.pause(); btn.classList.remove('playing'); } }); a.addEventListener('pause', () => btn.classList.remove('playing')); }
+  a.addEventListener('ended', () => btn.classList.remove('playing'));
+  btn.classList.add('playing');
+  const p = a.play();
+  if(p && p.catch) p.catch(e => { if(!(e && e.name === 'AbortError')) fb(); });
+  curAudio = a;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sentence-btn');
+  if(b){ e.stopPropagation(); play(b); return; }
+  const r = e.target.closest('.rv');
+  if(r){ const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? '看答案' : '收起'; }
+});
+function render(){
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+  prevBtn.disabled = current === 0; nextBtn.disabled = current === slides.length - 1;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  stopAll();
+  window.scrollTo(0, 0);
+  try{ history.replaceState(null, '', '#' + (current + 1)); }catch(e){}
+}
+function goTo(i){ if(i < 0 || i >= slides.length) return; current = i; render(); }
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+document.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') goTo(current - 1); if(e.key === 'ArrowRight') goTo(current + 1); });
+let tx = null;
+document.querySelector('.stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+document.querySelector('.stage').addEventListener('touchend', e => {
+  if(tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if(dx > 60) goTo(current - 1); if(dx < -60) goTo(current + 1); tx = null;
+});
+slides.forEach((_, i) => { const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 頁'); b.addEventListener('click', () => goTo(i)); dotsWrap.appendChild(b); });
+const start = parseInt((location.hash || '').replace('#', ''), 10);
+current = isNaN(start) ? 0 : Math.max(0, Math.min(slides.length - 1, start - 1));
+render();
+</script>
+<script src="/dict/dict.js?v=20261118a" defer></script>
+</body>
+</html>
