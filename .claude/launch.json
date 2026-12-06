@@ -24,6 +24,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8767", "--directory", "E:\\GitHub\\jenlin2002.github.io"],
       "port": 8767
+    },
+    {
+      "name": "home-h",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8768", "--directory", "H:\\githubdata\\jenlin2002.github.io"],
+      "port": 8768
     }
   ]
 }

@@ -317,6 +317,10 @@
   - **學習進度對照表**（首頁 repo `progress/`）：聽力 Hub 多了「影片・初級／中級／中高級」三組（2026-11-28 使用者發現沒更新）。`tools/progress/build_catalog.py` 會掃 `listening/vNN.html`，依副標「真人原速・程度・」分組。**新做影片後要到首頁 repo 重跑 `python tools/progress/build_catalog.py` 再 Push 首頁 repo。**
   - 選片：MJ英文頻道很多是政治、聽證會、辯論；給孩子用優先選演講、訪談、生活類（候選：LISA 紀錄片訪談 nxcQPnOHsKs、白宮火雞特赦 o6lf62FXvOA、深偽影片作證 0uFgn-BLNSI）。
 
+## 每日學習紀錄在網頁看（2026-12-06）
+- 使用者：「各單元的進度除了 Excel，也要能在網頁查詢」（特別是每天的單字練習）。不另做單字專頁，改在首頁「📊 學習進度對照表」加「📅 每日紀錄」分頁（首頁 repo `progress/progress.js`，後端 plan repo `points/Code.gs` 新 action `history`）。**要家長貼新版 Code.gs → 部署新版本才有資料**。細節見首頁 repo CLAUDE.md。
+- 還沒做：答錯哪些字／題目在網頁看（成績試算表的 Apps Script 不在 repo 裡，網頁讀不到；要做的話改成 Points.earn 一起送答錯清單）；單字卡的「練習」（看卡、全部播放）沒有紀錄，只有測驗有。
+
 ## 我的字卡（2026-11-17 使用者要求，手機雲端版）
 
 - 登入者可以把單字／句子存成字卡、自己分類；字卡存在點數存摺同一份 Google 試算表的「字卡」「字卡分類」分頁（每人一份，手機、平板、電腦同步）。後端是 english-quiz-plan `points/Code.gs` 的 `cardlist／cardsave／carddel／cardmove／cardstatus／deckadd／deckrename／deckdel`（用存摺的登入憑證；同一人同一個英文只存一張；答錯再加入時「錯次」+1）。**要重新部署 Apps Script 才能用**，沒部署前按 ☆ 會提示「後端還沒更新」。
