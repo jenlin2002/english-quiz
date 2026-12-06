@@ -15,7 +15,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(REPO, 'writing')
 sys.path.insert(0, HERE)
 E = html.escape
-V = '20261128a'          # writing.js／writing.css 的快取版本（改了要一起改）
+V = '20261206a'          # writing.js／writing.css 的快取版本（改了要一起改）
 GQ = '20261120a'         # gquiz.js 的快取版本（和英文測驗系統其他頁面一致）
 VOICE_B = 'am_michael'   # 對話第二個人的聲音
 UNITS = [importlib.import_module(n[:-3]) for n in sorted(os.listdir(HERE)) if re.fullmatch(r'wr_u\d\d\.py', n)]
