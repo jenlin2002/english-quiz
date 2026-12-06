@@ -129,17 +129,21 @@
     D.innerHTML = '<ol class="lt-dict">' + LTD.map((it, i) =>
       '<li data-i="' + i + '"><div class="ld-row"><button type="button" class="lt-say ld-play" data-t="' + it.t + '">▶ 播放</button>' +
       '<input class="ld-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="把聽到的英文打出來" value="' + esc(saved[i] || '') + '">' +
-      '<button type="button" class="btn ld-check">對答案</button></div><div class="ld-res"></div></li>').join('') + '</ol>' +
+      '<button type="button" class="btn ld-check"' + (words(saved[i] || '').length ? '' : ' disabled title="先把聽到的英文打出來"') + '>對答案</button></div><div class="ld-res"></div></li>').join('') + '</ol>' +
       '<div class="ld-sum"></div>';
     D.addEventListener('input', e => {
       const li = e.target.closest('li'); if(!li || !e.target.classList.contains('ld-in')) return;
       saved[li.dataset.i] = e.target.value; set(dKey, JSON.stringify(saved));
+      // 還沒打英文就不能對答案
+      const cb = li.querySelector('.ld-check'), empty = !words(e.target.value).length;
+      cb.disabled = empty; if(empty) cb.title = '先把聽到的英文打出來'; else cb.removeAttribute('title');
     });
     D.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.classList.contains('ld-in')) e.target.closest('li').querySelector('.ld-check').click(); });
     D.addEventListener('click', e => {
-      const b = e.target.closest('.ld-check'); if(!b) return;
+      const b = e.target.closest('.ld-check'); if(!b || b.disabled) return;
       const li = b.closest('li'), it = LTD[+li.dataset.i];
       const want = words(it.en), got = words(li.querySelector('.ld-in').value);
+      if(!got.length){ b.disabled = true; li.querySelector('.ld-in').focus(); return; }
       // 最長共同子序列：照順序對到的字算對
       const L = Array.from({ length: want.length + 1 }, () => new Array(got.length + 1).fill(0));
       for(let i = want.length - 1; i >= 0; i--) for(let j = got.length - 1; j >= 0; j--)

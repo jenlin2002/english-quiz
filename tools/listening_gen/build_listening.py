@@ -19,7 +19,7 @@ OUT = os.path.join(REPO, 'listening')
 CACHE = os.path.join(os.environ.get('LOCALAPPDATA', HERE), 'listening_tts')
 sys.path.insert(0, HERE)
 E = html.escape
-V = '20261125a'          # lt.js／listening.css 的快取版本（改了要一起改）
+V = '20261206a'          # lt.js／listening.css 的快取版本（改了要一起改）
 GQ = '20261125a'         # gquiz.js 的快取版本
 SR = 24000
 LEVELS = {
