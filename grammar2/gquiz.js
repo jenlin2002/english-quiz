@@ -285,6 +285,23 @@
   function details(idx){
     return idx.map(i => ({ q: (i + 1) + '. ' + items[i].q.replace(/<[^>]+>/g, '').replace(/\{\d+\}/g, '___'), picked: showAns(items[i], S.ans[i]), correct: rightAns(items[i]), isCorrect: S.ok[i] }));
   }
+  // 第一次答錯的清單，跟點數一起送到存摺「測驗紀錄」，首頁「📅 每日紀錄」看得到（2026-12-06）
+  //   單字區：答錯的字＋中文（apple 蘋果）；其他測驗：題號＋正解
+  function wrongList(){
+    const out = [];
+    if(V){
+      const seen = new Set();
+      S.firstWrong.forEach(i => (items[i]._words || []).forEach(w => {
+        if(seen.has(w)) return; seen.add(w);
+        const c = V.cards.find(x => x.w === w);
+        out.push(w + (c && c.zh ? ' ' + String(c.zh).trim().split(/[；;，,]/)[0] : ''));
+      }));
+    }
+    if(!out.length) S.firstWrong.forEach(i => out.push((i + 1) + '. ' + String(rightAns(items[i]) || '').replace(/<[^>]+>/g, '').trim()));
+    let s = '';
+    for(const x of out){ const t = s ? s + '｜' + x : x; if(t.length > 300){ s += '｜…'; break; } s = t; }
+    return s;
+  }
   function submit(){
     const all = items.map((_, i) => i);
     grade(all);
@@ -297,7 +314,7 @@
     render();
     scrollTo(0, root.offsetTop - 20);
     const mode = CFG.mode ? CFG.mode : !VOCAB ? '文法單元測驗' : (V && V.retest ? '單字複習測驗（只考沒答對的字）' : '單字測驗');
-    if(window.Points) Points.earn({ name: who(), label: CFG.label, mode: mode, correct: right, total: total });
+    if(window.Points) Points.earn({ name: who(), label: CFG.label, mode: mode, correct: right, total: total, wrong: wrongList() });
     sync(mode, right, total, details(all));
   }
   function startFix(){
