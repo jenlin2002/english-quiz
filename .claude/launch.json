@@ -26,6 +26,12 @@
       "port": 8767
     },
     {
+      "name": "exam-bank-h",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8533", "--directory", "H:\\githubdata\\exam-bank"],
+      "port": 8533
+    },
+    {
       "name": "home-h",
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8768", "--directory", "H:\\githubdata\\jenlin2002.github.io"],
