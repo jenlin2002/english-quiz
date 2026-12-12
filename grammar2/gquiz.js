@@ -19,6 +19,13 @@
 
   const VOCAB = /^Vocab/.test(CFG.label || '');   // 單字區測驗：依登入者的進度出題（見 prepVocab）
   if(VOCAB && !window.Cards){ const cs = document.createElement('script'); cs.src = '/cards/cards.js?v=20261117a'; document.head.appendChild(cs); }   // 我的字卡：答錯的字自動加入「錯題」
+  // 單字配對（vocab/match.js，2026-12-12）：單字區測驗頁上方多「🧩 單字配對」分頁
+  const ME = document.currentScript && document.currentScript.src;
+  const matchReady = !VOCAB ? null : window.VMatch ? Promise.resolve() : new Promise(res => {
+    const ms = document.createElement('script'); ms.src = new URL('../vocab/match.js?v=20261212a', ME || location.href).href;
+    ms.onload = ms.onerror = () => res(); document.head.appendChild(ms);
+  });
+  let M = null, allCards = [];
   let V = null;                                    // 單字區：{ key, cards, mastered:Set, wrong:Set, retest }
 
   // 題目攤平成一題一題（每題一個分數）；單字區要先等 prepVocab() 決定這次考哪些題
@@ -58,8 +65,7 @@
         (lw.length >= 3 && x.indexOf(' ') < 0 && x.startsWith(lw) && x.length - lw.length <= 4));   // stamps、swimming、dishes
     });
   }
-  async function prepVocab(){
-    if(!who()) return;   // 沒登入：照原本整份考，不記進度
+  async function loadCards(){
     let cards = [];
     try{
       const html = await (await fetch(CFG.back, { cache:'no-cache' })).text();
@@ -70,6 +76,12 @@
         pos: tx(c, '.vc-pos'), ex: tx(c, '.vc-en'), exzh: tx(c, '.vc-exzh'), img: ab((c.querySelector('.vc-photo') || { getAttribute(){ return ''; } }).getAttribute('src')),
         audio: ab((c.querySelector('.vc-say:not(.sm)') || { dataset: {} }).dataset.src) }));   // pos、例句、圖片、語音給「我的字卡」用
     }catch(e){}
+    return cards;
+  }
+  async function prepVocab(){
+    allCards = await loadCards();
+    if(!who()) return;   // 沒登入：照原本整份考，不記進度
+    const cards = allCards;
     if(!cards.length) return;
     const page = new URL(CFG.back, location.href).pathname;
     const user = who().toUpperCase();
@@ -116,6 +128,9 @@
     if(!V) return;
     const okW = new Set(), badW = new Set();
     items.forEach((it, i) => (it._words || []).forEach(w => (S.ok[i] ? okW : badW).add(w)));
+    markWords(okW, badW);
+  }
+  function markWords(okW, badW){   // 答對的字變灰、答錯的字變紅（vocabWords 所有單元共用）
     let mine = {};
     try{ mine = JSON.parse(get('vocabWords:' + V.user) || '{}'); }catch(e){}
     okW.forEach(w => { if(!badW.has(w)){ V.mastered.add(w); V.wrong.delete(w); mine[w.toLowerCase()] = 'm'; } });
@@ -124,9 +139,11 @@
     set(V.key, JSON.stringify({ mastered: [...V.mastered], wrong: [...V.wrong], total: V.cards.length, at: Date.now() }));
   }
   // 答錯的字自動加入「我的字卡」的「錯題」分類（/cards/cards.js；只有單字區測驗、有登入時）
-  function addWrongCards(){
+  function addWrongCards(words){
     if(!V || !window.Cards) return;
-    const bad = new Set(); S.firstWrong.forEach(i => (items[i]._words || []).forEach(w => bad.add(w.toLowerCase())));
+    const bad = new Set();
+    if(words) words.forEach(w => bad.add(w.toLowerCase()));
+    else S.firstWrong.forEach(i => (items[i]._words || []).forEach(w => bad.add(w.toLowerCase())));
     const list = V.cards.filter(c => bad.has(c.w.toLowerCase())).map(c => ({ en: c.w, zh: String(c.zh).trim(), pos: c.pos, ex: c.ex, exzh: c.exzh, img: c.img, audio: c.audio,
       src: '國中2000字｜' + String(CFG.title || '').replace(/^單字區\s*/, ''), url: new URL(CFG.back, location.href).pathname }));
     if(list.length) Cards.addWrong(list);
@@ -340,33 +357,84 @@
     scrollTo(0, root.offsetTop - 20);
   }
 
-  async function sync(mode, score, tot, det){
-    const el = document.getElementById('gqSync');
+  async function sync(mode, score, tot, det, week, elId){
+    const el = document.getElementById(elId || 'gqSync');
     const url = get('quizSyncUrl') || DEFAULT_SYNC_URL;
     const name = who();
     if(!name){ if(el) el.textContent = '☁️ 還沒登入，成績沒有回傳'; return; }
     if(el) el.textContent = '☁️ 同步中…';
     try{
       await fetch(url, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
-        body: JSON.stringify({ name: name, week: CFG.label, mode: mode, score: score, total: tot, percent: tot ? Math.round(score / tot * 100) : 0, details: det }) });
+        body: JSON.stringify({ name: name, week: week || CFG.label, mode: mode, score: score, total: tot, percent: tot ? Math.round(score / tot * 100) : 0, details: det }) });
       if(el) el.textContent = '☁️ 成績已送出到試算表';
     }catch(e){ if(el) el.textContent = '☁️ 同步失敗，請檢查網路連線'; }
   }
 
   // ---- 訂正完成前不能離開 ----
-  const mustStay = () => !!S && (S.phase === 'graded' || S.phase === 'fixing') && S.ok.some(x => x === false);
+  const quizStay = () => !!S && (S.phase === 'graded' || S.phase === 'fixing') && S.ok.some(x => x === false);
+  const matchStay = () => !!M && M.mustStay();
+  const mustStay = () => quizStay() || matchStay();
   const isTester = () => /^(TEST|PARENT)$/i.test(who());
   window.addEventListener('beforeunload', e => { if(mustStay()){ e.preventDefault(); e.returnValue = ''; } });
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
     if(!a || !mustStay()) return;
     e.preventDefault();
-    alert('錯題還沒訂正完，不能離開這一頁喔！請先按「✏️ 訂正錯誤」把錯題改對。');
+    alert(quizStay() ? '錯題還沒訂正完，不能離開這一頁喔！請先按「✏️ 訂正錯誤」把錯題改對。'
+      : '「🧩 單字配對」還沒完成，不能離開這一頁喔！把每一盤都配對正確（錯的要訂正），再按「📤 送出成績」。');
   }, true);
 
+  // ---- 單字配對（vocab/match.js）----
+  //   點數 label「<測驗 label>・單字配對」：送出成績時記第一次的分數，有訂正再補送 1 點；試算表記一筆；單字進度、錯題字卡照常記。
+  function setupMatch(){
+    if(!window.VMatch || !allCards.length) return;
+    const list = V ? allCards.filter(c => !V.mastered.has(c.w)) : allCards;   // 登入後只配還沒答對的字（和單元測驗一樣）
+    if(!list.length) return;
+    const page = location.pathname, label = CFG.label + '・單字配對';
+    M = VMatch.create({
+      words: list.map(c => ({ en: c.w, zh: c.zh })), per: 8,
+      draftKey: 'gqMatch:' + page + ':' + (who() || '-'), tester: isTester,
+      doneHtml: () => '<a class="btn" href="' + (CFG.back || 'index.html') + '">← 回單字卡</a> <a class="btn" href="../index.html">單字區目錄</a>',
+      onRestart: () => location.reload(),
+      onSubmit: res => {
+        const name = who();
+        if(V){ markWords(new Set(res.ok.map(w => w.en)), new Set(res.wrong.map(w => w.en))); addWrongCards(res.wrong.map(w => w.en)); }
+        let wl = ''; for(const w of res.wrong){ const x = w.en + ' ' + String(w.zh).split(/[；;，,]/)[0]; const t = wl ? wl + '｜' + x : x; if(t.length > 300){ wl += '｜…'; break; } wl = t; }
+        if(!name) return '☁️ 還沒登入，成績沒有回傳、沒有記點。';
+        if(window.Points){
+          Points.earn({ name: name, label: label, mode: '單字配對', correct: res.right, total: res.total, wrong: wl });
+          if(res.wrong.length) setTimeout(() => Points.earn({ name: name, label: label, mode: '訂正完成', correct: 1, total: 1, kind: 'fix-bonus' }), 2500);
+        }
+        const det = res.ok.concat(res.wrong).map(w => ({ q: w.zh, picked: res.wrong.includes(w) ? '（第一次配錯）' : w.en, correct: w.en, isCorrect: !res.wrong.includes(w) }));
+        setTimeout(() => sync('單字配對', res.right, res.total, det, label, 'gmSync'), 50);   // 等畫面出現 #gmSync
+        if(res.wrong.length) setTimeout(() => sync('單字配對【全部訂正完成】補送 1 點', res.wrong.length, res.wrong.length, [], label, 'gmSync'), 1500);
+        return '<span id="gmSync">☁️ 同步中…</span>' + (res.wrong.length ? '　錯誤全部訂正完畢，補送 1 點。' : '');
+      }
+    });
+    // 分頁：📝 單元測驗｜🧩 單字配對（記在這個分頁 sessionStorage）
+    const st = document.createElement('style');
+    st.textContent = '.gq-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.gq-tab{border:2px solid #d8cba8;background:#fffdf6;color:#1b3a2f;border-radius:999px;padding:8px 18px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.gq-tab.on{background:#1b3a2f;border-color:#1b3a2f;color:#fff}.gq-tab small{font-weight:400;opacity:.75;margin-left:4px}';
+    document.head.appendChild(st);
+    const tabs = document.createElement('div'); tabs.className = 'gq-tabs';
+    const box = document.createElement('div'); box.id = 'gmatch';
+    root.parentNode.insertBefore(tabs, root); root.parentNode.insertBefore(box, root.nextSibling);
+    M.mount(box);
+    const tk = 'gqTab:' + page;
+    let cur = sessionStorage.getItem(tk) || (M.started() && !M.sent() ? 'match' : 'quiz');
+    const show = t => {
+      cur = t; try{ sessionStorage.setItem(tk, t); }catch(e){}
+      tabs.innerHTML = '<button type="button" class="gq-tab' + (t === 'quiz' ? ' on' : '') + '" data-gt="quiz">📝 單元測驗</button>' +
+        '<button type="button" class="gq-tab' + (t === 'match' ? ' on' : '') + '" data-gt="match">🧩 單字配對<small>' + M.count() + ' 個字</small></button>';
+      root.hidden = t !== 'quiz'; box.hidden = t !== 'match';
+    };
+    tabs.addEventListener('click', e => { const b = e.target.closest('[data-gt]'); if(b) show(b.dataset.gt); });
+    show(cur);
+  }
+
   async function init(){
-    if(VOCAB){ root.innerHTML = '<p class="gq-note">載入中…</p>'; await prepVocab(); }
+    if(VOCAB){ root.innerHTML = '<p class="gq-note">載入中…</p>'; await prepVocab(); await matchReady; }
     if(V && V.mastered.size >= V.cards.length){ allDoneScreen(); return; }
+    if(VOCAB) setupMatch();
     flatten();
     S = freshState();
     loadDraft();

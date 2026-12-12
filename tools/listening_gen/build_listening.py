@@ -20,7 +20,7 @@ CACHE = os.path.join(os.environ.get('LOCALAPPDATA', HERE), 'listening_tts')
 sys.path.insert(0, HERE)
 E = html.escape
 V = '20261206a'          # lt.js／listening.css 的快取版本（改了要一起改）
-GQ = '20261125a'         # gquiz.js 的快取版本
+GQ = '20261212a'         # gquiz.js 的快取版本
 SR = 24000
 LEVELS = {
     'b': {'name': '初級', 'en': 'BASIC', 'who': '國小高年級～國中', 'speed': 0.85, 'plays': 2,

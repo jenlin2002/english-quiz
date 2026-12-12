@@ -122,7 +122,7 @@ window.GQUIZ = %(gq)s;
 </script>
 <script src="lt.js?v=20261206a"></script>
 <script src="vt.js?v=20261128d"></script>
-<script src="../grammar2/gquiz.js?v=20261206a"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
 <script src="../points.js"></script>
 </body>
 </html>
