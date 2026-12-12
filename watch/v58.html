@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜去棒球場看大聯盟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V58</div>
+  <h1>去棒球場看大聯盟</h1>
+  <div class="subtitle">A Day at the Ballpark・休閒・生活對話・初階（國中）・約 8 分 02 秒・20 段字幕・10 個單字・6 個片語・14 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>Hannah 到紐約大都會隊的主場 Citi Field 看棒球：先問帶位員可不可以拍照，再到球隊商店試戴球帽、請店員幫忙刷卡，最後點漢堡和薯條。說話很慢，學會 Is it okay if I ...?、Could you help me ...?、Could I get ..., please?。影片從 3:31 開始。</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v58", "title": "去棒球場看大聯盟", "yt": "WCXH-VY7XIo", "channel": "Easy English With Emma", "ytTitle": "Is It Okay If I Take a Photo? Baseball English at Citi Field in Queens", "lines": [[214.6, 219.3, "Welcome to Citi Field, young lady. You're early. That's very smart.", "歡迎來到 Citi Field，小姐。你來得真早，很聰明。"], [219.3, 222.8, "The line for hot dogs is long by the third inning.", "到第三局，買熱狗的隊伍就會排很長。"], [222.8, 230.1, "Thank you. This hall is beautiful. Is it okay if I take a photo here?", "謝謝。這個大廳好漂亮，我可以在這裡拍照嗎？"], [230.1, 238.2, "Of course. Everyone does. That's number 42, Jackie Robinson's number.", "當然，大家都會拍。那是 42 號，傑基．羅賓森的背號。"], [238.2, 244.3, "Best spot is right by the big 42. Don't worry about the crowd.", "最好的位置就在大大的 42 旁邊。別擔心人多。"], [244.3, 250.0, "Baseball fans are very patient. Except with the other team.", "棒球迷都很有耐心——除了對另一隊以外。"], [250.0, 255.5, "Perfect. Is it okay if I take one more with the sign?", "太好了。我可以再跟招牌拍一張嗎？"], [255.5, 260.1, "Take 10. I won't tell anybody. Enjoy the game.", "拍 10 張都行，我不會跟別人說。祝你看球愉快。"], [332.9, 338.0, "Hi. I was wondering if I could try this cap on.", "嗨，不知道我可不可以試戴這頂帽子。"], [338.0, 346.6, "Here. Looks good. I think so too. I'll take it, please.", "給你。很好看。我也這麼覺得，我要買這頂。"], [346.6, 352.3, "Tap here. Hmm. Nothing is happening.", "在這裡感應。嗯……沒反應。"], [352.3, 355.2, "Could you help me with this card reader?", "可以幫我弄一下這台刷卡機嗎？"], [355.2, 362.7, "Again. Oh. It worked. Thank you so much.", "再一次。喔，成功了，非常謝謝你。"], [433.5, 439.5, "Next in line. Hi there. What can I get you?", "下一位。嗨，要點什麼？"], [439.5, 444.5, "Hi. Could I get a burger and fries, please?", "嗨，可以給我一個漢堡和薯條嗎？"], [444.5, 452.2, "You got it. Anything else? Would it be possible to get it without onions?", "沒問題。還要別的嗎？可以不要加洋蔥嗎？"], [452.2, 463.0, "No problem at all. No onions. Easy. Name for the order? Hannah, please.", "完全沒問題，不加洋蔥，簡單。點餐的名字是？Hannah。"], [465.2, 473.0, "One burger, no onions. Give it a few minutes. It will buzz when it's ready.", "一個漢堡不加洋蔥。等幾分鐘，好了它會震動。"], [473.0, 479.0, "Thank you, Marco. This is a nice place to eat before the game.", "謝謝你，Marco。這裡很適合在比賽前吃東西。"], [479.0, 482, "Enjoy it, Hannah. And enjoy the game.", "好好享用吧，Hannah，也祝你看球愉快。"]], "words": [{"w": "early", "pos": "adj.", "zh": "早的", "forms": ["early"], "ex": "I get up early every day.", "exzh": "我每天都很早起。"}, {"w": "beautiful", "pos": "adj.", "zh": "美麗的", "forms": ["beautiful"], "ex": "What a beautiful day!", "exzh": "多美好的一天！"}, {"w": "photo", "pos": "n.", "zh": "照片", "forms": ["photo"], "ex": "Can I take a photo of you?", "exzh": "我可以幫你拍張照嗎？"}, {"w": "crowd", "pos": "n.", "zh": "人群", "forms": ["crowd"], "ex": "There was a big crowd at the concert.", "exzh": "演唱會有一大群人。"}, {"w": "fan", "pos": "n.", "zh": "（球）迷", "forms": ["fans"], "ex": "He is a big baseball fan.", "exzh": "他是超級棒球迷。"}, {"w": "patient", "pos": "adj.", "zh": "有耐心的", "forms": ["patient"], "ex": "Our teacher is very patient.", "exzh": "我們老師很有耐心。"}, {"w": "team", "pos": "n.", "zh": "隊伍", "forms": ["team"], "ex": "Which team do you like?", "exzh": "你喜歡哪一隊？"}, {"w": "game", "pos": "n.", "zh": "比賽", "forms": ["game"], "ex": "We won the game!", "exzh": "我們贏了比賽！"}, {"w": "cap", "pos": "n.", "zh": "（棒球）帽", "forms": ["cap"], "ex": "He always wears a red cap.", "exzh": "他總是戴一頂紅色棒球帽。"}, {"w": "onion", "pos": "n.", "zh": "洋蔥", "forms": ["onions"], "ex": "I cry when I cut onions.", "exzh": "我切洋蔥會流眼淚。"}], "phrases": [{"p": "Is it okay if I ...?", "zh": "我可以……嗎？", "form": "Is it okay if I take a photo here?", "i": 2, "note": "做事前先禮貌地問別人可不可以。", "ex": [["Is it okay if I open the window?", "我可以開窗嗎？"]]}, {"p": "try ... on", "zh": "試穿；試戴", "form": "try this cap on", "i": 8, "note": "帽子、衣服、鞋子都可以用。", "ex": [["Can I try these shoes on?", "我可以試穿這雙鞋嗎？"]]}, {"p": "Could you help me with ...?", "zh": "可以幫我弄……嗎？", "form": "Could you help me with this card reader?", "i": 11, "note": "請別人幫忙的禮貌說法。", "ex": [["Could you help me with my homework?", "可以幫我看一下功課嗎？"]]}, {"p": "Could I get ..., please?", "zh": "可以給我……嗎？", "form": "Could I get a burger and fries, please?", "i": 14, "note": "點餐的禮貌說法。", "ex": [["Could I get a glass of water, please?", "可以給我一杯水嗎？"]]}, {"p": "You got it.", "zh": "沒問題；好的。", "form": "You got it.", "i": 15, "note": "口語，答應別人的要求。", "ex": [["Two hot dogs, please. — You got it!", "兩份熱狗，謝謝。——沒問題！"]]}, {"p": "No problem at all.", "zh": "完全沒問題。", "form": "No problem at all.", "i": 16, "note": "比 No problem 更強調。", "ex": [["Sorry to bother you. — No problem at all.", "不好意思打擾你。——完全沒問題。"]]}]};
+window.GQUIZ = {
+ "label": "Watch V58",
+ "title": "看影片學英文 去棒球場看大聯盟",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does Hannah ask Walt first?</div><div class=\"wv-qzh\">Hannah 先問 Walt 什麼？</div>",
+     "opts": [
+      "If she can take a photo",
+      "Where the restroom is",
+      "What time the game starts",
+      "Where her seat is"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 3:42</button><div class=\"wv-exp-en\">Thank you. This hall is beautiful. Is it okay if I take a photo here?</div><div class=\"wv-exp-zh\">謝謝。這個大廳好漂亮，我可以在這裡拍照嗎？</div><div class=\"wv-tip\">💡 Is it okay if I <b>take a photo</b> here?</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Whose number is 42?</div><div class=\"wv-qzh\">42 號是誰的背號？</div>",
+     "opts": [
+      "Walt&#x27;s",
+      "Jackie Robinson&#x27;s",
+      "Hannah&#x27;s",
+      "Marco&#x27;s"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 3:50</button><div class=\"wv-exp-en\">Of course. Everyone does. That&#x27;s number 42, Jackie Robinson&#x27;s number.</div><div class=\"wv-exp-zh\">當然，大家都會拍。那是 42 號，傑基．羅賓森的背號。</div><div class=\"wv-tip\">💡 That's number 42, <b>Jackie Robinson's</b> number.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does Hannah try on at the team store?</div><div class=\"wv-qzh\">Hannah 在球隊商店試戴什麼？</div>",
+     "opts": [
+      "A cap",
+      "A jersey",
+      "Shoes",
+      "Gloves"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 5:32</button><div class=\"wv-exp-en\">Hi. I was wondering if I could try this cap on.</div><div class=\"wv-exp-zh\">嗨，不知道我可不可以試戴這頂帽子。</div><div class=\"wv-tip\">💡 I was wondering if I could try this <b>cap</b> on.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What problem does Hannah have at the store?</div><div class=\"wv-qzh\">Hannah 在商店遇到什麼問題？</div>",
+     "opts": [
+      "The card reader does not work at first.",
+      "The cap is too big.",
+      "She has no money.",
+      "The store is closed."
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"11\">🎬 回到影片 5:52</button><div class=\"wv-exp-en\">Could you help me with this card reader?</div><div class=\"wv-exp-zh\">可以幫我弄一下這台刷卡機嗎？</div><div class=\"wv-tip\">💡 Nothing is happening. Could you help me with this <b>card reader</b>?</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does Hannah NOT want on her burger?</div><div class=\"wv-qzh\">Hannah 的漢堡不要加什麼？</div>",
+     "opts": [
+      "Cheese",
+      "Onions",
+      "Tomatoes",
+      "Ketchup"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"15\">🎬 回到影片 7:24</button><div class=\"wv-exp-en\">You got it. Anything else? Would it be possible to get it without onions?</div><div class=\"wv-exp-zh\">沒問題。還要別的嗎？可以不要加洋蔥嗎？</div><div class=\"wv-tip\">💡 Would it be possible to get it without <b>onions</b>?</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字意思（4 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">The line for hot dogs is long by the third <b>inning</b>.</div>",
+     "opts": [
+      "（棒球的）局",
+      "入口",
+      "排隊",
+      "座位"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"1\">🎬 回到影片 3:39</button><div class=\"wv-exp-en\">The line for hot dogs is long by the third inning.</div><div class=\"wv-exp-zh\">到第三局，買熱狗的隊伍就會排很長。</div><div class=\"wv-tip\">💡 inning＝棒球的一局。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Don't worry about the <b>crowd</b>.</div>",
+     "opts": [
+      "人群",
+      "天氣",
+      "價錢",
+      "噪音"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"4\">🎬 回到影片 3:58</button><div class=\"wv-exp-en\">Best spot is right by the big 42. Don&#x27;t worry about the crowd.</div><div class=\"wv-exp-zh\">最好的位置就在大大的 42 旁邊。別擔心人多。</div><div class=\"wv-tip\">💡 crowd＝人群。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Baseball fans are very <b>patient</b>.</div>",
+     "opts": [
+      "有耐心的",
+      "吵鬧的",
+      "生氣的",
+      "年輕的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 4:04</button><div class=\"wv-exp-en\">Baseball fans are very patient. Except with the other team.</div><div class=\"wv-exp-zh\">棒球迷都很有耐心——除了對另一隊以外。</div><div class=\"wv-tip\">💡 patient 當形容詞＝有耐心的；當名詞＝病人。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">It will <b>buzz</b> when it's ready.</div>",
+     "opts": [
+      "震動；嗡嗡響",
+      "變冷",
+      "打開",
+      "掉下來"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"17\">🎬 回到影片 7:45</button><div class=\"wv-exp-en\">One burger, no onions. Give it a few minutes. It will buzz when it&#x27;s ready.</div><div class=\"wv-exp-zh\">一個漢堡不加洋蔥。等幾分鐘，好了它會震動。</div><div class=\"wv-tip\">💡 buzz＝發出嗡嗡聲、震動（取餐呼叫器）。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "You&#x27;re {0}. That&#x27;s very smart.（早的）",
+     "blanks": [
+      [
+       "early"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"0\">🎬 回到影片 3:34</button><div class=\"wv-exp-en\">Welcome to Citi Field, young lady. You&#x27;re early. That&#x27;s very smart.</div><div class=\"wv-exp-zh\">歡迎來到 Citi Field，小姐。你來得真早，很聰明。</div><div class=\"wv-tip\">💡 early＝早的。</div></div>"
+    },
+    {
+     "q": "This hall is {0}.（美麗的）",
+     "blanks": [
+      [
+       "beautiful"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 3:42</button><div class=\"wv-exp-en\">Thank you. This hall is beautiful. Is it okay if I take a photo here?</div><div class=\"wv-exp-zh\">謝謝。這個大廳好漂亮，我可以在這裡拍照嗎？</div><div class=\"wv-tip\">💡 beautiful＝美麗的。</div></div>"
+    },
+    {
+     "q": "Baseball {0} are very patient.（球迷，複數）",
+     "blanks": [
+      [
+       "fans"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 4:04</button><div class=\"wv-exp-en\">Baseball fans are very patient. Except with the other team.</div><div class=\"wv-exp-zh\">棒球迷都很有耐心——除了對另一隊以外。</div><div class=\"wv-tip\">💡 fan＝迷；也有「電風扇」的意思。</div></div>"
+    },
+    {
+     "q": "Except with the other {0}.（隊伍）",
+     "blanks": [
+      [
+       "team"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 4:04</button><div class=\"wv-exp-en\">Baseball fans are very patient. Except with the other team.</div><div class=\"wv-exp-zh\">棒球迷都很有耐心——除了對另一隊以外。</div><div class=\"wv-tip\">💡 team＝隊伍。</div></div>"
+    },
+    {
+     "q": "Could I get a burger and {0}, please?（薯條）",
+     "blanks": [
+      [
+       "fries"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"14\">🎬 回到影片 7:19</button><div class=\"wv-exp-en\">Hi. Could I get a burger and fries, please?</div><div class=\"wv-exp-zh\">嗨，可以給我一個漢堡和薯條嗎？</div><div class=\"wv-tip\">💡 fries＝薯條（French fries）。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜在機場櫃台辦登機</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V60</div>
+  <h1>在機場櫃台辦登機</h1>
+  <div class="subtitle">Checking In at the Airport・行・生活對話・初階（國中）・約 3 分 12 秒・22 段字幕・10 個單字・6 個片語・14 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>Smith 先生要飛去東京過聖誕節：給護照、托運行李（太重了要拿東西出來）、筆電放隨身行李、選靠窗座位、拿登機證、問登機門怎麼走。學會機場櫃台最常聽到的句子。</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v60", "title": "在機場櫃台辦登機", "yt": "8xUmuWTmyNQ", "channel": "English Together", "ytTitle": "At the Airport: Check-in English Conversation", "lines": [[9.1, 14.9, "Good morning, sir. Can I see your passport, please?", "先生早安，可以看一下您的護照嗎？"], [15.2, 24.4, "Yes, here it is. Thank you, Mr. Smith. Thanks for flying with us.", "好，在這裡。謝謝您，Smith 先生，感謝您搭乘我們的班機。"], [24.4, 34.3, "Is this your first time going to Tokyo? Yes, it is. I'm going for Christmas.", "這是您第一次去東京嗎？對，我去過聖誕節。"], [34.4, 43.3, "That's exciting! How long will you stay in Tokyo? I'll be there for a week.", "真令人興奮！您要在東京待多久？我會待一個星期。"], [44.3, 52.7, "Great. How many suitcases are you checking in? Just one suitcase.", "好的。您要托運幾件行李箱？只有一件。"], [53.0, 60.9, "Perfect. If you could place it on the scale for me, that would be great. Sure.", "好的。麻煩把它放到磅秤上。好。"], [63.2, 73.2, "Hmm... it seems that your bag is a bit too heavy. It is over our weight requirement.", "嗯……您的行李好像有點太重了，超過我們的重量規定。"], [73.3, 76.9, "Oh no, what should I do?", "糟糕，那我該怎麼辦？"], [77.0, 83.5, "Would you like to take something out of your suitcase and put in your carry-on bag?", "要不要從行李箱拿一些東西出來，放進隨身行李？"], [83.5, 89.9, "Yes! I'll take this big book out of the bag. Great.", "好！我把這本大書拿出來。很好。"], [93.4, 103.3, "Do you have any electronics in your carry-on bag? I have a laptop in my carry-on. Is that okay?", "您的隨身行李裡有電子產品嗎？我隨身行李裡有一台筆電，可以嗎？"], [103.3, 111.8, "Yes, that's fine. Just make sure you can easily take it out during the security check.", "可以，沒問題。只要確定安檢時能很快拿出來就好。"], [111.8, 118.9, "I'll put it in a separate pocket for easy access. Good idea.", "我會把它放在另一個口袋，方便拿。好主意。"], [118.9, 126.7, "According to the information, you have booked a window seat. Is it still okay for you?", "根據資料，您訂的是靠窗座位，這樣還可以嗎？"], [126.7, 132.9, "Yes, I would like a window seat. I want to see the view.", "可以，我想要靠窗，我想看風景。"], [134.9, 142.2, "Great choice. Okay, let me print your boarding pass. Thank you.", "好選擇。我幫您印登機證。謝謝。"], [142.3, 152.1, "Here is your seat number and the departure gate. Thank you. When does boarding start?", "這是您的座位號碼和登機門。謝謝。幾點開始登機？"], [152.2, 160.2, "Boarding starts at 7. It's recommended to be at the gate 1 hour before departure.", "7 點開始登機，建議起飛前一小時到登機門。"], [160.2, 166.6, "And how do I get to the gate? You will turn right at the coffee shop.", "那登機門要怎麼走？在咖啡店右轉。"], [166.6, 176.2, "Security will be directly in front of you. Once you are finished clearing security, follow the signs to Gate 32.", "安檢就在您正前方。過了安檢之後，跟著指標走到 32 號登機門。"], [176.2, 183.5, "Okay, thank you for your help. I'm really excited about my trip to Tokyo.", "好的，謝謝你的幫忙。我對東京之旅好興奮。"], [183.5, 192, "You're welcome, Mr. Smith. Enjoy your holiday in Tokyo. Have a safe and happy journey!", "不客氣，Smith 先生。祝您在東京假期愉快，一路平安！"]], "words": [{"w": "passport", "pos": "n.", "zh": "護照", "forms": ["passport"], "ex": "Don't forget your passport.", "exzh": "別忘了你的護照。"}, {"w": "suitcase", "pos": "n.", "zh": "行李箱", "forms": ["suitcase"], "ex": "My suitcase is very heavy.", "exzh": "我的行李箱很重。"}, {"w": "heavy", "pos": "adj.", "zh": "重的", "forms": ["heavy"], "ex": "This box is too heavy for me.", "exzh": "這個箱子對我來說太重了。"}, {"w": "weight", "pos": "n.", "zh": "重量", "forms": ["weight"], "ex": "What is the weight of this bag?", "exzh": "這個袋子多重？"}, {"w": "laptop", "pos": "n.", "zh": "筆記型電腦", "forms": ["laptop"], "ex": "I do my homework on my laptop.", "exzh": "我用筆電寫功課。"}, {"w": "security", "pos": "n.", "zh": "安全檢查", "forms": ["security"], "ex": "We waited in line at security.", "exzh": "我們在安檢處排隊。"}, {"w": "window", "pos": "n.", "zh": "窗戶", "forms": ["window"], "ex": "I like sitting by the window.", "exzh": "我喜歡坐窗邊。"}, {"w": "view", "pos": "n.", "zh": "風景；景色", "forms": ["view"], "ex": "The view from the top is amazing.", "exzh": "從頂端看出去的風景很棒。"}, {"w": "gate", "pos": "n.", "zh": "登機門；大門", "forms": ["gate"], "ex": "Our flight leaves from Gate 5.", "exzh": "我們的班機從 5 號登機門出發。"}, {"w": "holiday", "pos": "n.", "zh": "假期", "forms": ["holiday"], "ex": "We went to Japan for the holiday.", "exzh": "我們放假去了日本。"}], "phrases": [{"p": "Here it is.", "zh": "在這裡（給你）。", "form": "here it is", "i": 1, "note": "把東西拿給對方時說。", "ex": [["Can I see your ticket? — Here it is.", "可以看你的票嗎？——在這裡。"]]}, {"p": "check in", "zh": "辦理登機；托運；入住", "form": "checking in", "i": 4, "note": "機場托運行李、飯店入住都用 check in。", "ex": [["We need to check in two hours before the flight.", "我們要在起飛前兩小時辦登機。"]]}, {"p": "take ... out of ...", "zh": "把……從……拿出來", "form": "take this big book out of the bag", "i": 9, "note": "take A out of B。", "ex": [["Take your book out of your bag.", "把你的書從書包拿出來。"]]}, {"p": "boarding pass", "zh": "登機證", "form": "boarding pass", "i": 15, "note": "上飛機要給空服員看。", "ex": [["Please show me your boarding pass.", "請出示您的登機證。"]]}, {"p": "turn right／left", "zh": "右轉／左轉", "form": "turn right", "i": 18, "note": "問路、指路必備。", "ex": [["Turn left at the bank.", "在銀行左轉。"]]}, {"p": "Have a safe journey!", "zh": "一路平安！", "form": "Have a safe and happy journey!", "i": 21, "note": "送別人出遠門時說，也可以說 Have a safe trip!", "ex": [["Bye, Grandma! Have a safe trip!", "奶奶再見！一路平安！"]]}]};
+window.GQUIZ = {
+ "label": "Watch V60",
+ "title": "看影片學英文 在機場櫃台辦登機",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Why is Mr. Smith going to Tokyo?</div><div class=\"wv-qzh\">Smith 先生為什麼要去東京？</div>",
+     "opts": [
+      "For work",
+      "For Christmas",
+      "To study",
+      "To see a doctor"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 0:24</button><div class=\"wv-exp-en\">Is this your first time going to Tokyo? Yes, it is. I&#x27;m going for Christmas.</div><div class=\"wv-exp-zh\">這是您第一次去東京嗎？對，我去過聖誕節。</div><div class=\"wv-tip\">💡 I'm going for <b>Christmas</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">How long will he stay in Tokyo?</div><div class=\"wv-qzh\">他會在東京待多久？</div>",
+     "opts": [
+      "One day",
+      "Three days",
+      "One week",
+      "One month"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 0:34</button><div class=\"wv-exp-en\">That&#x27;s exciting! How long will you stay in Tokyo? I&#x27;ll be there for a week.</div><div class=\"wv-exp-zh\">真令人興奮！您要在東京待多久？我會待一個星期。</div><div class=\"wv-tip\">💡 I'll be there for <b>a week</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What is the problem with his suitcase?</div><div class=\"wv-qzh\">他的行李箱有什麼問題？</div>",
+     "opts": [
+      "It is too heavy.",
+      "It is broken.",
+      "It is too small.",
+      "It is lost."
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"6\">🎬 回到影片 1:03</button><div class=\"wv-exp-en\">Hmm... it seems that your bag is a bit too heavy. It is over our weight requirement.</div><div class=\"wv-exp-zh\">嗯……您的行李好像有點太重了，超過我們的重量規定。</div><div class=\"wv-tip\">💡 your bag is a bit <b>too heavy</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does he take out of the suitcase?</div><div class=\"wv-qzh\">他從行李箱拿出什麼？</div>",
+     "opts": [
+      "A laptop",
+      "A big book",
+      "Some clothes",
+      "A camera"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 1:23</button><div class=\"wv-exp-en\">Yes! I&#x27;ll take this big book out of the bag. Great.</div><div class=\"wv-exp-zh\">好！我把這本大書拿出來。很好。</div><div class=\"wv-tip\">💡 I'll take this <b>big book</b> out of the bag.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What time does boarding start?</div><div class=\"wv-qzh\">幾點開始登機？</div>",
+     "opts": [
+      "At 6",
+      "At 7",
+      "At 8",
+      "At 9"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"17\">🎬 回到影片 2:32</button><div class=\"wv-exp-en\">Boarding starts at 7. It&#x27;s recommended to be at the gate 1 hour before departure.</div><div class=\"wv-exp-zh\">7 點開始登機，建議起飛前一小時到登機門。</div><div class=\"wv-tip\">💡 Boarding starts <b>at 7</b>.</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字意思（4 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Can I see your <b>passport</b>, please?</div>",
+     "opts": [
+      "護照",
+      "機票",
+      "錢包",
+      "手機"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"0\">🎬 回到影片 0:09</button><div class=\"wv-exp-en\">Good morning, sir. Can I see your passport, please?</div><div class=\"wv-exp-zh\">先生早安，可以看一下您的護照嗎？</div><div class=\"wv-tip\">💡 passport＝護照。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">place it on the <b>scale</b> for me</div>",
+     "opts": [
+      "磅秤",
+      "桌子",
+      "推車",
+      "地板"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 0:53</button><div class=\"wv-exp-en\">Perfect. If you could place it on the scale for me, that would be great. Sure.</div><div class=\"wv-exp-zh\">好的。麻煩把它放到磅秤上。好。</div><div class=\"wv-tip\">💡 scale＝秤。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">your <b>carry-on</b> bag</div>",
+     "opts": [
+      "隨身攜帶的",
+      "托運的",
+      "新的",
+      "空的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 1:17</button><div class=\"wv-exp-en\">Would you like to take something out of your suitcase and put in your carry-on bag?</div><div class=\"wv-exp-zh\">要不要從行李箱拿一些東西出來，放進隨身行李？</div><div class=\"wv-tip\">💡 carry on＝帶上（飛機）。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">the <b>departure</b> gate</div>",
+     "opts": [
+      "出發；起飛",
+      "抵達",
+      "出口",
+      "入口"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"16\">🎬 回到影片 2:22</button><div class=\"wv-exp-en\">Here is your seat number and the departure gate. Thank you. When does boarding start?</div><div class=\"wv-exp-zh\">這是您的座位號碼和登機門。謝謝。幾點開始登機？</div><div class=\"wv-tip\">💡 depart（出發）→ departure（名詞）。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "How many {0} are you checking in?（行李箱，複數）",
+     "blanks": [
+      [
+       "suitcases"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"4\">🎬 回到影片 0:44</button><div class=\"wv-exp-en\">Great. How many suitcases are you checking in? Just one suitcase.</div><div class=\"wv-exp-zh\">好的。您要托運幾件行李箱？只有一件。</div><div class=\"wv-tip\">💡 suitcase＝行李箱。</div></div>"
+    },
+    {
+     "q": "It is over our {0} requirement.（重量）",
+     "blanks": [
+      [
+       "weight"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"6\">🎬 回到影片 1:03</button><div class=\"wv-exp-en\">Hmm... it seems that your bag is a bit too heavy. It is over our weight requirement.</div><div class=\"wv-exp-zh\">嗯……您的行李好像有點太重了，超過我們的重量規定。</div><div class=\"wv-tip\">💡 weight＝重量。</div></div>"
+    },
+    {
+     "q": "I have a {0} in my carry-on.（筆電）",
+     "blanks": [
+      [
+       "laptop"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"10\">🎬 回到影片 1:33</button><div class=\"wv-exp-en\">Do you have any electronics in your carry-on bag? I have a laptop in my carry-on. Is that okay?</div><div class=\"wv-exp-zh\">您的隨身行李裡有電子產品嗎？我隨身行李裡有一台筆電，可以嗎？</div><div class=\"wv-tip\">💡 laptop＝筆記型電腦。</div></div>"
+    },
+    {
+     "q": "I want to see the {0}.（風景）",
+     "blanks": [
+      [
+       "view"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"14\">🎬 回到影片 2:06</button><div class=\"wv-exp-en\">Yes, I would like a window seat. I want to see the view.</div><div class=\"wv-exp-zh\">可以，我想要靠窗，我想看風景。</div><div class=\"wv-tip\">💡 view＝風景。</div></div>"
+    },
+    {
+     "q": "Enjoy your {0} in Tokyo.（假期）",
+     "blanks": [
+      [
+       "holiday"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"21\">🎬 回到影片 3:03</button><div class=\"wv-exp-en\">You&#x27;re welcome, Mr. Smith. Enjoy your holiday in Tokyo. Have a safe and happy journey!</div><div class=\"wv-exp-zh\">不客氣，Smith 先生。祝您在東京假期愉快，一路平安！</div><div class=\"wv-tip\">💡 holiday＝假期。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>

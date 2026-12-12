@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜在星巴克點咖啡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V53</div>
+  <h1>在星巴克點咖啡</h1>
+  <div class="subtitle">Ordering Coffee at Starbucks・食・生活對話・初階（國中）・約 2 分 29 秒・16 段字幕・10 個單字・5 個片語・14 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>John 第一次在星巴克點咖啡：咖啡種類（latte、Americano、cappuccino…）、杯子大小 Tall／Grande／Venti、熱的還是冰的、加一份濃縮和焦糖。學會店員會問的每一個問題。</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v53", "title": "在星巴克點咖啡", "yt": "Zb0NqOq0tOU", "channel": "English Together", "ytTitle": "Starbucks English Conversation: Ordering Coffee In English At Starbucks", "lines": [[21.6, 30.5, "Hi there! Hi! Welcome to Starbucks. What can I get for you today?", "嗨！嗨！歡迎光臨星巴克，今天想點什麼？"], [32.9, 37.0, "I'd like to have a coffee, please.", "我想要一杯咖啡。"], [37.0, 41.0, "Sure! We have different types of coffee.", "好的！我們有很多種咖啡。"], [43.4, 60.1, "At our shop, some of our most popular coffee drinks include latte, Americano, Espresso, Mocha, and Cappuccino. Which one would you like?", "我們店裡最受歡迎的咖啡有拿鐵、美式、濃縮、摩卡和卡布奇諾。您想要哪一種？"], [62.4, 65.9, "I'll have a cappuccino, please.", "我要一杯卡布奇諾。"], [65.9, 81.4, "Great choice! What size would you like? We have Short, Tall, Grande, and Venti.", "好選擇！要什麼尺寸？我們有小杯、中杯、大杯和特大杯。"], [81.4, 84.9, "I'll go for a Grande, please.", "我要大杯。"], [93.4, 97.2, "Would you like your cappuccino hot or iced?", "卡布奇諾要熱的還是冰的？"], [97.2, 100.0, "I'd like it hot, please.", "熱的，謝謝。"], [103.8, 110.4, "Would you like any extra shots of espresso, or any flavorings like caramel or hazelnut?", "要不要多加一份濃縮咖啡，或加焦糖、榛果之類的口味？"], [111.6, 116.1, "Can I have an extra shot of espresso and caramel flavor, please?", "可以多加一份濃縮和焦糖口味嗎？"], [120.0, 126.6, "Alright, so that's a Grande hot cappuccino with an extra shot of espresso and caramel flavor.", "好的，所以是一杯大杯熱卡布奇諾，多加一份濃縮和焦糖。"], [126.6, 133.5, "Anything else for you today? No, that's all. Thank you!", "今天還需要別的嗎？不用，就這樣，謝謝！"], [134.7, 140.8, "Your total is $5.50. Can I have your name, please?", "總共 5.50 元。可以告訴我您的名字嗎？"], [141.8, 144.3, "Sure, my name is John.", "好的，我叫 John。"], [145.2, 149.8, "Thank you, John! Your drink will be ready shortly.", "謝謝你，John！您的飲料馬上就好。"]], "words": [{"w": "coffee", "pos": "n.", "zh": "咖啡", "forms": ["coffee"], "ex": "My dad drinks coffee every morning.", "exzh": "我爸每天早上喝咖啡。"}, {"w": "different", "pos": "adj.", "zh": "不同的", "forms": ["different"], "ex": "We have different ideas.", "exzh": "我們的想法不一樣。"}, {"w": "type", "pos": "n.", "zh": "種類", "forms": ["types"], "ex": "What type of books do you read?", "exzh": "你讀哪一類的書？"}, {"w": "popular", "pos": "adj.", "zh": "受歡迎的", "forms": ["popular"], "ex": "This game is popular with kids.", "exzh": "這個遊戲很受小孩歡迎。"}, {"w": "hot", "pos": "adj.", "zh": "熱的", "forms": ["hot"], "ex": "Be careful. The soup is hot.", "exzh": "小心，湯很燙。"}, {"w": "iced", "pos": "adj.", "zh": "加冰的", "forms": ["iced"], "ex": "I want an iced tea.", "exzh": "我要一杯冰紅茶。"}, {"w": "extra", "pos": "adj.", "zh": "額外的", "forms": ["extra"], "ex": "Can I have extra cheese?", "exzh": "可以多加起司嗎？"}, {"w": "flavor", "pos": "n.", "zh": "口味", "forms": ["flavor"], "ex": "What flavor do you like?", "exzh": "你喜歡什麼口味？"}, {"w": "name", "pos": "n.", "zh": "名字", "forms": ["name"], "ex": "What is your name?", "exzh": "你叫什麼名字？"}, {"w": "shortly", "pos": "adv.", "zh": "很快地；不久", "forms": ["shortly"], "ex": "The movie will start shortly.", "exzh": "電影很快就要開始了。"}], "phrases": [{"p": "What can I get for you?", "zh": "您想點什麼？", "form": "What can I get for you today?", "i": 0, "note": "店員招呼客人的說法。", "ex": [["Hi! What can I get for you?", "嗨！您想點什麼？"]]}, {"p": "I'll have ...", "zh": "我要……", "form": "I'll have a cappuccino", "i": 4, "note": "點餐時最常用的說法。", "ex": [["I'll have a hot chocolate, please.", "我要一杯熱可可。"]]}, {"p": "go for ...", "zh": "選擇……", "form": "I'll go for a Grande", "i": 6, "note": "口語：決定要哪一個。", "ex": [["I'll go for the blue one.", "我選藍色那個。"]]}, {"p": "hot or iced", "zh": "熱的還是冰的", "form": "hot or iced", "i": 7, "note": "點飲料時店員常問。", "ex": [["Do you want your tea hot or iced?", "你的茶要熱的還是冰的？"]]}, {"p": "That's all.", "zh": "就這樣。", "form": "that's all", "i": 12, "note": "點完餐了，不需要別的。", "ex": [["Anything else? — No, that's all.", "還要別的嗎？——不用，就這樣。"]]}]};
+window.GQUIZ = {
+ "label": "Watch V53",
+ "title": "看影片學英文 在星巴克點咖啡",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What kind of coffee does John order?</div><div class=\"wv-qzh\">John 點了哪一種咖啡？</div>",
+     "opts": [
+      "A latte",
+      "An Americano",
+      "A cappuccino",
+      "A mocha"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"4\">🎬 回到影片 1:02</button><div class=\"wv-exp-en\">I&#x27;ll have a cappuccino, please.</div><div class=\"wv-exp-zh\">我要一杯卡布奇諾。</div><div class=\"wv-tip\">💡 I'll have <b>a cappuccino</b>, please.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What size does John choose?</div><div class=\"wv-qzh\">John 選了什麼尺寸？</div>",
+     "opts": [
+      "Short",
+      "Tall",
+      "Grande",
+      "Venti"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"6\">🎬 回到影片 1:21</button><div class=\"wv-exp-en\">I&#x27;ll go for a Grande, please.</div><div class=\"wv-exp-zh\">我要大杯。</div><div class=\"wv-tip\">💡 I'll go for <b>a Grande</b>, please.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Does John want it hot or iced?</div><div class=\"wv-qzh\">John 要熱的還是冰的？</div>",
+     "opts": [
+      "Hot",
+      "Iced",
+      "Both",
+      "He doesn&#x27;t say."
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 1:37</button><div class=\"wv-exp-en\">I&#x27;d like it hot, please.</div><div class=\"wv-exp-zh\">熱的，謝謝。</div><div class=\"wv-tip\">💡 I'd like it <b>hot</b>, please.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does John add to his drink?</div><div class=\"wv-qzh\">John 在飲料裡加了什麼？</div>",
+     "opts": [
+      "An extra shot of espresso and caramel",
+      "Milk and sugar",
+      "Hazelnut only",
+      "Nothing"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"10\">🎬 回到影片 1:51</button><div class=\"wv-exp-en\">Can I have an extra shot of espresso and caramel flavor, please?</div><div class=\"wv-exp-zh\">可以多加一份濃縮和焦糖口味嗎？</div><div class=\"wv-tip\">💡 an <b>extra shot of espresso and caramel</b> flavor.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">How much is the total?</div><div class=\"wv-qzh\">總共多少錢？</div>",
+     "opts": [
+      "$1.50",
+      "$5.00",
+      "$5.50",
+      "$15.50"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"13\">🎬 回到影片 2:14</button><div class=\"wv-exp-en\">Your total is $5.50. Can I have your name, please?</div><div class=\"wv-exp-zh\">總共 5.50 元。可以告訴我您的名字嗎？</div><div class=\"wv-tip\">💡 Your total is <b>$5.50</b>.</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字意思（4 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">We have <b>different</b> types of coffee.</div>",
+     "opts": [
+      "不同的",
+      "昂貴的",
+      "新的",
+      "熱的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 0:37</button><div class=\"wv-exp-en\">Sure! We have different types of coffee.</div><div class=\"wv-exp-zh\">好的！我們有很多種咖啡。</div><div class=\"wv-tip\">💡 different＝不同的。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Would you like any <b>extra</b> shots of espresso?</div>",
+     "opts": [
+      "額外的",
+      "少一點的",
+      "冷的",
+      "小的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 1:43</button><div class=\"wv-exp-en\">Would you like any extra shots of espresso, or any flavorings like caramel or hazelnut?</div><div class=\"wv-exp-zh\">要不要多加一份濃縮咖啡，或加焦糖、榛果之類的口味？</div><div class=\"wv-tip\">💡 extra＝額外的。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">any <b>flavorings</b> like caramel or hazelnut</div>",
+     "opts": [
+      "調味（糖漿）",
+      "杯子",
+      "吸管",
+      "點心"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 1:43</button><div class=\"wv-exp-en\">Would you like any extra shots of espresso, or any flavorings like caramel or hazelnut?</div><div class=\"wv-exp-zh\">要不要多加一份濃縮咖啡，或加焦糖、榛果之類的口味？</div><div class=\"wv-tip\">💡 flavor（口味）→ flavoring（調味料）。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Your drink will be ready <b>shortly</b>.</div>",
+     "opts": [
+      "很快地",
+      "短短地",
+      "慢慢地",
+      "明天"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"15\">🎬 回到影片 2:25</button><div class=\"wv-exp-en\">Thank you, John! Your drink will be ready shortly.</div><div class=\"wv-exp-zh\">謝謝你，John！您的飲料馬上就好。</div><div class=\"wv-tip\">💡 shortly＝不久、很快。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "Welcome to Starbucks. What can I {0} for you today?（拿：為您準備）",
+     "blanks": [
+      [
+       "get"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"0\">🎬 回到影片 0:21</button><div class=\"wv-exp-en\">Hi there! Hi! Welcome to Starbucks. What can I get for you today?</div><div class=\"wv-exp-zh\">嗨！嗨！歡迎光臨星巴克，今天想點什麼？</div><div class=\"wv-tip\">💡 What can I get for you?＝您要點什麼？</div></div>"
+    },
+    {
+     "q": "We have different {0} of coffee.（種類，複數）",
+     "blanks": [
+      [
+       "types"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 0:37</button><div class=\"wv-exp-en\">Sure! We have different types of coffee.</div><div class=\"wv-exp-zh\">好的！我們有很多種咖啡。</div><div class=\"wv-tip\">💡 type＝種類。</div></div>"
+    },
+    {
+     "q": "Would you like your cappuccino hot or {0}?（加冰的）",
+     "blanks": [
+      [
+       "iced"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"7\">🎬 回到影片 1:33</button><div class=\"wv-exp-en\">Would you like your cappuccino hot or iced?</div><div class=\"wv-exp-zh\">卡布奇諾要熱的還是冰的？</div><div class=\"wv-tip\">💡 iced＝加冰的。</div></div>"
+    },
+    {
+     "q": "Can I have an extra shot of espresso and caramel {0}, please?（口味）",
+     "blanks": [
+      [
+       "flavor"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"10\">🎬 回到影片 1:51</button><div class=\"wv-exp-en\">Can I have an extra shot of espresso and caramel flavor, please?</div><div class=\"wv-exp-zh\">可以多加一份濃縮和焦糖口味嗎？</div><div class=\"wv-tip\">💡 flavor＝口味。</div></div>"
+    },
+    {
+     "q": "Can I have your {0}, please?（名字）",
+     "blanks": [
+      [
+       "name"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"13\">🎬 回到影片 2:14</button><div class=\"wv-exp-en\">Your total is $5.50. Can I have your name, please?</div><div class=\"wv-exp-zh\">總共 5.50 元。可以告訴我您的名字嗎？</div><div class=\"wv-tip\">💡 星巴克會把名字寫在杯子上。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>

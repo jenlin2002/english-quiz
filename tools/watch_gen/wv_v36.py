@@ -11,7 +11,7 @@ VIDEO = {
     'yt': '1Y8tzKa2g0M',
     'channel': 'Animal Around Us',
     'ytTitle': 'Mother seal saves her pup!',
-    'crop': [0.22, 0.755],
+    'crop': [0.25, 0.73],
     'about': '北極的海冰越來越晚結成，海豹媽媽沒有雪洞可以生寶寶；北極熊媽媽帶著小熊學打獵，也越來越難……'
              '影片用數字和比較說明氣候變化的影響，有 so ...、while ...、since ... 等表示因果、對比的連接詞。',
     'lines': timed('1Y8tzKa2g0M', [
