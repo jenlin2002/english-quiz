@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜在餐廳點餐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V02</div>
+  <h1>在餐廳點餐</h1>
+  <div class="subtitle">Ordering at a Restaurant・食・生活對話・初階（國中）・約 1 分 08 秒・23 段字幕・12 個單字・5 個片語・15 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>客人在餐廳點了牛排、配菜、沙拉、飲料和甜點。學會服務生常問的問題（Can I take your order?、How would you like your steak done?），還有點餐最常用的 I'd like ...、I'll have ...。</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v02", "title": "在餐廳點餐", "yt": "ki2m6Sr3UAU", "channel": "Ellii (formerly ESL Library)", "ytTitle": "Ordering at a Restaurant – Everyday English Dialogues", "lines": [[0.6, 3.3, "Good evening. Can I take your order?", "晚安，可以幫您點餐了嗎？"], [3.3, 5.6, "Could you give me a few more minutes?", "可以再給我幾分鐘嗎？"], [5.6, 8.1, "Certainly. Take your time.", "當然，您慢慢來。"], [10.0, 12.2, "Are you ready to order now?", "現在準備好點餐了嗎？"], [12.2, 15.8, "Yes. I'd like an eight-ounce steak, please.", "好了，我要一份八盎司的牛排。"], [15.8, 19.6, "Would you like potatoes or rice with your steak?", "牛排要配馬鈴薯還是飯？"], [19.7, 22.1, "What kind of potatoes do you have?", "你們有哪幾種馬鈴薯？"], [22.1, 26.0, "We have baked, mashed, or French fries.", "有烤馬鈴薯、馬鈴薯泥或薯條。"], [26.0, 28.3, "I'll have French fries, please.", "我要薯條。"], [28.4, 31.2, "And how would you like your steak done?", "那您的牛排要幾分熟？"], [31.2, 33.3, "Medium-rare, please.", "三分熟。"], [33.5, 35.8, "Would you like anything to start?", "要不要先來點前菜？"], [35.8, 38.1, "I'll have a salad, please.", "我要一份沙拉。"], [38.3, 44.2, "We have Greek, Italian, and Caesar salad, as well as a house salad.", "我們有希臘沙拉、義式沙拉、凱撒沙拉，還有本店招牌沙拉。"], [44.3, 48.2, "I'll have the house salad with oil and vinegar dressing.", "我要招牌沙拉，配油醋醬。"], [48.2, 50.3, "Would you like a beverage?", "要喝點什麼飲料嗎？"], [50.3, 52.6, "I'll have a large Diet Coke.", "我要一杯大杯的健怡可樂。"], [52.8, 55.7, "And would you like anything for dessert?", "甜點要不要來點什麼？"], [55.7, 57.6, "What do you suggest?", "你有什麼推薦的？"], [57.7, 60.2, "The apple pie is my favorite.", "我最喜歡蘋果派。"], [60.3, 62.3, "Okay. I'll try that.", "好，那我試試看。"], [62.3, 67.1, "I'll put your order in and be right back with some hot rolls and butter.", "我去幫您下單，馬上送熱麵包捲和奶油過來。"], [67.1, 68.4, "Thank you.", "謝謝。"]], "words": [{"w": "order", "pos": "n./v.", "zh": "點餐；點的餐", "forms": ["order"], "ex": "Are you ready to order?", "exzh": "您準備好點餐了嗎？"}, {"w": "certainly", "pos": "adv.", "zh": "當然", "forms": ["Certainly"], "ex": "\"Can you help me?\" \"Certainly!\"", "exzh": "「你可以幫我嗎？」「當然！」"}, {"w": "steak", "pos": "n.", "zh": "牛排", "forms": ["steak"], "ex": "Dad ordered a steak for dinner.", "exzh": "爸爸晚餐點了一份牛排。"}, {"w": "potato", "pos": "n.", "zh": "馬鈴薯（複數 potatoes）", "forms": ["potatoes"], "ex": "We need some potatoes for the soup.", "exzh": "煮湯需要一些馬鈴薯。"}, {"w": "mashed", "pos": "adj.", "zh": "搗成泥的", "forms": ["mashed"], "ex": "I love mashed potatoes.", "exzh": "我很喜歡馬鈴薯泥。"}, {"w": "salad", "pos": "n.", "zh": "沙拉", "forms": ["salad"], "ex": "She had a salad for lunch.", "exzh": "她午餐吃了一份沙拉。"}, {"w": "vinegar", "pos": "n.", "zh": "醋", "forms": ["vinegar"], "ex": "Put a little vinegar in the sauce.", "exzh": "在醬汁裡加一點醋。"}, {"w": "dressing", "pos": "n.", "zh": "（沙拉的）醬汁", "forms": ["dressing"], "ex": "What kind of dressing do you want on your salad?", "exzh": "你的沙拉要哪一種醬？"}, {"w": "beverage", "pos": "n.", "zh": "飲料", "forms": ["beverage"], "ex": "Hot beverages are popular in winter.", "exzh": "冬天熱飲很受歡迎。"}, {"w": "dessert", "pos": "n.", "zh": "甜點", "forms": ["dessert"], "ex": "Let's have ice cream for dessert.", "exzh": "我們吃冰淇淋當甜點吧。"}, {"w": "suggest", "pos": "v.", "zh": "建議；推薦", "forms": ["suggest"], "ex": "Can you suggest a good book for me?", "exzh": "你可以推薦一本好書給我嗎？"}, {"w": "favorite", "pos": "n./adj.", "zh": "最喜歡的（東西）", "forms": ["favorite"], "ex": "Blue is my favorite color.", "exzh": "藍色是我最喜歡的顏色。"}], "phrases": [{"p": "take one's order", "zh": "幫某人點餐", "form": "take your order", "i": 0, "note": "服務生最常說的一句：Can I take your order?（可以幫您點餐了嗎？）", "ex": [["The waiter came to take our order.", "服務生過來幫我們點餐。"]]}, {"p": "Take your time.", "zh": "慢慢來，不急", "form": "Take your time", "i": 2, "note": "對方需要多一點時間時，用這句讓他放心。", "ex": [["Take your time. We aren't in a hurry.", "慢慢來，我們不趕時間。"]]}, {"p": "I'd like ...", "zh": "我想要……（禮貌的點餐說法）", "form": "I'd like", "i": 4, "note": "I'd like = I would like，比 I want 客氣。", "ex": [["I'd like a cup of tea, please.", "我想要一杯茶，謝謝。"]]}, {"p": "I'll have ...", "zh": "我要……（點餐）", "form": "I'll have", "i": 8, "note": "點餐時也很常用：I'll have the chicken.（我要雞肉。）", "ex": [["I'll have a cheeseburger and fries.", "我要一個起司漢堡和薯條。"]]}, {"p": "be right back", "zh": "馬上回來", "form": "be right back", "i": 21, "note": "常縮短成 BRB（傳訊息時）。", "ex": [["Wait here. I'll be right back.", "在這裡等，我馬上回來。"]]}]};
+window.GQUIZ = {
+ "label": "Watch V02",
+ "title": "看影片學英文 在餐廳點餐",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What main dish does the customer order?</div><div class=\"wv-qzh\">客人主餐點了什麼？</div>",
+     "opts": [
+      "Chicken",
+      "An eight-ounce steak",
+      "Fish",
+      "Spaghetti"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"4\">🎬 回到影片 0:12</button><div class=\"wv-exp-en\">Yes. I&#x27;d like an eight-ounce steak, please.</div><div class=\"wv-exp-zh\">好了，我要一份八盎司的牛排。</div><div class=\"wv-tip\">💡 I'd like an <b>eight-ounce steak</b>, please.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What kind of potatoes does the customer choose?</div><div class=\"wv-qzh\">客人選了哪一種馬鈴薯？</div>",
+     "opts": [
+      "Baked potatoes",
+      "Mashed potatoes",
+      "French fries",
+      "No potatoes"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 0:26</button><div class=\"wv-exp-en\">I&#x27;ll have French fries, please.</div><div class=\"wv-exp-zh\">我要薯條。</div><div class=\"wv-tip\">💡 I'll have <b>French fries</b>, please.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">How does the customer want the steak cooked?</div><div class=\"wv-qzh\">客人的牛排要幾分熟？</div>",
+     "opts": [
+      "Rare",
+      "Medium-rare",
+      "Medium",
+      "Well-done"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"10\">🎬 回到影片 0:31</button><div class=\"wv-exp-en\">Medium-rare, please.</div><div class=\"wv-exp-zh\">三分熟。</div><div class=\"wv-tip\">💡 <b>Medium-rare</b>＝三分熟；well-done＝全熟。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What drink does the customer order?</div><div class=\"wv-qzh\">客人點了什麼飲料？</div>",
+     "opts": [
+      "A small Diet Coke",
+      "A large Diet Coke",
+      "A cup of coffee",
+      "Orange juice"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"16\">🎬 回到影片 0:50</button><div class=\"wv-exp-en\">I&#x27;ll have a large Diet Coke.</div><div class=\"wv-exp-zh\">我要一杯大杯的健怡可樂。</div><div class=\"wv-tip\">💡 I'll have a <b>large Diet Coke</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Why does the customer order the apple pie?</div><div class=\"wv-qzh\">客人為什麼點蘋果派？</div>",
+     "opts": [
+      "It is cheap.",
+      "It is the server&#x27;s favorite.",
+      "The customer had it before.",
+      "It is free tonight."
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"19\">🎬 回到影片 0:57</button><div class=\"wv-exp-en\">The apple pie is my favorite.</div><div class=\"wv-exp-zh\">我最喜歡蘋果派。</div><div class=\"wv-tip\">💡 The apple pie is <b>my favorite</b>.（服務生說的）</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字意思（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Would you like a <b>beverage</b>?</div>",
+     "opts": [
+      "甜點",
+      "飲料",
+      "前菜",
+      "帳單"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"15\">🎬 回到影片 0:48</button><div class=\"wv-exp-en\">Would you like a beverage?</div><div class=\"wv-exp-zh\">要喝點什麼飲料嗎？</div><div class=\"wv-tip\">💡 beverage＝飲料，比 drink 正式。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Would you like anything for <b>dessert</b>?</div>",
+     "opts": [
+      "湯",
+      "甜點",
+      "主菜",
+      "麵包"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"17\">🎬 回到影片 0:52</button><div class=\"wv-exp-en\">And would you like anything for dessert?</div><div class=\"wv-exp-zh\">甜點要不要來點什麼？</div><div class=\"wv-tip\">💡 dessert＝甜點；小心不要和 desert（沙漠）搞混。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What do you <b>suggest</b>?</div>",
+     "opts": [
+      "建議",
+      "付錢",
+      "喜歡",
+      "需要"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"18\">🎬 回到影片 0:55</button><div class=\"wv-exp-en\">What do you suggest?</div><div class=\"wv-exp-zh\">你有什麼推薦的？</div><div class=\"wv-tip\">💡 suggest＝建議、推薦。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">We have baked, <b>mashed</b>, or French fries.</div>",
+     "opts": [
+      "烤的",
+      "炸的",
+      "搗成泥的",
+      "生的"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"7\">🎬 回到影片 0:22</button><div class=\"wv-exp-en\">We have baked, mashed, or French fries.</div><div class=\"wv-exp-zh\">有烤馬鈴薯、馬鈴薯泥或薯條。</div><div class=\"wv-tip\">💡 mashed potatoes＝馬鈴薯泥。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">...with oil and vinegar <b>dressing</b>.</div>",
+     "opts": [
+      "衣服",
+      "醬汁",
+      "盤子",
+      "湯匙"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"14\">🎬 回到影片 0:44</button><div class=\"wv-exp-en\">I&#x27;ll have the house salad with oil and vinegar dressing.</div><div class=\"wv-exp-zh\">我要招牌沙拉，配油醋醬。</div><div class=\"wv-tip\">💡 salad dressing＝沙拉醬。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "Can I take your {0}?（點的餐）",
+     "blanks": [
+      [
+       "order"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"0\">🎬 回到影片 0:00</button><div class=\"wv-exp-en\">Good evening. Can I take your order?</div><div class=\"wv-exp-zh\">晚安，可以幫您點餐了嗎？</div><div class=\"wv-tip\">💡 take your order＝幫你點餐。</div></div>"
+    },
+    {
+     "q": "Certainly. Take your {0}.（時間）",
+     "blanks": [
+      [
+       "time"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 0:05</button><div class=\"wv-exp-en\">Certainly. Take your time.</div><div class=\"wv-exp-zh\">當然，您慢慢來。</div><div class=\"wv-tip\">💡 Take your time.＝慢慢來。</div></div>"
+    },
+    {
+     "q": "I&#x27;d like an eight-ounce {0}, please.（牛排）",
+     "blanks": [
+      [
+       "steak"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"4\">🎬 回到影片 0:12</button><div class=\"wv-exp-en\">Yes. I&#x27;d like an eight-ounce steak, please.</div><div class=\"wv-exp-zh\">好了，我要一份八盎司的牛排。</div><div class=\"wv-tip\">💡 steak＝牛排。</div></div>"
+    },
+    {
+     "q": "How would you like your steak {0}?（煮好的；幾分熟）",
+     "blanks": [
+      [
+       "done"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 0:28</button><div class=\"wv-exp-en\">And how would you like your steak done?</div><div class=\"wv-exp-zh\">那您的牛排要幾分熟？</div><div class=\"wv-tip\">💡 How would you like your steak done?＝牛排要幾分熟？</div></div>"
+    },
+    {
+     "q": "The apple pie is my {0}.（最喜歡的）",
+     "blanks": [
+      [
+       "favorite",
+       "favourite"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"19\">🎬 回到影片 0:57</button><div class=\"wv-exp-en\">The apple pie is my favorite.</div><div class=\"wv-exp-zh\">我最喜歡蘋果派。</div><div class=\"wv-tip\">💡 favorite＝最喜歡的（英式拼 favourite）。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>

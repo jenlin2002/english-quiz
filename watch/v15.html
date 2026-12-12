@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜生活中的 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V15</div>
+  <h1>生活中的 AI</h1>
+  <div class="subtitle">How AI works in everyday life・科技・生活應用・高階（高中以上）・約 2 分 52 秒・22 段字幕・14 個單字・7 個片語・16 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>從早上起床用臉部辨識解鎖手機，到導航、音樂推薦、工廠機器人、農作物病害偵測、手術、客服聊天機器人，甚至太空站——影片一口氣舉了十幾個 AI 的例子。看完想想：你自己一天用到幾次 AI？</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v15", "title": "生活中的 AI", "yt": "oJC8VIDSx_Q", "channel": "Google", "ytTitle": "How AI works in everyday life | Google AI", "lines": [[0, 11.4, "Every day, AI helps people with their personal lives, jobs, transportation, education, health, and more, maybe even without them realizing it.", "每天，AI 都在個人生活、工作、交通、教育、健康等方面幫助人們，甚至可能連他們自己都沒發現。"], [11.4, 16.1, "Here are some examples of AI in action on a typical day.", "以下是平常一天裡 AI 實際運作的一些例子。"], [16.1, 23.9, "In the morning, a teenager wakes up and uses facial recognition to unlock her phone. She scrolls through social media feeds to see what's new.", "早上，一個青少年醒來，用臉部辨識解鎖手機，滑社群媒體動態看看有什麼新鮮事。"], [23.9, 31.1, "Then, she asks the voice assistant on her phone what the weather's going to be like that day, so she knows how to dress for school.", "接著她問手機上的語音助理當天天氣如何，好知道上學要怎麼穿。"], [31.1, 35.9, "A college student uses an app on his phone to deposit a birthday check from his grandmother.", "一個大學生用手機上的 app，存入祖母送的生日支票。"], [35.9, 44.7, "He takes a photo of the check, and the app automatically reads the handwriting to figure out the amount. It then deposits it into his account.", "他拍下支票，app 會自動讀取手寫字、算出金額，再存進他的帳戶。"], [44.7, 49.6, "Meanwhile, a younger student uses a different app that is teaching her a new language.", "同時，一個年紀較小的學生用另一個 app 學新的語言。"], [49.6, 58.9, "The app listens to what she says and can recognize what she's saying even if she makes mistakes. The app then gives her personalized feedback on her pronunciation.", "這個 app 會聽她說話，即使她說錯也能聽懂她在說什麼，然後針對她的發音給她個人化的回饋。"], [58.9, 66.6, "At the same time, a person gets in their car to go to work, and the navigation system plans the fastest route based on current traffic.", "在此同時，有人開車去上班，導航系統依照當下的路況規劃最快的路線。"], [66.6, 74.0, "In the car, they listen to a music streaming service, which already knows what types of songs they like based on what they listened to before.", "在車上，這個人聽音樂串流服務，它已經根據之前聽過的歌，知道這個人喜歡哪一類的歌。"], [74.0, 80.9, "When a factory worker arrives at her job, she sees that, as usual, humans and robots are both assembling cars.", "一位工廠工人到了工作的地方，看到人類和機器人一如往常一起組裝汽車。"], [80.9, 92.4, "The robots do some of the more dangerous or repetitive tasks, like welding or painting. AI helps the robots recognize the tools they need to pick up, or check parts to make sure they have been cut exactly right.", "機器人負責比較危險或重複性高的工作，例如焊接或噴漆。AI 幫機器人認出要拿的工具，或檢查零件有沒有切得剛剛好。"], [92.4, 100.4, "When the cars are completed, computers help manage inventory and plan efficient shipping routes to deliver them around the world.", "汽車完成後，電腦協助管理庫存，並規劃有效率的運送路線，把車送到世界各地。"], [100.4, 106.3, "Now, meet a farmer who is checking on her crops. She notices that some of her plants look unhealthy.", "再來看一位正在查看農作物的農夫，她發現有些植物看起來不太健康。"], [106.3, 115.1, "She pulls out her smartphone and uses an app to take a photo of the leaves. The app can detect crop disease and also identify harmful insects.", "她拿出智慧型手機，用 app 拍下葉子。這個 app 能偵測農作物的病害，也能辨認有害的昆蟲。"], [115.1, 119.1, "The app identifies the problem and recommends treatment.", "app 找出問題，並建議處理方法。"], [119.1, 126.6, "A surgeon is using AI to help make a medical diagnosis for a patient, and then a robot helps her perform a successful surgery.", "一位外科醫生用 AI 協助替病人做醫療診斷，接著機器人幫她順利完成手術。"], [126.6, 135.2, "Afterwards, she goes to visit patients in a nursing home, where robots gently lift seniors in and out of bed and help them move around.", "之後她到安養院探視病人，那裡的機器人會輕輕把長者抱上、抱下床，並幫他們走動。"], [135.2, 143.6, "In the meantime, a traveler needs to book a flight to another city. An automated customer service chatbot helps him book his ticket on the phone.", "同時，一位旅客需要訂飛往另一個城市的機票，自動客服聊天機器人在電話上幫他訂好票。"], [143.6, 148.0, "Once he's on board, autopilot flies the plane for much of the flight.", "他一登機，大部分的航程都由自動駕駛系統來飛。"], [148.0, 158.2, "AI is even used in space. On the International Space Station, an astronaut talks to a free-floating robot that helps with chores and does jobs that are risky for humans.", "AI 甚至用在太空。在國際太空站上，太空人和一個飄浮的機器人說話，它會幫忙做雜事，也做對人類有危險的工作。"], [158.2, 172, "Now that you've learned about how other people use AI every day, think about how you use it. Spend a few minutes thinking about this question: What are three ways that you or someone you know uses AI?", "現在你已經知道別人每天怎麼用 AI，想想看你自己怎麼用。花幾分鐘想想這個問題：你或你認識的人用 AI 的三種方式是什麼？"]], "words": [{"w": "recognition", "pos": "n.", "zh": "辨識；認出", "forms": ["recognition"], "ex": "The phone uses voice recognition.", "exzh": "這支手機有語音辨識功能。"}, {"w": "assistant", "pos": "n.", "zh": "助理", "forms": ["assistant"], "ex": "My uncle works as a teaching assistant.", "exzh": "我叔叔是助教。"}, {"w": "deposit", "pos": "v.", "zh": "存（錢）", "forms": ["deposit"], "ex": "I deposit some money in the bank every month.", "exzh": "我每個月存一些錢到銀行。"}, {"w": "handwriting", "pos": "n.", "zh": "筆跡；手寫字", "forms": ["handwriting"], "ex": "Your handwriting is very neat.", "exzh": "你的字寫得很工整。"}, {"w": "feedback", "pos": "n.", "zh": "回饋意見", "forms": ["feedback"], "ex": "The teacher gave us feedback on our essays.", "exzh": "老師針對我們的作文給了意見。"}, {"w": "pronunciation", "pos": "n.", "zh": "發音", "forms": ["pronunciation"], "ex": "Her English pronunciation is very clear.", "exzh": "她的英文發音很清楚。"}, {"w": "navigation", "pos": "n.", "zh": "導航", "forms": ["navigation"], "ex": "Turn on the navigation app before you drive.", "exzh": "開車前先打開導航 app。"}, {"w": "route", "pos": "n.", "zh": "路線", "forms": ["route", "routes"], "ex": "Which bus route goes to the zoo?", "exzh": "哪一條公車路線到動物園？"}, {"w": "repetitive", "pos": "adj.", "zh": "重複的；單調的", "forms": ["repetitive"], "ex": "This job is boring and repetitive.", "exzh": "這份工作無聊又一成不變。"}, {"w": "inventory", "pos": "n.", "zh": "庫存", "forms": ["inventory"], "ex": "The store checks its inventory every week.", "exzh": "這家店每週盤點庫存。"}, {"w": "detect", "pos": "v.", "zh": "偵測；發現", "forms": ["detect"], "ex": "This machine can detect smoke.", "exzh": "這台機器能偵測煙霧。"}, {"w": "diagnosis", "pos": "n.", "zh": "診斷", "forms": ["diagnosis"], "ex": "The doctor made a quick diagnosis.", "exzh": "醫生很快就做出診斷。"}, {"w": "surgery", "pos": "n.", "zh": "手術", "forms": ["surgery"], "ex": "Grandma had knee surgery last year.", "exzh": "奶奶去年動了膝蓋手術。"}, {"w": "chatbot", "pos": "n.", "zh": "聊天機器人", "forms": ["chatbot"], "ex": "The website has a chatbot that answers questions.", "exzh": "這個網站有一個會回答問題的聊天機器人。"}], "phrases": [{"p": "in action", "zh": "實際運作中；在行動中", "form": "in action", "i": 1, "note": "see something in action＝看到某東西實際運作的樣子。", "ex": [["We watched the firefighters in action.", "我們看著消防員出動救火。"]]}, {"p": "scroll through", "zh": "滑動瀏覽", "form": "scrolls through", "i": 2, "note": "在手機或電腦上往下滑著看。", "ex": [["He scrolled through his photos to find the picture.", "他滑著相簿找那張照片。"]]}, {"p": "figure out", "zh": "算出；弄清楚", "form": "figure out", "i": 5, "note": "受詞是代名詞時放中間：figure it out。", "ex": [["I can't figure out this math problem.", "我想不出這題數學怎麼解。"]]}, {"p": "based on", "zh": "根據", "form": "based on", "i": 8, "note": "The movie is based on a true story.（這部電影改編自真實故事。）", "ex": [["We chose the team leader based on votes.", "我們根據投票選出隊長。"]]}, {"p": "as usual", "zh": "一如往常", "form": "as usual", "i": 10, "note": "表示「和平常一樣」。", "ex": [["As usual, Tom was late for class.", "湯姆和平常一樣上課遲到。"]]}, {"p": "check on", "zh": "查看（狀況）", "form": "checking on", "i": 13, "note": "check on + 人／事＝去看看情況好不好。", "ex": [["Mom went upstairs to check on the baby.", "媽媽上樓去看看寶寶。"]]}, {"p": "on board", "zh": "在（飛機、船、車）上", "form": "on board", "i": 19, "note": "Welcome on board!＝歡迎搭乘！", "ex": [["There were 200 passengers on board.", "機上有 200 名乘客。"]]}]};
+window.GQUIZ = {
+ "label": "Watch V15",
+ "title": "看影片學英文 生活中的 AI",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（6 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">How does the teenager unlock her phone?</div>",
+     "opts": [
+      "With a password",
+      "With facial recognition",
+      "With her fingerprint",
+      "With her voice"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 0:16</button><div class=\"wv-exp-en\">In the morning, a teenager wakes up and uses facial recognition to unlock her phone. She scrolls through social media feeds to see what&#x27;s new.</div><div class=\"wv-exp-zh\">早上，一個青少年醒來，用臉部辨識解鎖手機，滑社群媒體動態看看有什麼新鮮事。</div><div class=\"wv-tip\">💡 uses <b>facial recognition</b> to unlock her phone.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">How does the college student deposit the check?</div>",
+     "opts": [
+      "He goes to the bank.",
+      "He takes a photo of it with an app.",
+      "He mails it.",
+      "His grandmother deposits it."
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 0:35</button><div class=\"wv-exp-en\">He takes a photo of the check, and the app automatically reads the handwriting to figure out the amount. It then deposits it into his account.</div><div class=\"wv-exp-zh\">他拍下支票，app 會自動讀取手寫字、算出金額，再存進他的帳戶。</div><div class=\"wv-tip\">💡 He <b>takes a photo of the check</b>, and the app ... deposits it.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does the navigation system do?</div>",
+     "opts": [
+      "It plays music.",
+      "It plans the fastest route based on current traffic.",
+      "It drives the car by itself.",
+      "It calls the office."
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 0:58</button><div class=\"wv-exp-en\">At the same time, a person gets in their car to go to work, and the navigation system plans the fastest route based on current traffic.</div><div class=\"wv-exp-zh\">在此同時，有人開車去上班，導航系統依照當下的路況規劃最快的路線。</div><div class=\"wv-tip\">💡 plans the <b>fastest route</b> based on current traffic.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What kind of tasks do the robots do in the car factory?</div>",
+     "opts": [
+      "Answering phones",
+      "Dangerous or repetitive tasks like welding or painting",
+      "Designing new cars",
+      "Selling cars"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"11\">🎬 回到影片 1:20</button><div class=\"wv-exp-en\">The robots do some of the more dangerous or repetitive tasks, like welding or painting. AI helps the robots recognize the tools they need to pick up, or check parts to make sure they have been cut exactly right.</div><div class=\"wv-exp-zh\">機器人負責比較危險或重複性高的工作，例如焊接或噴漆。AI 幫機器人認出要拿的工具，或檢查零件有沒有切得剛剛好。</div><div class=\"wv-tip\">💡 the more <b>dangerous or repetitive tasks</b>, like welding or painting.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">How does the farmer find out what is wrong with her plants?</div>",
+     "opts": [
+      "She asks a neighbor.",
+      "She uses an app to take a photo of the leaves.",
+      "She reads a book.",
+      "She waits for rain."
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"14\">🎬 回到影片 1:46</button><div class=\"wv-exp-en\">She pulls out her smartphone and uses an app to take a photo of the leaves. The app can detect crop disease and also identify harmful insects.</div><div class=\"wv-exp-zh\">她拿出智慧型手機，用 app 拍下葉子。這個 app 能偵測農作物的病害，也能辨認有害的昆蟲。</div><div class=\"wv-tip\">💡 uses an app to <b>take a photo of the leaves</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does the robot on the space station do?</div>",
+     "opts": [
+      "It flies the space station.",
+      "It helps with chores and does risky jobs.",
+      "It cooks meals.",
+      "It takes the astronauts home."
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"20\">🎬 回到影片 2:28</button><div class=\"wv-exp-en\">AI is even used in space. On the International Space Station, an astronaut talks to a free-floating robot that helps with chores and does jobs that are risky for humans.</div><div class=\"wv-exp-zh\">AI 甚至用在太空。在國際太空站上，太空人和一個飄浮的機器人說話，它會幫忙做雜事，也做對人類有危險的工作。</div><div class=\"wv-tip\">💡 helps with <b>chores</b> and does jobs that are <b>risky</b> for humans.</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字意思（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">The app then gives her personalized <b>feedback</b>...</div>",
+     "opts": [
+      "回饋意見",
+      "禮物",
+      "分數",
+      "作業"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"7\">🎬 回到影片 0:49</button><div class=\"wv-exp-en\">The app listens to what she says and can recognize what she&#x27;s saying even if she makes mistakes. The app then gives her personalized feedback on her pronunciation.</div><div class=\"wv-exp-zh\">這個 app 會聽她說話，即使她說錯也能聽懂她在說什麼，然後針對她的發音給她個人化的回饋。</div><div class=\"wv-tip\">💡 feedback＝回饋、意見。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">...humans and robots are both <b>assembling</b> cars.</div>",
+     "opts": [
+      "組裝",
+      "清洗",
+      "駕駛",
+      "販賣"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"10\">🎬 回到影片 1:14</button><div class=\"wv-exp-en\">When a factory worker arrives at her job, she sees that, as usual, humans and robots are both assembling cars.</div><div class=\"wv-exp-zh\">一位工廠工人到了工作的地方，看到人類和機器人一如往常一起組裝汽車。</div><div class=\"wv-tip\">💡 assemble＝組裝。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">...computers help manage <b>inventory</b>...</div>",
+     "opts": [
+      "庫存",
+      "員工",
+      "合約",
+      "廣告"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"12\">🎬 回到影片 1:32</button><div class=\"wv-exp-en\">When the cars are completed, computers help manage inventory and plan efficient shipping routes to deliver them around the world.</div><div class=\"wv-exp-zh\">汽車完成後，電腦協助管理庫存，並規劃有效率的運送路線，把車送到世界各地。</div><div class=\"wv-tip\">💡 inventory＝庫存。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">The app can <b>detect</b> crop disease.</div>",
+     "opts": [
+      "偵測",
+      "治療",
+      "傳染",
+      "預防"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"14\">🎬 回到影片 1:46</button><div class=\"wv-exp-en\">She pulls out her smartphone and uses an app to take a photo of the leaves. The app can detect crop disease and also identify harmful insects.</div><div class=\"wv-exp-zh\">她拿出智慧型手機，用 app 拍下葉子。這個 app 能偵測農作物的病害，也能辨認有害的昆蟲。</div><div class=\"wv-tip\">💡 detect＝偵測、發現。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">...to help make a medical <b>diagnosis</b> for a patient.</div>",
+     "opts": [
+      "診斷",
+      "藥方",
+      "帳單",
+      "預約"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"16\">🎬 回到影片 1:59</button><div class=\"wv-exp-en\">A surgeon is using AI to help make a medical diagnosis for a patient, and then a robot helps her perform a successful surgery.</div><div class=\"wv-exp-zh\">一位外科醫生用 AI 協助替病人做醫療診斷，接著機器人幫她順利完成手術。</div><div class=\"wv-tip\">💡 diagnosis＝診斷。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "She asks the voice {0} on her phone what the weather&#x27;s going to be like.（助理）",
+     "blanks": [
+      [
+       "assistant"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 0:23</button><div class=\"wv-exp-en\">Then, she asks the voice assistant on her phone what the weather&#x27;s going to be like that day, so she knows how to dress for school.</div><div class=\"wv-exp-zh\">接著她問手機上的語音助理當天天氣如何，好知道上學要怎麼穿。</div><div class=\"wv-tip\">💡 voice assistant＝語音助理。</div></div>"
+    },
+    {
+     "q": "The app automatically reads the handwriting to figure {0} the amount.（算出）",
+     "blanks": [
+      [
+       "out"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 0:35</button><div class=\"wv-exp-en\">He takes a photo of the check, and the app automatically reads the handwriting to figure out the amount. It then deposits it into his account.</div><div class=\"wv-exp-zh\">他拍下支票，app 會自動讀取手寫字、算出金額，再存進他的帳戶。</div><div class=\"wv-tip\">💡 figure out＝算出、弄清楚。</div></div>"
+    },
+    {
+     "q": "The app then gives her personalized feedback on her {0}.（發音）",
+     "blanks": [
+      [
+       "pronunciation"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"7\">🎬 回到影片 0:49</button><div class=\"wv-exp-en\">The app listens to what she says and can recognize what she&#x27;s saying even if she makes mistakes. The app then gives her personalized feedback on her pronunciation.</div><div class=\"wv-exp-zh\">這個 app 會聽她說話，即使她說錯也能聽懂她在說什麼，然後針對她的發音給她個人化的回饋。</div><div class=\"wv-tip\">💡 pronounce（動詞）→ pronunciation（名詞），拼法不一樣。</div></div>"
+    },
+    {
+     "q": "The app identifies the problem and recommends {0}.（處理方法；治療）",
+     "blanks": [
+      [
+       "treatment"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"15\">🎬 回到影片 1:55</button><div class=\"wv-exp-en\">The app identifies the problem and recommends treatment.</div><div class=\"wv-exp-zh\">app 找出問題，並建議處理方法。</div><div class=\"wv-tip\">💡 treat → treatment。</div></div>"
+    },
+    {
+     "q": "Once he&#x27;s on {0}, autopilot flies the plane.（在機上）",
+     "blanks": [
+      [
+       "board"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"19\">🎬 回到影片 2:23</button><div class=\"wv-exp-en\">Once he&#x27;s on board, autopilot flies the plane for much of the flight.</div><div class=\"wv-exp-zh\">他一登機，大部分的航程都由自動駕駛系統來飛。</div><div class=\"wv-tip\">💡 on board＝在飛機、船上。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>

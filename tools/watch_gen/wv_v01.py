@@ -5,7 +5,7 @@ VIDEO = {
     'id': 'v01',
     'title': '斑馬從母獅口中逃脫',
     'en': 'The zebra miraculously broke free from the lion\'s grip',
-    'level': '國中進階～高中',
+    'level': '中階（國中進階～高中）',
     'topic': '動物紀錄片旁白',
     'yt': 'rS_zlQye-7s',
     'channel': 'Animal Around Us',

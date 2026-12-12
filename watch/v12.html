@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜證券交易所怎麼運作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V12</div>
+  <h1>證券交易所怎麼運作</h1>
+  <div class="subtitle">How The Stock Exchange Works・商業・財經解說・高階（高中以上）・約 3 分 19 秒・25 段字幕・14 個單字・7 個片語・16 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>股票是什麼？為什麼股價會漲跌？公司為什麼要上市？影片用「披薩」比喻公司價值，再說明謠言、泡沫和股價指數。（影片是 2013 年做的，臉書的例子是當時的數字。）</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v12", "title": "證券交易所怎麼運作", "yt": "F3QpgXBtDeo", "channel": "Kurzgesagt – In a Nutshell", "ytTitle": "How The Stock Exchange Works (For Dummies)", "lines": [[0, 3.5, "What is the stock exchange, and how does it work?", "證券交易所是什麼？它是怎麼運作的？"], [3.5, 14.2, "The stock exchange is nothing more than a giant, globally networked marketplace where every day huge sums of money are moved back and forth.", "證券交易所其實就是一個巨大、全球連線的市場，每天都有大筆金錢在這裡來來去去。"], [14.2, 24.5, "In total, over sixty trillion euros a year are traded, more than the value of all goods and services of the entire world economy.", "每年總交易金額超過六十兆歐元，比全世界經濟所有商品和服務的價值還多。"], [24.5, 32.5, "However, it's not apples or second-hand toothbrushes that are traded on this marketplace, but predominantly securities.", "不過，這個市場上交易的不是蘋果或二手牙刷，主要是有價證券。"], [32.5, 40.0, "Securities are rights to assets, mostly in the form of shares. A share stands for a share in a company.", "有價證券是對資產的權利，大多是股票的形式。一張股票就代表一家公司的一部分。"], [40.0, 48.0, "But why are shares traded at all? Well, first and foremost, the value of a share relates to the company behind it.", "但為什麼要買賣股票呢？首先，股票的價值和背後的公司息息相關。"], [48.0, 55.2, "Think of the value of a company in terms of a pizza: the bigger the overall size of the pizza, the bigger every piece is.", "把公司的價值想成一個披薩：整個披薩越大，每一片就越大。"], [55.2, 66.0, "If, for example, Facebook is able to greatly increase its profits with a new business model, the size of the company's pizza will also increase, and as a result, so will the value of its shares.", "比方說，如果臉書靠新的商業模式大幅提高獲利，公司的「披薩」也會變大，股票的價值也會跟著上升。"], [66.0, 75.0, "This is of course great for the shareholders. A share which perhaps used to be worth 38 euros could now be worth a whole 50 euros.", "這對股東當然是好事。一張原本也許值 38 歐元的股票，現在可能值 50 歐元。"], [75.0, 79.1, "When it's sold, this represents a profit of twelve euros per share!", "賣掉的話，每股就賺了 12 歐元！"], [79.1, 87.0, "But what does Facebook gain from this? The company can raise funds by selling the shares and invest or expand its business.", "那臉書能得到什麼？公司可以靠賣股票籌到資金，用來投資或擴大事業。"], [87.0, 92.6, "Facebook, for example, has earned sixteen billion dollars from its listing on the stock exchange.", "例如臉書在證券交易所上市，就籌到了 160 億美元。"], [92.6, 99.7, "The trading of shares, though, is frequently a game of chance. No one can say which company will perform well and which will not.", "不過，買賣股票常常像是碰運氣，沒有人說得準哪家公司表現會好、哪家不會。"], [99.7, 109.7, "If a company has a good reputation, investors will back it. A company with a poor reputation or poor performance will have difficulty selling its shares.", "公司名聲好，投資人就會支持；名聲差或表現差的公司，股票就很難賣出去。"], [109.7, 117.8, "Unlike a normal market, in which goods can be touched and taken home, on the stock exchange only virtual goods are available.", "和一般市場可以摸得到、帶回家的商品不同，證券交易所只有虛擬的商品。"], [117.8, 125.0, "They appear in the form of share prices and tables on monitors. Such share prices can rise or fall within seconds.", "它們以股價和螢幕上的表格出現，股價可能在幾秒內漲跌。"], [125.0, 129.6, "Shareholders therefore have to act quickly in order not to miss an opportunity.", "所以股東必須動作快，才不會錯過機會。"], [129.6, 137.4, "Even a simple rumor can result in the demand for a share falling fast, regardless of the real value of the company.", "就連一個小小的謠言，都可能讓某支股票的需求快速下滑，不管公司的實際價值如何。"], [137.4, 148.1, "Of course, the opposite is also possible. If a particularly large number of people buy weak shares because they see, for example, great potential behind an idea, their value will rise as a result.", "當然，反過來也有可能。如果有特別多人買進表現弱的股票——比方說他們看好某個點子的潛力——股價就會因此上漲。"], [148.1, 157.7, "In particular, young companies can benefit from this. Even though their sales might be falling, they can generate cash by placing their shares.", "年輕的公司特別能從中得利。就算銷售額可能在下滑，它們仍能靠發行股票籌到現金。"], [157.7, 167.9, "In the best-case scenario, this will result in their idea being turned into reality. In the worst-case scenario, this will result in a speculative bubble with nothing more than hot air.", "最好的情況是，他們的點子因此成真；最糟的情況是，形成一個只有空氣、什麼都沒有的投機泡沫。"], [167.9, 171.8, "And as is the case with bubbles, at some point, they will burst.", "而泡沫就是這樣，總有一天會破掉。"], [171.8, 178.9, "The value of Germany's biggest thirty companies is summarized in what is known as the DAX share index.", "德國最大的 30 家公司的價值，彙整成所謂的 DAX 股價指數。"], [178.9, 187.8, "The DAX shows how well or poorly these major companies, and thereby the economy as a whole, are performing at the present time.", "DAX 顯示這些大公司——以及整體經濟——目前表現得好或不好。"], [187.8, 199.1, "Stock exchanges in other countries also have their own indices. And all of these markets together create a globally networked marketplace.", "其他國家的證券交易所也有自己的指數。這些市場合在一起，就形成一個全球連線的市場。"]], "words": [{"w": "security", "pos": "n.", "zh": "有價證券（常用複數 securities）", "forms": ["securities", "Securities"], "ex": "Stocks and bonds are types of securities.", "exzh": "股票和債券都是有價證券。"}, {"w": "asset", "pos": "n.", "zh": "資產", "forms": ["assets"], "ex": "A house is a valuable asset.", "exzh": "房子是很有價值的資產。"}, {"w": "share", "pos": "n.", "zh": "股份；股票", "forms": ["shares", "share"], "ex": "She bought 100 shares of the company.", "exzh": "她買了這家公司 100 股的股票。"}, {"w": "profit", "pos": "n.", "zh": "利潤；獲利", "forms": ["profits", "profit"], "ex": "The shop made a big profit this year.", "exzh": "這家店今年賺了很多錢。"}, {"w": "shareholder", "pos": "n.", "zh": "股東", "forms": ["shareholders"], "ex": "The shareholders met to vote on the plan.", "exzh": "股東們開會表決這項計畫。"}, {"w": "invest", "pos": "v.", "zh": "投資", "forms": ["invest"], "ex": "He decided to invest in a new restaurant.", "exzh": "他決定投資一家新餐廳。"}, {"w": "reputation", "pos": "n.", "zh": "名聲；聲譽", "forms": ["reputation"], "ex": "The hotel has a good reputation.", "exzh": "這家飯店的評價很好。"}, {"w": "investor", "pos": "n.", "zh": "投資人", "forms": ["investors"], "ex": "Investors are worried about the news.", "exzh": "投資人很擔心這則消息。"}, {"w": "virtual", "pos": "adj.", "zh": "虛擬的", "forms": ["virtual"], "ex": "We took a virtual tour of the museum online.", "exzh": "我們在網路上虛擬參觀了博物館。"}, {"w": "opportunity", "pos": "n.", "zh": "機會", "forms": ["opportunity"], "ex": "Don't miss this great opportunity.", "exzh": "別錯過這個大好機會。"}, {"w": "rumor", "pos": "n.", "zh": "謠言", "forms": ["rumor"], "ex": "The rumor spread quickly at school.", "exzh": "這個謠言很快就在學校傳開了。"}, {"w": "demand", "pos": "n.", "zh": "需求", "forms": ["demand"], "ex": "There is a high demand for face masks.", "exzh": "口罩的需求量很大。"}, {"w": "potential", "pos": "n.", "zh": "潛力", "forms": ["potential"], "ex": "This young player has great potential.", "exzh": "這位年輕選手很有潛力。"}, {"w": "bubble", "pos": "n.", "zh": "泡沫；（經濟）泡沫", "forms": ["bubble", "bubbles"], "ex": "Many people lost money when the housing bubble burst.", "exzh": "房市泡沫破裂時，很多人賠了錢。"}], "phrases": [{"p": "back and forth", "zh": "來來回回", "form": "back and forth", "i": 1, "note": "可以形容人走來走去，也可以形容東西、錢、訊息來回傳遞。", "ex": [["The dog ran back and forth in the yard.", "狗在院子裡跑來跑去。"]]}, {"p": "stand for", "zh": "代表", "form": "stands for", "i": 4, "note": "也常用在縮寫：AI stands for artificial intelligence.", "ex": [["What does \"UN\" stand for?", "「UN」代表什麼？"]]}, {"p": "in terms of", "zh": "從……的角度；用……來說", "form": "in terms of", "i": 6, "note": "think of A in terms of B＝用 B 來理解 A。", "ex": [["In terms of price, this phone is the best choice.", "就價錢來說，這支手機是最好的選擇。"]]}, {"p": "raise funds", "zh": "籌措資金", "form": "raise funds", "i": 10, "note": "也可以說 raise money。", "ex": [["The students sold cookies to raise funds for the trip.", "學生賣餅乾為旅行籌錢。"]]}, {"p": "result in", "zh": "導致；造成", "form": "result in", "i": 17, "note": "A result in B＝A 造成 B；B result from A＝B 起因於 A。", "ex": [["Heavy rain resulted in floods.", "大雨造成了水災。"]]}, {"p": "regardless of", "zh": "不管；不論", "form": "regardless of", "i": 17, "note": "後面接名詞：regardless of age（不論年齡）。", "ex": [["Anyone can join, regardless of age.", "不論年齡，任何人都可以參加。"]]}, {"p": "as a whole", "zh": "整體來說", "form": "as a whole", "i": 23, "note": "用來談「全部合在一起」的情況。", "ex": [["The school as a whole did well on the test.", "全校整體考得不錯。"]]}]};
+window.GQUIZ = {
+ "label": "Watch V12",
+ "title": "看影片學英文 證券交易所怎麼運作",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（6 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">According to the video, what is mainly traded on the stock exchange?</div>",
+     "opts": [
+      "Fruit and vegetables",
+      "Second-hand goods",
+      "Securities, mostly shares",
+      "Gold and silver"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 0:24</button><div class=\"wv-exp-en\">However, it&#x27;s not apples or second-hand toothbrushes that are traded on this marketplace, but predominantly securities.</div><div class=\"wv-exp-zh\">不過，這個市場上交易的不是蘋果或二手牙刷，主要是有價證券。</div><div class=\"wv-tip\">💡 but predominantly <b>securities</b>（主要是有價證券）。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">In the pizza example, what makes every piece bigger?</div>",
+     "opts": [
+      "Cutting more pieces",
+      "A bigger overall pizza",
+      "A cheaper price",
+      "More shareholders"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"6\">🎬 回到影片 0:48</button><div class=\"wv-exp-en\">Think of the value of a company in terms of a pizza: the bigger the overall size of the pizza, the bigger every piece is.</div><div class=\"wv-exp-zh\">把公司的價值想成一個披薩：整個披薩越大，每一片就越大。</div><div class=\"wv-tip\">💡 the bigger the <b>overall size of the pizza</b>, the bigger every piece is.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">If a share rises from 38 to 50 euros, how much profit is made per share?</div>",
+     "opts": [
+      "8 euros",
+      "12 euros",
+      "38 euros",
+      "50 euros"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 1:15</button><div class=\"wv-exp-en\">When it&#x27;s sold, this represents a profit of twelve euros per share!</div><div class=\"wv-exp-zh\">賣掉的話，每股就賺了 12 歐元！</div><div class=\"wv-tip\">💡 a profit of <b>twelve euros</b> per share（50 − 38 = 12）。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Why does a company sell shares?</div>",
+     "opts": [
+      "To pay its workers less",
+      "To raise funds to invest or expand",
+      "To close its business",
+      "To avoid paying taxes"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"10\">🎬 回到影片 1:19</button><div class=\"wv-exp-en\">But what does Facebook gain from this? The company can raise funds by selling the shares and invest or expand its business.</div><div class=\"wv-exp-zh\">那臉書能得到什麼？公司可以靠賣股票籌到資金，用來投資或擴大事業。</div><div class=\"wv-tip\">💡 The company can <b>raise funds</b> by selling the shares and invest or expand its business.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What can cause the demand for a share to fall quickly?</div>",
+     "opts": [
+      "A simple rumor",
+      "A public holiday",
+      "The weather",
+      "A new logo"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"17\">🎬 回到影片 2:09</button><div class=\"wv-exp-en\">Even a simple rumor can result in the demand for a share falling fast, regardless of the real value of the company.</div><div class=\"wv-exp-zh\">就連一個小小的謠言，都可能讓某支股票的需求快速下滑，不管公司的實際價值如何。</div><div class=\"wv-tip\">💡 Even <b>a simple rumor</b> can result in the demand for a share falling fast.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does the DAX show?</div>",
+     "opts": [
+      "The price of pizza in Germany",
+      "How Germany&#x27;s 30 biggest companies and the economy are doing",
+      "How many people own shares",
+      "Exchange rates between currencies"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"23\">🎬 回到影片 2:58</button><div class=\"wv-exp-en\">The DAX shows how well or poorly these major companies, and thereby the economy as a whole, are performing at the present time.</div><div class=\"wv-exp-zh\">DAX 顯示這些大公司——以及整體經濟——目前表現得好或不好。</div><div class=\"wv-tip\">💡 how well or poorly these major companies, and thereby <b>the economy as a whole</b>, are performing.</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字意思（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">If a company has a good reputation, investors will <b>back</b> it.</div>",
+     "opts": [
+      "支持",
+      "離開",
+      "批評",
+      "賣掉"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"13\">🎬 回到影片 1:39</button><div class=\"wv-exp-en\">If a company has a good reputation, investors will back it. A company with a poor reputation or poor performance will have difficulty selling its shares.</div><div class=\"wv-exp-zh\">公司名聲好，投資人就會支持；名聲差或表現差的公司，股票就很難賣出去。</div><div class=\"wv-tip\">💡 back 當動詞＝支持。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">The trading of shares is frequently a game of <b>chance</b>.</div>",
+     "opts": [
+      "運氣",
+      "規則",
+      "技巧",
+      "時間"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"12\">🎬 回到影片 1:32</button><div class=\"wv-exp-en\">The trading of shares, though, is frequently a game of chance. No one can say which company will perform well and which will not.</div><div class=\"wv-exp-zh\">不過，買賣股票常常像是碰運氣，沒有人說得準哪家公司表現會好、哪家不會。</div><div class=\"wv-tip\">💡 a game of chance＝靠運氣的遊戲。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">...on the stock exchange only <b>virtual</b> goods are available.</div>",
+     "opts": [
+      "虛擬的",
+      "昂貴的",
+      "新鮮的",
+      "真實的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"14\">🎬 回到影片 1:49</button><div class=\"wv-exp-en\">Unlike a normal market, in which goods can be touched and taken home, on the stock exchange only virtual goods are available.</div><div class=\"wv-exp-zh\">和一般市場可以摸得到、帶回家的商品不同，證券交易所只有虛擬的商品。</div><div class=\"wv-tip\">💡 virtual＝虛擬的。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Of course, the <b>opposite</b> is also possible.</div>",
+     "opts": [
+      "相反的情況",
+      "相同的情況",
+      "最好的情況",
+      "罕見的情況"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"18\">🎬 回到影片 2:17</button><div class=\"wv-exp-en\">Of course, the opposite is also possible. If a particularly large number of people buy weak shares because they see, for example, great potential behind an idea, their value will rise as a result.</div><div class=\"wv-exp-zh\">當然，反過來也有可能。如果有特別多人買進表現弱的股票——比方說他們看好某個點子的潛力——股價就會因此上漲。</div><div class=\"wv-tip\">💡 opposite＝相反的事物。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">...a <b>speculative</b> bubble with nothing more than hot air.</div>",
+     "opts": [
+      "投機的",
+      "安全的",
+      "透明的",
+      "穩定的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"20\">🎬 回到影片 2:37</button><div class=\"wv-exp-en\">In the best-case scenario, this will result in their idea being turned into reality. In the worst-case scenario, this will result in a speculative bubble with nothing more than hot air.</div><div class=\"wv-exp-zh\">最好的情況是，他們的點子因此成真；最糟的情況是，形成一個只有空氣、什麼都沒有的投機泡沫。</div><div class=\"wv-tip\">💡 speculative bubble＝投機泡沫。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "Securities are rights to assets, mostly in the form of {0}.（股份，複數）",
+     "blanks": [
+      [
+       "shares"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"4\">🎬 回到影片 0:32</button><div class=\"wv-exp-en\">Securities are rights to assets, mostly in the form of shares. A share stands for a share in a company.</div><div class=\"wv-exp-zh\">有價證券是對資產的權利，大多是股票的形式。一張股票就代表一家公司的一部分。</div><div class=\"wv-tip\">💡 share＝股份、股票。</div></div>"
+    },
+    {
+     "q": "This is of course great for the {0}.（股東，複數）",
+     "blanks": [
+      [
+       "shareholders"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 1:06</button><div class=\"wv-exp-en\">This is of course great for the shareholders. A share which perhaps used to be worth 38 euros could now be worth a whole 50 euros.</div><div class=\"wv-exp-zh\">這對股東當然是好事。一張原本也許值 38 歐元的股票，現在可能值 50 歐元。</div><div class=\"wv-tip\">💡 shareholder＝股東。</div></div>"
+    },
+    {
+     "q": "If a company has a good {0}, investors will back it.（名聲）",
+     "blanks": [
+      [
+       "reputation"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"13\">🎬 回到影片 1:39</button><div class=\"wv-exp-en\">If a company has a good reputation, investors will back it. A company with a poor reputation or poor performance will have difficulty selling its shares.</div><div class=\"wv-exp-zh\">公司名聲好，投資人就會支持；名聲差或表現差的公司，股票就很難賣出去。</div><div class=\"wv-tip\">💡 reputation＝名聲。</div></div>"
+    },
+    {
+     "q": "Shareholders have to act quickly in order not to miss an {0}.（機會）",
+     "blanks": [
+      [
+       "opportunity"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"16\">🎬 回到影片 2:05</button><div class=\"wv-exp-en\">Shareholders therefore have to act quickly in order not to miss an opportunity.</div><div class=\"wv-exp-zh\">所以股東必須動作快，才不會錯過機會。</div><div class=\"wv-tip\">💡 miss an opportunity＝錯過機會。</div></div>"
+    },
+    {
+     "q": "And as is the case with bubbles, at some point, they will {0}.（破裂）",
+     "blanks": [
+      [
+       "burst"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"21\">🎬 回到影片 2:47</button><div class=\"wv-exp-en\">And as is the case with bubbles, at some point, they will burst.</div><div class=\"wv-exp-zh\">而泡沫就是這樣，總有一天會破掉。</div><div class=\"wv-tip\">💡 burst＝破裂（三態同形）。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>

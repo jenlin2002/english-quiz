@@ -24,7 +24,7 @@
   //       「🖼️ 完整畫面」可以切換看原本的整個畫面。沒有 W.yt 時用本站的 W.src 影片檔。
   const YTV = !!W.yt;
   const frame = YTV
-    ? '<div class="wv-frame wv-yt" id="wvFrame"><div class="wv-ytin" id="wvYtIn"><div id="wvYT"></div></div></div>' +
+    ? '<div class="wv-frame wv-yt' + (W.crop ? '' : ' land') + '" id="wvFrame"><div class="wv-ytin" id="wvYtIn"><div id="wvYT"></div></div></div>' +
       '<div class="wv-src">影片來源：YouTube「' + esc(W.channel || '') + '」<a href="https://www.youtube.com/watch?v=' + esc(W.yt) + '" target="_blank" rel="noopener">' + esc(W.ytTitle || W.title) + '</a>' +
       (W.crop ? ' <button type="button" class="wv-full" id="wvFull">🖼️ 完整畫面</button>' : '') + '</div>'
     : '<div class="wv-frame"><video id="wvVideo" src="' + esc(W.src) + '" poster="' + esc(W.poster) + '" preload="metadata" playsinline controls controlsList="nodownload"></video></div>';
@@ -83,7 +83,8 @@
             const on = e.data === 1;
             playState(on);
             clearInterval(timer);
-            if(on){ clearTimeout(hintT); if(cur >= 0) show(cur); timer = setInterval(() => onTick(P.time()), 100); }
+            if(on){ try{ yp.unloadModule('captions'); yp.unloadModule('cc'); }catch(_){}   // 關掉 YouTube 自己的字幕（本站有字幕）
+              clearTimeout(hintT); if(cur >= 0) show(cur); timer = setInterval(() => onTick(P.time()), 100); }
             else if(e.data === 0) show(-1);
           }
         }

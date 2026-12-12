@@ -9,6 +9,9 @@
 .wv-yt .wv-ytin{ position:absolute; left:0; width:100%; aspect-ratio:9/16; }
 .wv-yt .wv-ytin iframe{ width:100%; height:100%; display:block; border:0; }
 .wv-yt.full{ max-width:340px; }
+/* 一般橫式影片（沒有 crop）：16:9 整個顯示 */
+.wv-yt.land{ aspect-ratio:16/9; }
+.wv-yt.land .wv-ytin{ top:0; height:100%; aspect-ratio:auto; }
 .wv-src{ max-width:640px; margin:6px auto 0; font-size:12.5px; color:#9AA89C; text-align:center; }
 .wv-src a{ color:var(--chalk-yellow); }
 .wv-full{ border:1px solid var(--chalk-line); background:transparent; color:var(--paper); border-radius:14px; padding:1px 10px; margin-left:6px; cursor:pointer; font:inherit; font-size:12.5px; }
@@ -103,3 +106,5 @@
   .wv-bar .btn{ padding:6px 10px; font-size:13px; }
   .wv-now{ min-width:0; }
 }
+/* 目錄：初階／中階／高階的說明 */
+.wv-lvdesc{ color:rgba(255,255,255,.78); font-size:14px; margin:-6px 0 14px; }

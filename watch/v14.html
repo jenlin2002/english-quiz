@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜晶片是怎麼做出來的</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V14</div>
+  <h1>晶片是怎麼做出來的</h1>
+  <div class="subtitle">How To Make A Chip・科技・產業解說・高階（高中以上）・約 2 分 53 秒・19 段字幕・14 個單字・6 個片語・16 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>台灣最重要的產業——半導體！從沙子提煉矽、做成晶圓，再經過塗光阻、曝光、蝕刻、做電晶體、接導線，最後切割封裝。專有名詞很多，先看單字表再看影片會比較輕鬆；跟台積電有關的新聞常出現這些字。</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v14", "title": "晶片是怎麼做出來的", "yt": "4gt5jM6afj8", "channel": "Applied Materials", "ytTitle": "How To Make A Chip", "lines": [[0.7, 14.4, "How do you make a semiconductor chip? Semiconductors are an essential component of today's electronics. They are the brains of the devices we use every day.", "半導體晶片是怎麼做出來的？半導體是現今電子產品不可或缺的元件，是我們每天使用的裝置的大腦。"], [14.4, 22.2, "Applied Materials provides highly sophisticated equipment, software, and process technologies chipmakers need to manufacture semiconductor chips.", "應用材料公司提供晶片製造商生產半導體晶片所需的高度精密設備、軟體和製程技術。"], [22.2, 30.4, "Chips are manufactured in multi-billion-dollar fabrication plants called fabs, built on a surface called a wafer.", "晶片是在造價數十億美元、叫做「晶圓廠」的工廠裡製造的，做在一種叫做晶圓的表面上。"], [30.4, 35.6, "This wafer is made of pure silicon, the second most common element on Earth.", "晶圓是用純矽做的，矽是地球上含量第二多的元素。"], [35.6, 45.5, "Silicon is refined from sand into pure silicon dioxide. The silicon dioxide is then melted to yield silicon, which is then pulled to form a cylinder called a crystal ingot.", "矽是從沙子提煉成純二氧化矽，再把二氧化矽熔化得到矽，然後拉成一根圓柱，叫做晶棒。"], [45.5, 48.4, "The ingot is polished and then sliced into thin wafers.", "晶棒經過拋光，再切成薄薄的晶圓。"], [48.4, 62.2, "Epitaxy, or epi, is a pure crystalline silicon foundation deposited and grown on the wafer surface. Epi provides a precisely controlled layer on which the device can be built, protecting the device from the wafer.", "磊晶是在晶圓表面沉積、生長出來的一層純結晶矽基底。磊晶層提供一個精準控制的層面讓元件做在上面，並把元件和晶圓隔開保護。"], [62.2, 68.1, "Next, the wafer is spun and uniformly coated with a thick, light-sensitive liquid called photoresist.", "接著，晶圓一邊旋轉，一邊均勻塗上一層厚厚的感光液體，叫做光阻。"], [68.1, 79.1, "Then a pattern is created on the wafer. Circuit patterns are drawn on a clear stencil-like mask. These patterns are transferred to the photoresist using ultraviolet light.", "然後在晶圓上做出圖案。電路圖案畫在一片透明、像模板一樣的光罩上，再用紫外線把圖案轉印到光阻上。"], [79.1, 92.3, "Materials in unexposed areas are etched away, leaving a 3D circuit pattern on the wafer. These steps repeat multiple times and require precise measurement.", "沒有照到光的地方的材料被蝕刻掉，在晶圓上留下立體的電路圖案。這些步驟要重複很多次，而且需要精準的量測。"], [92.3, 102.3, "Now it is time to build the transistors on the wafer surface. The transistor is the fundamental building block of electronics. It is a switch, or gate, that controls the flow of electricity.", "現在要在晶圓表面做電晶體。電晶體是電子產品最基本的組成單元，它是一個開關（或稱閘），控制電流的流動。"], [102.3, 112.0, "Advanced chips can contain as many as 15 billion transistors. Switching a gate open allows current to flow through a channel from a source to a drain.", "先進的晶片可以有多達 150 億個電晶體。把閘打開，電流就能經過通道，從源極流到汲極。"], [112.0, 120.5, "Etch and deposition steps form the transistor. Ion implantation and thermal steps improve transistor speed by modifying the silicon to conduct current faster.", "蝕刻和沉積步驟做出電晶體；離子植入和熱處理步驟則改變矽的性質，讓電流傳導更快，提升電晶體的速度。"], [120.5, 126.9, "Wires connect multiple transistors to one another and route electronic signals in and out of the chip.", "導線把許多電晶體互相連起來，把電子訊號傳進、傳出晶片。"], [126.9, 136.4, "Wires are created by patterning and etching circuit lines, then filling them with metal. A single chip can contain more than 50 miles of wiring spanning multiple levels.", "導線的做法是先做出電路線的圖案並蝕刻，再填入金屬。一顆晶片裡的導線可以超過 50 英里長，分布在好幾層。"], [136.4, 146.2, "Individual steps are monitored and controlled in the manufacturing sequence to verify the target properties are met.", "製造過程中每個步驟都會被監控，確認有達到目標規格。"], [146.2, 156.5, "By the time the wafer is finished being processed, the wafer surface is covered with multiple semiconductors. The wafer is cut into individual semiconductor chips.", "等晶圓處理完成，表面就布滿了許多半導體，再把晶圓切成一顆顆的半導體晶片。"], [156.5, 165.2, "The final step is packaging. Each chip is placed on a lead frame and then over-molded with plastic to protect the chip.", "最後一步是封裝：每顆晶片放在導線架上，再用塑膠包覆保護。"], [165.2, 173.8, "The chips are now ready to be used in computers, mobile devices, automobiles, and other electronic devices we use every day.", "現在這些晶片可以用在電腦、行動裝置、汽車和其他我們每天用的電子產品裡了。"]], "words": [{"w": "semiconductor", "pos": "n.", "zh": "半導體", "forms": ["semiconductor", "Semiconductors"], "ex": "Taiwan is famous for making semiconductors.", "exzh": "台灣以生產半導體聞名。"}, {"w": "component", "pos": "n.", "zh": "零件；元件", "forms": ["component"], "ex": "The battery is an important component of a phone.", "exzh": "電池是手機重要的零件。"}, {"w": "device", "pos": "n.", "zh": "裝置；設備", "forms": ["devices"], "ex": "Please turn off all electronic devices.", "exzh": "請關掉所有電子裝置。"}, {"w": "manufacture", "pos": "v.", "zh": "（大量）製造", "forms": ["manufacture", "manufactured"], "ex": "This factory manufactures bicycles.", "exzh": "這家工廠生產腳踏車。"}, {"w": "wafer", "pos": "n.", "zh": "晶圓；薄餅", "forms": ["wafer", "wafers"], "ex": "Each wafer can hold hundreds of chips.", "exzh": "每片晶圓上可以做幾百顆晶片。"}, {"w": "silicon", "pos": "n.", "zh": "矽", "forms": ["silicon"], "ex": "Computer chips are made of silicon.", "exzh": "電腦晶片是用矽做的。"}, {"w": "element", "pos": "n.", "zh": "元素", "forms": ["element"], "ex": "Oxygen is the most common element in the Earth's crust.", "exzh": "氧是地殼中最常見的元素。"}, {"w": "polish", "pos": "v.", "zh": "磨光；拋光", "forms": ["polished"], "ex": "He polished his shoes until they shone.", "exzh": "他把鞋子擦到發亮。"}, {"w": "pattern", "pos": "n.", "zh": "圖案；模式", "forms": ["pattern", "patterns"], "ex": "I like the flower pattern on your dress.", "exzh": "我喜歡你洋裝上的花朵圖案。"}, {"w": "circuit", "pos": "n.", "zh": "電路", "forms": ["circuit"], "ex": "The light went out because of a broken circuit.", "exzh": "燈因為電路壞了而熄滅。"}, {"w": "ultraviolet", "pos": "adj.", "zh": "紫外線的", "forms": ["ultraviolet"], "ex": "Ultraviolet light can hurt your eyes.", "exzh": "紫外線會傷害眼睛。"}, {"w": "transistor", "pos": "n.", "zh": "電晶體", "forms": ["transistors", "transistor"], "ex": "A modern chip has billions of transistors.", "exzh": "現代的晶片有幾十億個電晶體。"}, {"w": "electricity", "pos": "n.", "zh": "電；電力", "forms": ["electricity"], "ex": "Metal wires carry electricity.", "exzh": "金屬線可以導電。"}, {"w": "packaging", "pos": "n.", "zh": "包裝；（晶片）封裝", "forms": ["packaging"], "ex": "The packaging of this toy is too big.", "exzh": "這個玩具的包裝太大了。"}], "phrases": [{"p": "be made of", "zh": "由……做成（看得出原料）", "form": "made of", "i": 3, "note": "be made from 是「看不出原料」：Paper is made from wood.", "ex": [["This table is made of wood.", "這張桌子是木頭做的。"]]}, {"p": "slice ... into", "zh": "把……切成", "form": "sliced into", "i": 5, "note": "slice＝切成薄片；cut ... into pieces＝切成塊。", "ex": [["Mom sliced the cake into eight pieces.", "媽媽把蛋糕切成八片。"]]}, {"p": "building block", "zh": "基本組成單元", "form": "building block", "i": 10, "note": "原本是「積木」，引申為構成某物的基本單位。", "ex": [["Words are the building blocks of language.", "單字是語言的基本單元。"]]}, {"p": "as many as", "zh": "多達", "form": "as many as", "i": 11, "note": "強調數量很多：as many as + 數字 + 可數名詞。", "ex": [["As many as 500 people came to the concert.", "多達 500 人來聽音樂會。"]]}, {"p": "one another", "zh": "彼此；互相", "form": "one another", "i": 13, "note": "和 each other 意思一樣。", "ex": [["The students helped one another.", "學生們互相幫忙。"]]}, {"p": "by the time", "zh": "到……的時候", "form": "By the time", "i": 16, "note": "by the time + 子句：By the time we arrived, the movie had started.", "ex": [["By the time I got home, it was dark.", "我到家的時候，天已經黑了。"]]}]};
+window.GQUIZ = {
+ "label": "Watch V14",
+ "title": "看影片學英文 晶片是怎麼做出來的",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（6 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Where are chips manufactured?</div>",
+     "opts": [
+      "In small home workshops",
+      "In fabrication plants called fabs",
+      "In computer stores",
+      "In sand mines"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 0:22</button><div class=\"wv-exp-en\">Chips are manufactured in multi-billion-dollar fabrication plants called fabs, built on a surface called a wafer.</div><div class=\"wv-exp-zh\">晶片是在造價數十億美元、叫做「晶圓廠」的工廠裡製造的，做在一種叫做晶圓的表面上。</div><div class=\"wv-tip\">💡 manufactured in multi-billion-dollar <b>fabrication plants called fabs</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What is a wafer made of?</div>",
+     "opts": [
+      "Pure silicon",
+      "Plastic",
+      "Copper",
+      "Glass"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 0:30</button><div class=\"wv-exp-en\">This wafer is made of pure silicon, the second most common element on Earth.</div><div class=\"wv-exp-zh\">晶圓是用純矽做的，矽是地球上含量第二多的元素。</div><div class=\"wv-tip\">💡 This wafer is made of <b>pure silicon</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What is silicon refined from?</div>",
+     "opts": [
+      "Water",
+      "Sand",
+      "Oil",
+      "Gold"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"4\">🎬 回到影片 0:35</button><div class=\"wv-exp-en\">Silicon is refined from sand into pure silicon dioxide. The silicon dioxide is then melted to yield silicon, which is then pulled to form a cylinder called a crystal ingot.</div><div class=\"wv-exp-zh\">矽是從沙子提煉成純二氧化矽，再把二氧化矽熔化得到矽，然後拉成一根圓柱，叫做晶棒。</div><div class=\"wv-tip\">💡 Silicon is refined from <b>sand</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What kind of light is used to transfer circuit patterns to the photoresist?</div>",
+     "opts": [
+      "Red light",
+      "Sunlight",
+      "Ultraviolet light",
+      "Infrared light"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 1:08</button><div class=\"wv-exp-en\">Then a pattern is created on the wafer. Circuit patterns are drawn on a clear stencil-like mask. These patterns are transferred to the photoresist using ultraviolet light.</div><div class=\"wv-exp-zh\">然後在晶圓上做出圖案。電路圖案畫在一片透明、像模板一樣的光罩上，再用紫外線把圖案轉印到光阻上。</div><div class=\"wv-tip\">💡 transferred to the photoresist using <b>ultraviolet light</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does a transistor do?</div>",
+     "opts": [
+      "It stores pictures.",
+      "It controls the flow of electricity like a switch.",
+      "It cools down the chip.",
+      "It cuts the wafer."
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"10\">🎬 回到影片 1:32</button><div class=\"wv-exp-en\">Now it is time to build the transistors on the wafer surface. The transistor is the fundamental building block of electronics. It is a switch, or gate, that controls the flow of electricity.</div><div class=\"wv-exp-zh\">現在要在晶圓表面做電晶體。電晶體是電子產品最基本的組成單元，它是一個開關（或稱閘），控制電流的流動。</div><div class=\"wv-tip\">💡 It is a <b>switch</b>, or gate, that controls the flow of electricity.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What is the final step in making a chip?</div>",
+     "opts": [
+      "Polishing",
+      "Etching",
+      "Packaging",
+      "Melting"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"17\">🎬 回到影片 2:36</button><div class=\"wv-exp-en\">The final step is packaging. Each chip is placed on a lead frame and then over-molded with plastic to protect the chip.</div><div class=\"wv-exp-zh\">最後一步是封裝：每顆晶片放在導線架上，再用塑膠包覆保護。</div><div class=\"wv-tip\">💡 The final step is <b>packaging</b>.</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字意思（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Semiconductors are an essential <b>component</b> of today's electronics.</div>",
+     "opts": [
+      "元件",
+      "價格",
+      "工廠",
+      "問題"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"0\">🎬 回到影片 0:00</button><div class=\"wv-exp-en\">How do you make a semiconductor chip? Semiconductors are an essential component of today&#x27;s electronics. They are the brains of the devices we use every day.</div><div class=\"wv-exp-zh\">半導體晶片是怎麼做出來的？半導體是現今電子產品不可或缺的元件，是我們每天使用的裝置的大腦。</div><div class=\"wv-tip\">💡 component＝零件、元件。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">...highly <b>sophisticated</b> equipment...</div>",
+     "opts": [
+      "精密複雜的",
+      "老舊的",
+      "便宜的",
+      "簡單的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"1\">🎬 回到影片 0:14</button><div class=\"wv-exp-en\">Applied Materials provides highly sophisticated equipment, software, and process technologies chipmakers need to manufacture semiconductor chips.</div><div class=\"wv-exp-zh\">應用材料公司提供晶片製造商生產半導體晶片所需的高度精密設備、軟體和製程技術。</div><div class=\"wv-tip\">💡 sophisticated＝精密複雜的、高級的。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">The transistor is the <b>fundamental</b> building block of electronics.</div>",
+     "opts": [
+      "基本的",
+      "額外的",
+      "昂貴的",
+      "危險的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"10\">🎬 回到影片 1:32</button><div class=\"wv-exp-en\">Now it is time to build the transistors on the wafer surface. The transistor is the fundamental building block of electronics. It is a switch, or gate, that controls the flow of electricity.</div><div class=\"wv-exp-zh\">現在要在晶圓表面做電晶體。電晶體是電子產品最基本的組成單元，它是一個開關（或稱閘），控制電流的流動。</div><div class=\"wv-tip\">💡 fundamental＝基本的、根本的。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Individual steps are <b>monitored</b> and controlled...</div>",
+     "opts": [
+      "監控",
+      "忽略",
+      "加速",
+      "取消"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"15\">🎬 回到影片 2:16</button><div class=\"wv-exp-en\">Individual steps are monitored and controlled in the manufacturing sequence to verify the target properties are met.</div><div class=\"wv-exp-zh\">製造過程中每個步驟都會被監控，確認有達到目標規格。</div><div class=\"wv-tip\">💡 monitor＝監控；也當名詞「螢幕」。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">...to <b>verify</b> the target properties are met.</div>",
+     "opts": [
+      "確認",
+      "改變",
+      "降低",
+      "隱藏"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"15\">🎬 回到影片 2:16</button><div class=\"wv-exp-en\">Individual steps are monitored and controlled in the manufacturing sequence to verify the target properties are met.</div><div class=\"wv-exp-zh\">製造過程中每個步驟都會被監控，確認有達到目標規格。</div><div class=\"wv-tip\">💡 verify＝確認、驗證。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "They are the {0} of the devices we use every day.（大腦，複數）",
+     "blanks": [
+      [
+       "brains"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"0\">🎬 回到影片 0:00</button><div class=\"wv-exp-en\">How do you make a semiconductor chip? Semiconductors are an essential component of today&#x27;s electronics. They are the brains of the devices we use every day.</div><div class=\"wv-exp-zh\">半導體晶片是怎麼做出來的？半導體是現今電子產品不可或缺的元件，是我們每天使用的裝置的大腦。</div><div class=\"wv-tip\">💡 晶片就像裝置的大腦。</div></div>"
+    },
+    {
+     "q": "Silicon is the second most common {0} on Earth.（元素）",
+     "blanks": [
+      [
+       "element"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 0:30</button><div class=\"wv-exp-en\">This wafer is made of pure silicon, the second most common element on Earth.</div><div class=\"wv-exp-zh\">晶圓是用純矽做的，矽是地球上含量第二多的元素。</div><div class=\"wv-tip\">💡 element＝元素。</div></div>"
+    },
+    {
+     "q": "The ingot is polished and then {0} into thin wafers.（切成薄片，過去分詞）",
+     "blanks": [
+      [
+       "sliced"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 0:45</button><div class=\"wv-exp-en\">The ingot is polished and then sliced into thin wafers.</div><div class=\"wv-exp-zh\">晶棒經過拋光，再切成薄薄的晶圓。</div><div class=\"wv-tip\">💡 slice → sliced。</div></div>"
+    },
+    {
+     "q": "Advanced chips can contain as many as 15 {0} transistors.（十億）",
+     "blanks": [
+      [
+       "billion"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"11\">🎬 回到影片 1:42</button><div class=\"wv-exp-en\">Advanced chips can contain as many as 15 billion transistors. Switching a gate open allows current to flow through a channel from a source to a drain.</div><div class=\"wv-exp-zh\">先進的晶片可以有多達 150 億個電晶體。把閘打開，電流就能經過通道，從源極流到汲極。</div><div class=\"wv-tip\">💡 15 billion＝150 億；數字後面的 billion 不加 s。</div></div>"
+    },
+    {
+     "q": "The final step is {0}.（封裝）",
+     "blanks": [
+      [
+       "packaging"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"17\">🎬 回到影片 2:36</button><div class=\"wv-exp-en\">The final step is packaging. Each chip is placed on a lead frame and then over-molded with plastic to protect the chip.</div><div class=\"wv-exp-zh\">最後一步是封裝：每顆晶片放在導線架上，再用塑膠包覆保護。</div><div class=\"wv-tip\">💡 packaging＝包裝、封裝。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>

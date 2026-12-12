@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 E = lambda s: html.escape(str(s), quote=True)
-V = '20261212c'
+V = '20261212f'
 
 
 def fmt(s):
@@ -123,6 +123,53 @@ window.GQUIZ = %(gq)s;
     print('寫入', out, '%d 題' % n)
 
 
+LEVELS = [
+    ('初階', '🍔 初階：日常生活（食衣住行）', '國中程度。生活對話，語速較慢；題目附中文。'),
+    ('中階', '🦓 中階：自然與動物', '國中進階～高中。紀錄片、科普旁白，用第三人稱介紹主題；題目附中文。'),
+    ('高階', '📈 高階：商業、科技、時事新聞', '高中以上。財經解說、科技產業、新聞報導，原速；題目只有英文。'),
+]
+
+
+def build_index():
+    """依 wv_vNN.py 的 level（初階／中階／高階開頭）重寫 watch/index.html 的影片卡片。"""
+    import glob, re
+    vids = []
+    for p in sorted(glob.glob(os.path.join(HERE, 'wv_v*.py'))):
+        v = importlib.import_module(os.path.basename(p)[:-3]).VIDEO
+        vids.append(v)
+    out = []
+    for key, head, desc in LEVELS:
+        group = [v for v in vids if v['level'].startswith(key)]
+        if not group:
+            continue
+        out.append('  <div class="section-title">%s</div>\n  <p class="wv-lvdesc">%s</p>\n  <div class="wv-cards">' % (head, desc))
+        for v in group:
+            n = sum(len(s['items']) for s in v['quiz'])
+            dur = int(v['lines'][-1][1])
+            img = 'media/%s.jpg' % v['id'] if os.path.exists(os.path.join(ROOT, 'watch', 'media', v['id'] + '.jpg')) \
+                else 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % v['yt']
+            m = re.search(r'（(.+)）', v['level'])
+            lv = m.group(1) if m else v['level']
+            out.append('''    <a class="wv-card" href="%s.html">
+      <img src="%s" alt="" loading="lazy">
+      <div class="wc-b">
+        <div class="wc-no">VIDEO %d · %s</div>
+        <div class="wc-t">%s</div>
+        <div class="wc-d">%s・%s・%d 個單字、%d 個片語、%d 題</div>
+      </div>
+    </a>''' % (v['id'], img, int(v['id'][1:]), fmt(dur), E(v['title']), E(lv), E(v['topic']), len(v['words']), len(v['phrases']), n))
+        out.append('  </div>')
+    path = os.path.join(ROOT, 'watch', 'index.html')
+    with open(path, encoding='utf-8') as f:
+        s = f.read()
+    a, b = s.index('<!-- CARDS-START -->'), s.index('<!-- CARDS-END -->')
+    s = s[:a] + '<!-- CARDS-START -->\n' + '\n'.join(out) + '\n  ' + s[b:]
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(s)
+    print('寫入', path, '%d 部影片' % len(vids))
+
+
 if __name__ == '__main__':
     for a in sys.argv[1:] or ['v01']:
         build(importlib.import_module('wv_' + a).VIDEO)
+    build_index()
