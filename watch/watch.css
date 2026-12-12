@@ -25,6 +25,24 @@
 .wv-bar .btn{ margin:0; padding:7px 14px; font-size:14px; }
 .wv-now{ color:#9AA89C; font-size:13px; min-width:150px; }
 
+/* 左邊影片、右邊字幕（像 VoiceTube）；900px 以下改成上下排 */
+.wrap.wv-wide{ max-width:1240px; }
+.wrap.wv-wide > .part, .wrap.wv-wide > #gquiz{ max-width:900px; margin-left:auto; margin-right:auto; }
+.wv-stage{ display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(0, 1fr); gap:18px; align-items:start; margin:0 0 26px; }
+.wv-stage .wv-box{ margin:0; }
+.wv-right{ display:flex; flex-direction:column; background:var(--paper); color:var(--ink); border-radius:16px; padding:10px 10px 10px 14px; min-height:420px; }
+.wv-rhead{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; padding:2px 4px 6px; font-size:16px; }
+.wv-right #wvLines{ position:relative; flex:1; min-height:0; overflow-y:auto; padding-right:6px; scrollbar-width:thin; }
+.wv-right .wv-hide{ position:sticky; top:0; z-index:2; background:var(--paper); margin:0; padding:2px 0 8px; }
+.wv-right .wv-line{ cursor:pointer; padding:8px 12px; margin:6px 0; }
+.wv-right .wv-line:hover{ border-color:#C9952B; }
+.wv-right .wv-line .en{ font-size:15.5px; }
+.wv-right .wv-line .zh{ font-size:14px; }
+@media (max-width:900px){
+  .wv-stage{ grid-template-columns:1fr; gap:12px; }
+  .wv-right{ height:58vh; min-height:320px; }
+}
+
 /* 逐段學習 */
 .wv-hide{ margin:4px 0 10px; }
 .wv-hide button{ color:var(--ink); border-color:var(--line); margin:0 6px 0 0; }

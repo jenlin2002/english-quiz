@@ -126,6 +126,14 @@
     sub.querySelector('.zh').textContent = i < 0 ? '' : L[i][3];
     $('wvNow').textContent = i < 0 ? '' : '第 ' + (i + 1) + ' / ' + L.length + ' 段（' + fmt(L[i][0]) + '）';
     document.querySelectorAll('.wv-line').forEach((el, k) => el.classList.toggle('on', k === i));
+    follow(i);
+  }
+  // 右邊字幕面板：目前這一段捲到面板上方約 1/4 的位置（只捲面板，不捲整頁）；自己手動捲的話先停 5 秒
+  let holdUntil = 0;
+  function follow(i){
+    const box = $('wvLines'), el = box && box.querySelector('.wv-line[data-i="' + i + '"]');
+    if(!el || Date.now() < holdUntil || box.scrollHeight <= box.clientHeight + 4) return;
+    box.scrollTo({ top: Math.max(0, el.offsetTop - box.clientHeight * 0.22), behavior: 'smooth' });
   }
   function playLine(i, opts){
     if(i < 0 || i >= L.length) return;
@@ -169,8 +177,20 @@
   box.addEventListener('click', e => {
     const pl = e.target.closest('.wv-pl'); if(pl){ playLine(+pl.dataset.i, { only: !loop }); return; }
     const mic = e.target.closest('.wv-mic'); if(mic){ listen(+mic.dataset.i, mic); return; }
-    const t = e.target.closest('.en, .zh'); if(t) t.classList.toggle('peek');
+    // 遮住的字：點一下偷看；其他地方：從這一句開始播（接著往下播）
+    const t = e.target.closest('.en, .zh');
+    if(t && box.classList.contains(t.classList.contains('en') ? 'hide-en' : 'hide-zh') && !t.classList.contains('peek')){ t.classList.add('peek'); return; }
+    if(e.target.closest('.wv-res, button')) return;
+    const ln = e.target.closest('.wv-line'); if(ln){ holdUntil = 0; playLine(+ln.dataset.i); }
   });
+  ['wheel', 'touchmove'].forEach(ev => box.addEventListener(ev, () => { holdUntil = Date.now() + 5000; }, { passive: true }));
+  // 右邊面板的高度跟左邊影片區一樣（寬螢幕左右並排時）；窄螢幕上下排，面板固定高度
+  const right = $('wvRight'), left = $('wvPlayer');
+  if(right && left){
+    const fit = () => { right.style.height = innerWidth > 900 ? Math.max(420, left.offsetHeight) + 'px' : ''; };
+    fit(); addEventListener('resize', fit);
+    if(window.ResizeObserver) new ResizeObserver(fit).observe(left);
+  }
 
   // 🎤 跟讀：用瀏覽器語音辨識，比對唸對的字
   const words = s => s.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);

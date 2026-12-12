@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 E = lambda s: html.escape(str(s), quote=True)
-V = '20261212b'
+V = '20261212c'
 
 
 def fmt(s):
@@ -57,26 +57,28 @@ def build(v):
 <link rel="stylesheet" href="watch.css?v=%(V)s">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap wv-wide">
   <div class="top-links">
     <a class="home-link" href="index.html">← 看影片學英文目錄</a>
   </div>
   <div class="eyebrow">WATCH &amp; LEARN · %(VID)s</div>
   <h1>%(title)s</h1>
   <div class="subtitle">%(en)s・%(topic)s・%(level)s・約 %(mins)s・%(nl)d 段字幕・%(nw)d 個單字・%(np)d 個片語・%(n)d 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
   <section class="part">
     <p>%(about)s</p>
     <ol class="wv-steps">
       <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
-      <li><b>逐段學習</b>：一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
-      <li><b>單字與片語</b>：影片裡的重點字（稿子裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
       <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
     </ol>
-  </section>
-  <div id="wvPlayer"></div>
-  <section class="part">
-    <h2>📜 逐段學習</h2>
-    <div id="wvLines"></div>
   </section>
   <section class="part">
     <h2>📖 重點單字</h2>
