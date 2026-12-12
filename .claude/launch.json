@@ -32,6 +32,12 @@
       "port": 8533
     },
     {
+      "name": "vocab-king-h",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8769", "--directory", "H:\\githubdata\\vocab-king"],
+      "port": 8769
+    },
+    {
       "name": "home-h",
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8768", "--directory", "H:\\githubdata\\jenlin2002.github.io"],

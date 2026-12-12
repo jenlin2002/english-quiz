@@ -89,7 +89,7 @@ def build(v):
     <h2>🔑 重點片語</h2>
     <div id="wvPhrases"></div>
   </section>
-  <section class="part">
+  <section class="part" data-dict-quiz-only>
     <h2>✏️ 小測驗</h2>
     <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
     <div id="gquiz"></div>
@@ -101,6 +101,7 @@ window.GQUIZ = %(gq)s;
 </script>
 <script src="watch.js?v=%(V)s"></script>
 <script src="../grammar2/gquiz.js?v=20261206a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
 <script src="../points.js"></script>
 </body>
 </html>

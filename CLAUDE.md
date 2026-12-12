@@ -324,6 +324,7 @@
   - 曾經先把 mp4 壓縮後放在本站（16 MB），同一天改成嵌入 YouTube 後刪掉了。找不到 YouTube 原片時，`build_watch.py` 仍支援本站影片檔（資料檔用 `src`／`poster`，**單檔要小於 24 MB**；ffmpeg 用 Python 套件 imageio-ffmpeg 附的）。
 - 字稿的時間點有幾段差 1～2 秒，已照原片逐字亮起的字幕逐段對過（每 0.5 秒截字幕條看；腳本在當次 scratchpad，不在 repo）。
 - **版面像 VoiceTube（2026-12-12 使用者給截圖要求「影片在左邊，文字在右邊，同步顯示播放」）**：`.wv-stage` 左邊影片＋影片下方字幕與按鈕，右邊「📜 字幕」面板（高度跟左邊一樣，面板自己捲動）；播放時目前那一段亮起、自動捲到面板上方約 1/4（只捲面板，手動捲的話停 5 秒不跟）；點句子任何地方就從那句開始接著播，▶ 時間按鈕是只播那一段。頁面 `.wrap.wv-wide` 寬 1240px，其他區塊維持 900px 置中；900px 以下改上下排，字幕面板高 58vh。
+- **查字典（2026-12-12 使用者要求）**：小測驗那一區 `section[data-dict-quiz-only]` 送出前不能查，字幕、單字表、片語隨時可以查（首頁 repo `dict/dict.js` 的 gquiz 規則：頁面有 `[data-dict-quiz-only]` 就只擋那一區，其他 gquiz 頁面照舊擋整頁）。影片頁直接載入 `/dict/dict.js?v=20261212a`（放在 points.js 前面，避開 points.js 載的舊快取版）。
 - 頁面功能（`watch/watch.js`、`watch/watch.css`，版本 `20261212c`；播放器兩種：有 `yt` 用 YouTube IFrame API〔每 0.1 秒讀時間〕，否則用 `<video>`）：影片下方字幕（中英／英文／中文／不顯示，記在 `wvSub`）、0.75 倍速、上一段／下一段、🔁 單段重複；逐段學習（▶ 只播這一段、遮中文／遮英文〔點一下偷看〕、🎤 跟讀＝瀏覽器語音辨識比對唸對幾％，沒聽到的字標紅；不支援的瀏覽器不顯示）；稿子裡的重點字、片語用黃色標出；單字、片語 🔊 裝置語音、🎬 回到影片原句、☆ 存字卡（登入後）。測驗用 `grammar2/gquiz.js`（label `Watch V01`、mode「看影片學英文」），詳解每題有「🎬 回到影片」。
 - 產生：資料檔 `tools/watch_gen/wv_vNN.py`（VIDEO：lines〔開始秒, 結束秒, 英文, 中文〕、words、phrases、quiz）→ `python tools/watch_gen/build_watch.py vNN`（會檢查每個單字、片語在稿子裡找得到）。英文、中文字稿照使用者給的；單字中文、例句、片語說明、題目是本站自編。
 - 首頁 repo 的學習進度對照表 `tools/progress/build_catalog.py` 多一個 hub「看影片」（掃 `watch/vNN.html`），已重跑。**新做影片後要重跑再 Push 首頁 repo。**
@@ -349,7 +350,7 @@
 ## 全站字典（2026-11-18 使用者要求，手機雲端版）
 
 - 各單元的英文（文章、文法講解、對話、投影片、單字卡、測驗解答）都能查字典：電腦**點兩下**英文字、手機平板**長按**（選取 1～3 個英文字會出現「🔍 查字典」按鈕）→ 小框顯示中文意思、程度（國中／高中）、原形（went→go、bears→bear）、🔊 發音（瀏覽器語音，沒有語音的裝置不會出錯）、☆ 存字卡、劍橋／Yahoo 外部字典、📖 字典頁、✏️ 自己加字卡（外部字典查到的意思可以貼上、改好再存成字卡）。
-- **測驗還沒送出成績時不能查**（跳出「🔒 測驗還沒送出成績，先不能查字典喔！」）；送出後看解答、訂正中可以查（一題一題的英文測驗系統、美式生活館是「這一題還沒送出」不能查）。判斷寫在 `/dict/dict.js` 的 `blocked()`：段考題庫 `#examSubmitBtn`＋body `exam-locked`／`.q.fixing`、文法與單字測驗 `[data-act="submit"]`、每週測驗 `#nextBtn` 的 `data-fk-stage="pick"`、圖解單字 `#go`「送出成績」、fixkit 的 `kit.status==='open'`＋`kit.box`、美式生活館 `.qtop` 那一題的 `button.next` 還沒啟用。**新做的測驗**：照這些既有寫法就會自動擋；不一樣的寫法用 `(window.DictGuard = window.DictGuard || []).push(el => 要擋就回 true)`。不想被查的區塊加 `data-dict-off`。
+- **測驗還沒送出成績時不能查**（跳出「🔒 測驗還沒送出成績，先不能查字典喔！」）；送出後看解答、訂正中可以查（一題一題的英文測驗系統、美式生活館是「這一題還沒送出」不能查）。判斷寫在 `/dict/dict.js` 的 `blocked()`：段考題庫 `#examSubmitBtn`＋body `exam-locked`／`.q.fixing`、文法與單字測驗 `[data-act="submit"]`、每週測驗 `#nextBtn` 的 `data-fk-stage="pick"`、圖解單字 `#go`「送出成績」、fixkit 的 `kit.status==='open'`＋`kit.box`、美式生活館 `.qtop` 那一題的 `button.next` 還沒啟用。**新做的測驗**：照這些既有寫法就會自動擋；不一樣的寫法用 `(window.DictGuard = window.DictGuard || []).push(el => 要擋就回 true)`。不想被查的區塊加 `data-dict-off`。**只擋測驗區**（2026-12-12）：頁面有 `[data-dict-quiz-only]` 時，gquiz 和圖解單字的規則只擋那個元素裡面（看影片學英文 `section[data-dict-quiz-only]`、圖解單字 `#view`），沒有這個屬性的頁面照舊擋整頁；這兩種頁面直接載 `/dict/dict.js?v=20261212a`。
 - 字典資料 `/dict/data/a.json～z.json`（首頁 repo，約 3.6 萬個常用字＋2.8 萬個變化形，共 2.7 MB，查哪個字母才下載那一份）、`zh.json`（中文查英文用）；由首頁 repo `tools/dict/build_dict.py` 從 ECDICT（MIT 授權，`dict/data/LICENSE-ECDICT.txt`）產生，中文用 OpenCC s2twp 轉台灣繁體。
 - 字典頁 `/dict/`（首頁右上角「🔍 查字典」、App 入口、我的字卡頁上方都有連結）：輸入英文（列出開頭相同的字）或中文（列出意思裡有這個詞的字）查；「🕘 查詢紀錄」（`/dict/#hist`）看自己查過哪些字、查了幾次，可排序、存字卡、刪除。
 - 查詢紀錄：先存這台裝置（localStorage `dictHist:<登入者>`），有登入憑證時批次送到存摺試算表「查詢紀錄」分頁（Code.gs `dictlog／dictlist／dictdel`，`dictQ:<登入者>` 是還沒送出的佇列）。**要重新部署 Apps Script 才會同步到雲端**，沒部署前只記在各裝置。
