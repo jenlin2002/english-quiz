@@ -1,0 +1,87 @@
+/* 看影片學英文（watch/）：沿用 grammar2/grammar.css 的黑板綠＋紙張色 */
+.wv-steps{ margin-top:8px; }
+.wv-desc{ color:var(--ink-soft); font-size:13.5px; }
+.wv-box{ background:var(--chalk-deep); border:1px solid var(--chalk-line); border-radius:16px; padding:14px; margin:0 0 22px; }
+.wv-frame{ max-width:640px; margin:0 auto; }
+.wv-frame video{ width:100%; display:block; border-radius:10px; background:#000; aspect-ratio:720/536; }
+/* YouTube：容器只露出原片中間的畫面（比例、位移由 watch.js 依 WATCH.crop 設定）；.full 看完整直式畫面 */
+.wv-yt{ position:relative; overflow:hidden; border-radius:10px; background:#000; }
+.wv-yt .wv-ytin{ position:absolute; left:0; width:100%; aspect-ratio:9/16; }
+.wv-yt .wv-ytin iframe{ width:100%; height:100%; display:block; border:0; }
+.wv-yt.full{ max-width:340px; }
+.wv-src{ max-width:640px; margin:6px auto 0; font-size:12.5px; color:#9AA89C; text-align:center; }
+.wv-src a{ color:var(--chalk-yellow); }
+.wv-full{ border:1px solid var(--chalk-line); background:transparent; color:var(--paper); border-radius:14px; padding:1px 10px; margin-left:6px; cursor:pointer; font:inherit; font-size:12.5px; }
+.wv-sub, .wv-line, .wv-words, .wv-exp, .wv-q{ font-family:'Noto Sans TC', sans-serif; }
+.wv-sub{ max-width:640px; margin:10px auto 4px; min-height:58px; text-align:center; }
+.wv-sub .en{ font-size:18px; font-weight:700; color:#fff; line-height:1.45; }
+.wv-sub .zh{ font-size:15px; color:var(--chalk-yellow); margin-top:2px; }
+.wv-sub[data-mode="en"] .zh, .wv-sub[data-mode="zh"] .en, .wv-sub[data-mode="none"] .en, .wv-sub[data-mode="none"] .zh{ display:none; }
+.wv-sub[data-mode="none"]::after{ content:'🎧 字幕關掉了，只用聽的'; color:#9AA89C; font-size:13px; }
+.wv-bar{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; margin-top:8px; font-size:13.5px; color:#C9D3CB; }
+.wv-grp button, .wv-hide button{ border:1px solid var(--chalk-line); background:transparent; color:var(--paper); border-radius:16px; padding:3px 11px; margin-left:4px; cursor:pointer; font:inherit; font-size:13px; }
+.wv-grp button.on, .wv-hide button.on{ background:var(--chalk-yellow); color:var(--chalk-bg); border-color:var(--chalk-yellow); font-weight:700; }
+.wv-grp{ margin:0 6px; }
+.wv-bar .btn{ margin:0; padding:7px 14px; font-size:14px; }
+.wv-now{ color:#9AA89C; font-size:13px; min-width:150px; }
+
+/* 逐段學習 */
+.wv-hide{ margin:4px 0 10px; }
+.wv-hide button{ color:var(--ink); border-color:var(--line); margin:0 6px 0 0; }
+.wv-line{ border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; background:#fff; transition:border-color .15s, background .15s; }
+.wv-line.on{ border-color:#C9952B; background:#FFF8E6; box-shadow:0 0 0 2px #E8B94A55; }
+.wv-lh{ display:flex; gap:8px; margin-bottom:4px; }
+.wv-pl, .wv-mic, .wv-say, .wv-go{ border:1px solid var(--line); background:#fff; border-radius:8px; padding:2px 9px; cursor:pointer; font:inherit; font-size:13.5px; color:var(--ink); }
+.wv-pl{ font-family:'Space Mono', monospace; font-weight:700; }
+.wv-mic.rec{ background:var(--ng); color:#fff; border-color:var(--ng); animation:wvpulse 1s infinite; }
+@keyframes wvpulse{ 50%{ opacity:.6; } }
+.wv-line .en{ font-size:16.5px; line-height:1.6; }
+.wv-line .zh{ color:var(--ink-soft); font-size:14.5px; }
+.wv-line mark, .wv-quote mark{ background:#FBE7A9; color:inherit; border-radius:3px; padding:0 2px; }
+#wvLines.hide-zh .zh:not(.peek), #wvLines.hide-en .en:not(.peek){ color:transparent; background:#E6E0CE; border-radius:6px; cursor:pointer; user-select:none; }
+#wvLines.hide-en .en:not(.peek) mark{ background:transparent; color:transparent; }
+.wv-res:empty{ display:none; }
+.wv-res{ margin-top:6px; padding-top:6px; border-top:1px dashed var(--line); }
+.wv-score{ font-weight:900; }
+.wv-score.good{ color:var(--ok); } .wv-score.mid{ color:#B27A12; } .wv-score.low{ color:var(--ng); }
+.wv-check{ font-size:15px; }
+.wv-check .miss{ color:var(--ng); text-decoration:underline wavy; }
+
+/* 單字、片語 */
+.wv-words{ margin-left:22px; }
+.wv-words > li{ margin:10px 0; }
+.wv-head b{ font-size:17.5px; }
+.wv-pos{ color:#C9952B; font-size:13px; }
+.wv-zh{ font-weight:700; }
+.wv-ex{ font-size:14.5px; margin-top:3px; }
+.wv-ex .zh{ color:var(--ink-soft); font-size:13.5px; margin-left:4px; }
+.wv-quote{ font-size:14.5px; margin-top:4px; padding:6px 10px; background:var(--paper-2); border-radius:8px; }
+.wv-note{ font-size:13.5px; color:var(--ink-soft); margin-top:4px; }
+
+/* 測驗 */
+.wv-q{ font-size:16px; }
+.wv-qzh{ color:var(--ink-soft); font-size:13.5px; }
+.wv-exp{ margin-top:6px; }
+.wv-exp .wv-jump{ margin:0 0 6px; padding:4px 12px; font-size:13px; }
+.wv-exp-en{ font-size:14.5px; }
+.wv-exp-zh{ color:var(--ink-soft); font-size:13.5px; }
+.wv-tip{ font-size:13.5px; margin-top:4px; }
+
+/* 目錄 */
+.wv-cards{ display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:14px; }
+.wv-card{ display:block; background:var(--chalk-deep); border:1px solid var(--chalk-line); border-radius:14px; overflow:hidden; color:var(--paper); text-decoration:none; transition:transform .15s, border-color .15s; }
+.wv-card:hover{ transform:translateY(-3px); border-color:var(--chalk-yellow); }
+.wv-card img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+.wv-card .wc-b{ padding:12px 16px 14px; }
+.wv-card .wc-no{ font-family:'Space Mono', monospace; font-size:12px; color:var(--chalk-yellow); letter-spacing:2px; }
+.wv-card .wc-t{ font-size:17px; font-weight:900; margin:2px 0; }
+.wv-card .wc-d{ font-size:13px; color:#C9D3CB; }
+.wv-card .wc-st{ font-size:13px; color:var(--chalk-green); margin-top:4px; }
+
+@media (max-width:600px){
+  .wv-box{ padding:10px; border-radius:12px; }
+  .wv-sub .en{ font-size:15.5px; } .wv-sub .zh{ font-size:13.5px; }
+  .wv-sub{ min-height:48px; }
+  .wv-bar .btn{ padding:6px 10px; font-size:13px; }
+  .wv-now{ min-width:0; }
+}
