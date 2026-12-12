@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜烏鴉有多聰明？會用工具、會演戲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V28</div>
+  <h1>烏鴉有多聰明？會用工具、會演戲</h1>
+  <div class="subtitle">Crows Are Smarter Than Your Nephew・動物・第三人稱旁白・中階（國中進階～高中）・約 1 分 34 秒・15 段字幕・10 個單字・6 個片語・14 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>啄木鳥拚命啄樹找蟲，烏鴉卻折一根樹枝當釣竿；兩隻烏鴉還會合演一齣戲，從狐狸嘴邊搶走食物！旁白語氣輕鬆幽默，有不少口語說法（Hey buddy、bam、child's play）。</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v28", "title": "烏鴉有多聰明？會用工具、會演戲", "yt": "3tfLAkQk0mM", "channel": "Animal Around Us", "ytTitle": "Crows are smarter than your nephew.", "crop": [0.29, 0.71], "lines": [[1.8, 7.3, "Crows might just be smarter than your nephew, but why? Here's the proof.", "烏鴉可能比你的姪子還聰明，為什麼？證據來了。"], [7.3, 18.1, "To get at those juicy larvae hidden deep inside tree trunks, woodpeckers go all in, pecking non-stop, drilling into the wood like they're about to rattle their brains loose.", "為了吃到藏在樹幹深處多汁的幼蟲，啄木鳥使出全力不停地啄，鑽進木頭裡，好像腦袋都要震鬆了。"], [18.1, 23.4, "But crows, they're more like, \"Hey buddy, is all that effort really necessary?\"", "但烏鴉比較像是：「嘿老兄，真的需要那麼費力嗎？」"], [23.4, 27.5, "Instead, a crow snaps off a twig and turns it into a fishing tool.", "烏鴉反而折下一根小樹枝，把它變成釣蟲的工具。"], [27.5, 32.1, "It pokes and prods patiently until bam, the prey is hooked.", "牠耐心地戳啊戳，直到「砰」一聲，獵物上鉤了。"], [32.1, 36.6, "Then it simply pulls the larva out and swallows it whole. Easy, right?", "然後牠輕輕鬆鬆把幼蟲拉出來，一口吞下。很簡單，對吧？"], [36.6, 43.5, "But honestly, that's just child's play for them. Crows also pull off some next-level mind games.", "但說真的，這對牠們只是小兒科，烏鴉還會玩更高段的心理戰。"], [43.5, 49.0, "These two spotted a fox that had just caught a vole, and naturally, they decided to steal it.", "這兩隻烏鴉看到一隻剛抓到田鼠的狐狸，當然就決定把它偷過來。"], [49.0, 54.7, "Problem is, they're not exactly built for a brute-force showdown, so they get clever.", "問題是，牠們的身體不適合硬碰硬，所以牠們動腦筋。"], [54.7, 61.8, "One crow flies right in front of the fox, acting like its wing is injured, stumbling around like an easy meal.", "一隻烏鴉飛到狐狸正前方，假裝翅膀受傷，跌跌撞撞的，像一頓容易到手的大餐。"], [61.8, 67.2, "The fox, thinking it just hit the jackpot, doesn't hesitate and gives chase.", "狐狸以為中了大獎，毫不猶豫地追上去。"], [67.2, 75.4, "Meanwhile, the crow keeps up the act, leading the fox farther and farther away, like a feathery con artist running a long con.", "同時，烏鴉繼續演戲，把狐狸引得越來越遠，像一個長了羽毛的騙子在設長期騙局。"], [75.4, 82.6, "And that's when the second crow makes its move, swooping in to snatch the entire prize the fox worked so hard for.", "這時第二隻烏鴉出手了，俯衝下來搶走狐狸辛苦得來的整份戰利品。"], [82.6, 90.5, "By the time the poor fox realizes it's been played, there's nothing it can do but stand there, outsmarted and empty-handed.", "等可憐的狐狸發現自己被耍了，牠什麼也做不了，只能空著手、站在那裡被比下去。"], [90.5, 94, "So, are crows smarter than your nephew?", "所以，烏鴉比你的姪子聰明嗎？"]], "words": [{"w": "proof", "pos": "n.", "zh": "證據", "forms": ["proof"], "ex": "Do you have any proof?", "exzh": "你有任何證據嗎？"}, {"w": "effort", "pos": "n.", "zh": "努力；力氣", "forms": ["effort"], "ex": "Learning a language takes effort.", "exzh": "學語言需要努力。"}, {"w": "necessary", "pos": "adj.", "zh": "必要的", "forms": ["necessary"], "ex": "Is it necessary to bring a coat?", "exzh": "有必要帶外套嗎？"}, {"w": "tool", "pos": "n.", "zh": "工具", "forms": ["tool"], "ex": "A hammer is a useful tool.", "exzh": "鐵鎚是很實用的工具。"}, {"w": "patiently", "pos": "adv.", "zh": "耐心地", "forms": ["patiently"], "ex": "She waited patiently for the bus.", "exzh": "她耐心地等公車。"}, {"w": "swallow", "pos": "v.", "zh": "吞下", "forms": ["swallows"], "ex": "Chew your food before you swallow it.", "exzh": "食物要嚼過再吞。"}, {"w": "steal", "pos": "v.", "zh": "偷", "forms": ["steal"], "ex": "Someone stole my bike.", "exzh": "有人偷了我的腳踏車。"}, {"w": "clever", "pos": "adj.", "zh": "聰明的", "forms": ["clever"], "ex": "What a clever idea!", "exzh": "好聰明的點子！"}, {"w": "injured", "pos": "adj.", "zh": "受傷的", "forms": ["injured"], "ex": "The injured player left the game.", "exzh": "受傷的球員退場了。"}, {"w": "hesitate", "pos": "v.", "zh": "猶豫", "forms": ["hesitate"], "ex": "If you need help, don't hesitate to ask.", "exzh": "需要幫忙的話，別猶豫，儘管開口。"}], "phrases": [{"p": "turn ... into ...", "zh": "把……變成……", "form": "turns it into", "i": 3, "note": "turn A into B＝把 A 變成 B。", "ex": [["They turned the old factory into a museum.", "他們把舊工廠改成博物館。"]]}, {"p": "child's play", "zh": "小兒科；非常簡單的事", "form": "child's play", "i": 6, "note": "小孩子都會的事＝很簡單。", "ex": [["For a pro, this game is child's play.", "對高手來說，這遊戲是小兒科。"]]}, {"p": "pull off", "zh": "成功做到（困難的事）", "form": "pull off", "i": 6, "note": "pull off a trick／plan＝成功完成。", "ex": [["Nobody thought she could pull it off, but she did.", "沒人以為她辦得到，但她做到了。"]]}, {"p": "hit the jackpot", "zh": "中大獎；走大運", "form": "hit the jackpot", "i": 10, "note": "jackpot＝頭獎彩金。", "ex": [["We hit the jackpot: the hotel upgraded our room for free!", "我們走大運了，飯店免費幫我們升級房間！"]]}, {"p": "farther and farther", "zh": "越來越遠", "form": "farther and farther", "i": 11, "note": "比較級 + and + 比較級＝越來越……。", "ex": [["The boat sailed farther and farther away.", "船越開越遠。"]]}, {"p": "by the time", "zh": "等到……的時候", "form": "By the time", "i": 13, "note": "By the time + 句子，主句常用完成式或 there's nothing ...。", "ex": [["By the time we arrived, the movie had started.", "我們到的時候，電影已經開演了。"]]}]};
+window.GQUIZ = {
+ "label": "Watch V28",
+ "title": "看影片學英文 烏鴉有多聰明？會用工具、會演戲",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">How do woodpeckers get larvae from trees?</div><div class=\"wv-qzh\">啄木鳥怎麼從樹裡吃到幼蟲？</div>",
+     "opts": [
+      "By pecking non-stop",
+      "By using a twig",
+      "By waiting",
+      "By stealing"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"1\">🎬 回到影片 0:07</button><div class=\"wv-exp-en\">To get at those juicy larvae hidden deep inside tree trunks, woodpeckers go all in, pecking non-stop, drilling into the wood like they&#x27;re about to rattle their brains loose.</div><div class=\"wv-exp-zh\">為了吃到藏在樹幹深處多汁的幼蟲，啄木鳥使出全力不停地啄，鑽進木頭裡，好像腦袋都要震鬆了。</div><div class=\"wv-tip\">💡 woodpeckers go all in, <b>pecking non-stop</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does the crow use to get larvae?</div><div class=\"wv-qzh\">烏鴉用什麼吃到幼蟲？</div>",
+     "opts": [
+      "Its sharp beak only",
+      "A twig as a fishing tool",
+      "A stone",
+      "Its feet"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 0:23</button><div class=\"wv-exp-en\">Instead, a crow snaps off a twig and turns it into a fishing tool.</div><div class=\"wv-exp-zh\">烏鴉反而折下一根小樹枝，把它變成釣蟲的工具。</div><div class=\"wv-tip\">💡 a crow snaps off <b>a twig</b> and turns it into a fishing tool.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What did the fox have?</div><div class=\"wv-qzh\">狐狸手上有什麼？</div>",
+     "opts": [
+      "A vole it had just caught",
+      "A fish",
+      "An egg",
+      "A piece of bread"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"7\">🎬 回到影片 0:43</button><div class=\"wv-exp-en\">These two spotted a fox that had just caught a vole, and naturally, they decided to steal it.</div><div class=\"wv-exp-zh\">這兩隻烏鴉看到一隻剛抓到田鼠的狐狸，當然就決定把它偷過來。</div><div class=\"wv-tip\">💡 a fox that had just caught <b>a vole</b>（田鼠）。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does the first crow pretend?</div><div class=\"wv-qzh\">第一隻烏鴉假裝什麼？</div>",
+     "opts": [
+      "That it is asleep",
+      "That its wing is injured",
+      "That it is a fox",
+      "That it has food"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 0:54</button><div class=\"wv-exp-en\">One crow flies right in front of the fox, acting like its wing is injured, stumbling around like an easy meal.</div><div class=\"wv-exp-zh\">一隻烏鴉飛到狐狸正前方，假裝翅膀受傷，跌跌撞撞的，像一頓容易到手的大餐。</div><div class=\"wv-tip\">💡 acting like <b>its wing is injured</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does the second crow do?</div><div class=\"wv-qzh\">第二隻烏鴉做了什麼？</div>",
+     "opts": [
+      "It helps the fox.",
+      "It snatches the fox&#x27;s prize.",
+      "It chases the first crow.",
+      "It sings."
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"12\">🎬 回到影片 1:15</button><div class=\"wv-exp-en\">And that&#x27;s when the second crow makes its move, swooping in to snatch the entire prize the fox worked so hard for.</div><div class=\"wv-exp-zh\">這時第二隻烏鴉出手了，俯衝下來搶走狐狸辛苦得來的整份戰利品。</div><div class=\"wv-tip\">💡 swooping in to <b>snatch the entire prize</b>.</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字意思（4 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Here's the <b>proof</b>.</div>",
+     "opts": [
+      "證據",
+      "問題",
+      "故事",
+      "獎品"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"0\">🎬 回到影片 0:01</button><div class=\"wv-exp-en\">Crows might just be smarter than your nephew, but why? Here&#x27;s the proof.</div><div class=\"wv-exp-zh\">烏鴉可能比你的姪子還聰明，為什麼？證據來了。</div><div class=\"wv-tip\">💡 proof＝證據；prove＝證明。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">is all that effort really <b>necessary</b>?</div>",
+     "opts": [
+      "必要的",
+      "有趣的",
+      "危險的",
+      "便宜的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 0:18</button><div class=\"wv-exp-en\">But crows, they&#x27;re more like, &quot;Hey buddy, is all that effort really necessary?&quot;</div><div class=\"wv-exp-zh\">但烏鴉比較像是：「嘿老兄，真的需要那麼費力嗎？」</div><div class=\"wv-tip\">💡 necessary＝必要的。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">so they get <b>clever</b></div>",
+     "opts": [
+      "聰明的",
+      "生氣的",
+      "飢餓的",
+      "安靜的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 0:49</button><div class=\"wv-exp-en\">Problem is, they&#x27;re not exactly built for a brute-force showdown, so they get clever.</div><div class=\"wv-exp-zh\">問題是，牠們的身體不適合硬碰硬，所以牠們動腦筋。</div><div class=\"wv-tip\">💡 clever＝聰明的、機靈的。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">there's nothing it can do but stand there, <b>outsmarted</b></div>",
+     "opts": [
+      "被智取的",
+      "吃飽的",
+      "生病的",
+      "高興的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"13\">🎬 回到影片 1:22</button><div class=\"wv-exp-en\">By the time the poor fox realizes it&#x27;s been played, there&#x27;s nothing it can do but stand there, outsmarted and empty-handed.</div><div class=\"wv-exp-zh\">等可憐的狐狸發現自己被耍了，牠什麼也做不了，只能空著手、站在那裡被比下去。</div><div class=\"wv-tip\">💡 outsmart＝比……聰明、智取。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "Is all that {0} really necessary?（力氣）",
+     "blanks": [
+      [
+       "effort"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 0:18</button><div class=\"wv-exp-en\">But crows, they&#x27;re more like, &quot;Hey buddy, is all that effort really necessary?&quot;</div><div class=\"wv-exp-zh\">但烏鴉比較像是：「嘿老兄，真的需要那麼費力嗎？」</div><div class=\"wv-tip\">💡 effort＝努力、費力。</div></div>"
+    },
+    {
+     "q": "A crow snaps off a twig and turns it into a fishing {0}.（工具）",
+     "blanks": [
+      [
+       "tool"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 0:23</button><div class=\"wv-exp-en\">Instead, a crow snaps off a twig and turns it into a fishing tool.</div><div class=\"wv-exp-zh\">烏鴉反而折下一根小樹枝，把它變成釣蟲的工具。</div><div class=\"wv-tip\">💡 tool＝工具。</div></div>"
+    },
+    {
+     "q": "It pulls the larva out and {0} it whole.（吞下）",
+     "blanks": [
+      [
+       "swallows"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 0:32</button><div class=\"wv-exp-en\">Then it simply pulls the larva out and swallows it whole. Easy, right?</div><div class=\"wv-exp-zh\">然後牠輕輕鬆鬆把幼蟲拉出來，一口吞下。很簡單，對吧？</div><div class=\"wv-tip\">💡 swallow＝吞；也是「燕子」。</div></div>"
+    },
+    {
+     "q": "Naturally, they decided to {0} it.（偷）",
+     "blanks": [
+      [
+       "steal"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"7\">🎬 回到影片 0:43</button><div class=\"wv-exp-en\">These two spotted a fox that had just caught a vole, and naturally, they decided to steal it.</div><div class=\"wv-exp-zh\">這兩隻烏鴉看到一隻剛抓到田鼠的狐狸，當然就決定把它偷過來。</div><div class=\"wv-tip\">💡 steal－stole－stolen。</div></div>"
+    },
+    {
+     "q": "The fox doesn&#x27;t {0} and gives chase.（猶豫）",
+     "blanks": [
+      [
+       "hesitate"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"10\">🎬 回到影片 1:01</button><div class=\"wv-exp-en\">The fox, thinking it just hit the jackpot, doesn&#x27;t hesitate and gives chase.</div><div class=\"wv-exp-zh\">狐狸以為中了大獎，毫不猶豫地追上去。</div><div class=\"wv-tip\">💡 hesitate＝猶豫。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>

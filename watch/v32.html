@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜牧羊人請來金鵰對付狼群</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V32</div>
+  <h1>牧羊人請來金鵰對付狼群</h1>
+  <div class="subtitle">Golden Eagles Against the Wolves・動物・第三人稱旁白・中階（國中進階～高中）・約 1 分 05 秒・12 段字幕・10 個單字・6 個片語・14 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>狼群聲東擊西，纏住牧羊人、偷襲羊群。牧民請來哈薩克獵人和他們訓練的金鵰……影片很短，介紹了人和動物合作的傳統，也有 so to ...、Once ...、Before long 等表示目的和時間的說法。</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v32", "title": "牧羊人請來金鵰對付狼群", "yt": "kg1iKN4fM7Q", "channel": "Animal Around Us", "ytTitle": "Golden Eagle: The Ultimate Nemesis of Arrogant Wolves.", "crop": [0.22, 0.755], "lines": [[1.7, 8.3, "These bold wolves actually dare to attack a shepherd, and he quickly grabs a wooden stick to defend himself.", "這些大膽的狼竟然敢攻擊牧羊人，他趕快抓起一根木棍自衛。"], [8.3, 14.4, "But it turns out the shepherd was never their real target. They're trying to split him off from his flock.", "但原來牧羊人根本不是牠們真正的目標，牠們是想把他和羊群分開。"], [14.4, 20.0, "While the shepherd is held off, the rest of the pack rushes into the flock and starts hunting.", "牧羊人被纏住的時候，其他的狼就衝進羊群開始獵捕。"], [20.0, 22.2, "The attack costs the shepherd dearly.", "這次攻擊讓牧羊人損失慘重。"], [22.2, 28.5, "So to teach the wolves a lesson, the herders call in Kazakh hunters to fight back with golden eagles.", "為了給狼群一個教訓，牧民請來哈薩克獵人，用金鵰反擊。"], [28.5, 32.8, "To lure the wolves out, the hunters hang half an antelope up high.", "為了引狼出來，獵人把半隻羚羊高高掛起。"], [32.8, 37.2, "Before long, the wolves catch the scent and show up as a pack.", "沒多久，狼群聞到氣味，成群出現了。"], [37.2, 41.6, "Once they're in striking range, the hunters release the eagles.", "牠們一進入攻擊範圍，獵人就放出金鵰。"], [41.6, 47.5, "The golden eagles soar into the sky, then dive at the wolves like arrows shot from a bow.", "金鵰飛上天空，然後像弓射出的箭一樣俯衝向狼群。"], [47.5, 52.6, "The sudden attack throws the wolves into chaos, and they scatter in every direction.", "突如其來的攻擊讓狼群一片混亂，四處逃散。"], [52.6, 58.6, "But the eagles are just too fast, and no matter how hard the wolves run, they can't shake them.", "但金鵰實在太快了，不管狼跑得多拚命，都甩不掉牠們。"], [58.6, 65, "Some wolves even get double-teamed by two eagles at once, pinned down tight with almost no room to struggle.", "有些狼甚至同時被兩隻金鵰夾攻，被緊緊壓住，幾乎不能掙扎。"]], "words": [{"w": "bold", "pos": "adj.", "zh": "大膽的", "forms": ["bold"], "ex": "It was bold of you to ask the question.", "exzh": "你敢問那個問題真大膽。"}, {"w": "shepherd", "pos": "n.", "zh": "牧羊人", "forms": ["shepherd"], "ex": "The shepherd watched his sheep on the hill.", "exzh": "牧羊人在山坡上看著他的羊。"}, {"w": "wooden", "pos": "adj.", "zh": "木製的", "forms": ["wooden"], "ex": "We sat on a wooden bench.", "exzh": "我們坐在木頭長椅上。"}, {"w": "defend", "pos": "v.", "zh": "保衛；防守", "forms": ["defend"], "ex": "The dog will defend its home.", "exzh": "狗會保護牠的家。"}, {"w": "flock", "pos": "n.", "zh": "（羊、鳥的）群", "forms": ["flock"], "ex": "A flock of birds flew over the lake.", "exzh": "一群鳥飛過湖面。"}, {"w": "hunter", "pos": "n.", "zh": "獵人", "forms": ["hunters"], "ex": "The hunters walked into the forest.", "exzh": "獵人們走進森林。"}, {"w": "scent", "pos": "n.", "zh": "氣味", "forms": ["scent"], "ex": "Dogs can follow a scent for miles.", "exzh": "狗可以循著氣味追好幾英里。"}, {"w": "arrow", "pos": "n.", "zh": "箭", "forms": ["arrows"], "ex": "He shot an arrow at the target.", "exzh": "他朝靶射了一支箭。"}, {"w": "chaos", "pos": "n.", "zh": "混亂", "forms": ["chaos"], "ex": "The room was in chaos after the party.", "exzh": "派對後房間一團亂。"}, {"w": "direction", "pos": "n.", "zh": "方向", "forms": ["direction"], "ex": "Which direction is the station?", "exzh": "車站在哪個方向？"}], "phrases": [{"p": "split ... off from", "zh": "把……從……分開", "form": "split him off from", "i": 1, "note": "split＝分開、劈開。", "ex": [["The guide split the kids off from the adults.", "導遊把小孩和大人分開。"]]}, {"p": "cost ... dearly", "zh": "讓……付出慘痛代價", "form": "costs the shepherd dearly", "i": 3, "note": "dearly＝代價很高地。", "ex": [["That mistake cost the team dearly.", "那個失誤讓球隊付出慘痛代價。"]]}, {"p": "call in", "zh": "請來（幫忙）", "form": "call in", "i": 4, "note": "call in + 專家／警察。", "ex": [["We had to call in a plumber to fix the pipe.", "我們只好請水電工來修水管。"]]}, {"p": "before long", "zh": "不久", "form": "Before long", "i": 6, "note": "＝soon。", "ex": [["Before long, it started to rain.", "不久就開始下雨了。"]]}, {"p": "show up", "zh": "出現", "form": "show up", "i": 6, "note": "口語，＝appear／arrive。", "ex": [["He didn't show up for the meeting.", "他沒來開會。"]]}, {"p": "in every direction", "zh": "向四面八方", "form": "in every direction", "i": 9, "note": "也可以說 in all directions。", "ex": [["When the bell rang, the kids ran in every direction.", "鈴一響，孩子們跑向四面八方。"]]}]};
+window.GQUIZ = {
+ "label": "Watch V32",
+ "title": "看影片學英文 牧羊人請來金鵰對付狼群",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does the shepherd use to defend himself?</div><div class=\"wv-qzh\">牧羊人用什麼自衛？</div>",
+     "opts": [
+      "A wooden stick",
+      "A gun",
+      "A rock",
+      "A dog"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"0\">🎬 回到影片 0:01</button><div class=\"wv-exp-en\">These bold wolves actually dare to attack a shepherd, and he quickly grabs a wooden stick to defend himself.</div><div class=\"wv-exp-zh\">這些大膽的狼竟然敢攻擊牧羊人，他趕快抓起一根木棍自衛。</div><div class=\"wv-tip\">💡 he quickly grabs <b>a wooden stick</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What is the wolves' real plan?</div><div class=\"wv-qzh\">狼群真正的計畫是什麼？</div>",
+     "opts": [
+      "To split the shepherd off from his flock",
+      "To steal his food",
+      "To scare his dog",
+      "To find water"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"1\">🎬 回到影片 0:08</button><div class=\"wv-exp-en\">But it turns out the shepherd was never their real target. They&#x27;re trying to split him off from his flock.</div><div class=\"wv-exp-zh\">但原來牧羊人根本不是牠們真正的目標，牠們是想把他和羊群分開。</div><div class=\"wv-tip\">💡 They're trying to <b>split him off from his flock</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Who do the herders call in for help?</div><div class=\"wv-qzh\">牧民請誰來幫忙？</div>",
+     "opts": [
+      "The police",
+      "Kazakh hunters with golden eagles",
+      "Other shepherds",
+      "A doctor"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"4\">🎬 回到影片 0:22</button><div class=\"wv-exp-en\">So to teach the wolves a lesson, the herders call in Kazakh hunters to fight back with golden eagles.</div><div class=\"wv-exp-zh\">為了給狼群一個教訓，牧民請來哈薩克獵人，用金鵰反擊。</div><div class=\"wv-tip\">💡 call in <b>Kazakh hunters</b> to fight back <b>with golden eagles</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">How do the hunters lure the wolves out?</div><div class=\"wv-qzh\">獵人怎麼引狼出來？</div>",
+     "opts": [
+      "They hang half an antelope up high.",
+      "They play wolf sounds.",
+      "They leave sheep outside.",
+      "They light a fire."
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 0:28</button><div class=\"wv-exp-en\">To lure the wolves out, the hunters hang half an antelope up high.</div><div class=\"wv-exp-zh\">為了引狼出來，獵人把半隻羚羊高高掛起。</div><div class=\"wv-tip\">💡 the hunters hang <b>half an antelope</b> up high.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What happens when the eagles attack?</div><div class=\"wv-qzh\">金鵰攻擊時發生什麼事？</div>",
+     "opts": [
+      "The wolves fight back and win.",
+      "The wolves scatter in every direction.",
+      "The eagles fly away.",
+      "The wolves hide in caves."
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 0:47</button><div class=\"wv-exp-en\">The sudden attack throws the wolves into chaos, and they scatter in every direction.</div><div class=\"wv-exp-zh\">突如其來的攻擊讓狼群一片混亂，四處逃散。</div><div class=\"wv-tip\">💡 they <b>scatter in every direction</b>.</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字意思（4 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">These <b>bold</b> wolves actually dare to attack a shepherd.</div>",
+     "opts": [
+      "大膽的",
+      "膽小的",
+      "年老的",
+      "生病的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"0\">🎬 回到影片 0:01</button><div class=\"wv-exp-en\">These bold wolves actually dare to attack a shepherd, and he quickly grabs a wooden stick to defend himself.</div><div class=\"wv-exp-zh\">這些大膽的狼竟然敢攻擊牧羊人，他趕快抓起一根木棍自衛。</div><div class=\"wv-tip\">💡 bold＝大膽的；也有「粗體字」的意思。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">To <b>lure</b> the wolves out...</div>",
+     "opts": [
+      "引誘",
+      "趕走",
+      "餵食",
+      "數"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 0:28</button><div class=\"wv-exp-en\">To lure the wolves out, the hunters hang half an antelope up high.</div><div class=\"wv-exp-zh\">為了引狼出來，獵人把半隻羚羊高高掛起。</div><div class=\"wv-tip\">💡 lure＝引誘。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">The golden eagles <b>soar</b> into the sky.</div>",
+     "opts": [
+      "高飛",
+      "掉下",
+      "躲藏",
+      "叫"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 0:41</button><div class=\"wv-exp-en\">The golden eagles soar into the sky, then dive at the wolves like arrows shot from a bow.</div><div class=\"wv-exp-zh\">金鵰飛上天空，然後像弓射出的箭一樣俯衝向狼群。</div><div class=\"wv-tip\">💡 soar＝高飛、翱翔。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">throws the wolves into <b>chaos</b></div>",
+     "opts": [
+      "混亂",
+      "睡眠",
+      "水裡",
+      "洞裡"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 0:47</button><div class=\"wv-exp-en\">The sudden attack throws the wolves into chaos, and they scatter in every direction.</div><div class=\"wv-exp-zh\">突如其來的攻擊讓狼群一片混亂，四處逃散。</div><div class=\"wv-tip\">💡 chaos＝混亂（ch 唸 /k/）。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "He quickly grabs a wooden stick to {0} himself.（保衛）",
+     "blanks": [
+      [
+       "defend"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"0\">🎬 回到影片 0:01</button><div class=\"wv-exp-en\">These bold wolves actually dare to attack a shepherd, and he quickly grabs a wooden stick to defend himself.</div><div class=\"wv-exp-zh\">這些大膽的狼竟然敢攻擊牧羊人，他趕快抓起一根木棍自衛。</div><div class=\"wv-tip\">💡 defend oneself＝自衛。</div></div>"
+    },
+    {
+     "q": "They&#x27;re trying to split him off from his {0}.（羊群）",
+     "blanks": [
+      [
+       "flock"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"1\">🎬 回到影片 0:08</button><div class=\"wv-exp-en\">But it turns out the shepherd was never their real target. They&#x27;re trying to split him off from his flock.</div><div class=\"wv-exp-zh\">但原來牧羊人根本不是牠們真正的目標，牠們是想把他和羊群分開。</div><div class=\"wv-tip\">💡 a flock of sheep＝一群羊。</div></div>"
+    },
+    {
+     "q": "The wolves catch the {0} and show up as a pack.（氣味）",
+     "blanks": [
+      [
+       "scent"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"6\">🎬 回到影片 0:32</button><div class=\"wv-exp-en\">Before long, the wolves catch the scent and show up as a pack.</div><div class=\"wv-exp-zh\">沒多久，狼群聞到氣味，成群出現了。</div><div class=\"wv-tip\">💡 scent＝氣味（c 不發音）。</div></div>"
+    },
+    {
+     "q": "They dive at the wolves like {0} shot from a bow.（箭，複數）",
+     "blanks": [
+      [
+       "arrows"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 0:41</button><div class=\"wv-exp-en\">The golden eagles soar into the sky, then dive at the wolves like arrows shot from a bow.</div><div class=\"wv-exp-zh\">金鵰飛上天空，然後像弓射出的箭一樣俯衝向狼群。</div><div class=\"wv-tip\">💡 arrow＝箭；bow＝弓。</div></div>"
+    },
+    {
+     "q": "They scatter in every {0}.（方向）",
+     "blanks": [
+      [
+       "direction"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 0:47</button><div class=\"wv-exp-en\">The sudden attack throws the wolves into chaos, and they scatter in every direction.</div><div class=\"wv-exp-zh\">突如其來的攻擊讓狼群一片混亂，四處逃散。</div><div class=\"wv-tip\">💡 direction＝方向。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>
