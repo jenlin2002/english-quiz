@@ -84,3 +84,28 @@ def timed(vid, pairs, lead=0.15, tail=0.6, end=None):
         if i + 1 < len(res) and res[i + 1][0] < res[i][1]:
             res[i + 1][0] = res[i][1]
     return [(round(s, 1), round(e, 1), en, zh) for s, e, en, zh in res]
+
+
+def blocks(vid, pairs, end, lead=0.3, n=3):
+    """每句在影片裡重複好幾次的影片（Echo English 每日十句、文章逐句翻譯）：
+    每一段＝這句第一次出現到下一句第一次出現（包含中間的重複和中文翻譯）。
+    依序找每句前 n 個字第一次出現的位置。"""
+    cap = load(vid)
+    ws = [c[0] for c in cap]
+    res, cur = [], 0
+    for en, zh in pairs:
+        key = toks(en)[:n]
+        found = None
+        for i in range(cur, len(ws) - len(key) + 1):
+            if ws[i:i + len(key)] == key:
+                found = i
+                break
+        if found is None:
+            raise SystemExit('對不到開頭：' + en)
+        res.append([max(0, cap[found][1] - lead), en, zh])
+        cur = found + len(key)
+    out = []
+    for i, (s, en, zh) in enumerate(res):
+        e = res[i + 1][0] if i + 1 < len(res) else end
+        out.append((round(s, 1), round(e, 1), en, zh))
+    return out

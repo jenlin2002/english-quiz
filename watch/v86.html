@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜每日十句：看得懂每個字的片語</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V86</div>
+  <h1>每日十句：看得懂每個字的片語</h1>
+  <div class="subtitle">Ten Useful Phrases (2)・片語・每日十句・高階（高中以上）・約 3 分 32 秒・10 段字幕・10 個單字・5 個片語・14 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>每個字都認識，合起來意思卻不一樣：be up to（在忙）、extend my greetings（代為問候）、come from behind（後來居上）、be on good terms（關係很好）、get along with（相處）、take a rain check（改天再約）。每一句先唸兩次，出中文翻譯，再唸兩次。</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v86", "title": "每日十句：看得懂每個字的片語", "yt": "-pDjJVvo3hg", "channel": "Echo English Channel", "ytTitle": "【每日十句英文短句系列】每個字都看得懂，但湊起來就不懂｜實用片語篇EP. 2", "lines": [[7.8, 21.0, "What have you been up to?", "你最近在忙什麼？"], [21.0, 39.4, "Please extend my greetings to your colleagues.", "請代我向你的同事們問好。"], [39.4, 59.7, "I will pay my respects to the family at the funeral.", "我會在喪禮上向家屬致意。"], [59.7, 80.0, "He was losing, but he came from behind and won.", "他本來輸，但後來居上贏了。"], [80.0, 103.1, "Despite their differences, they are on good terms with each other.", "雖然彼此不同，他們的關係還是很好。"], [103.1, 121.9, "She gets along with her classmates very well.", "她和同學相處得非常好。"], [121.9, 151.1, "He gave himself over to his studies, spending countless hours in the library.", "他全心投入學業，在圖書館待了無數個小時。"], [151.1, 171.5, "I have another appointment. Can I take a rain check?", "我另外有約了，可以改天嗎？"], [171.5, 190.0, "The judge brings in a verdict of guilty.", "法官做出有罪的判決。"], [190.0, 212.5, "The bookshelf collapsed and all the books fell on the floor.", "書架倒了，所有的書都掉到地上。"]], "words": [{"w": "greeting", "pos": "n.", "zh": "問候", "forms": ["greetings"], "ex": "Send my greetings to your parents.", "exzh": "代我向你父母問好。"}, {"w": "colleague", "pos": "n.", "zh": "同事", "forms": ["colleagues"], "ex": "My dad had lunch with his colleagues.", "exzh": "爸爸和同事吃午餐。"}, {"w": "funeral", "pos": "n.", "zh": "喪禮", "forms": ["funeral"], "ex": "Many people came to the funeral.", "exzh": "很多人來參加喪禮。"}, {"w": "despite", "pos": "prep.", "zh": "儘管", "forms": ["Despite"], "ex": "Despite the rain, we went out.", "exzh": "儘管下雨，我們還是出門了。"}, {"w": "difference", "pos": "n.", "zh": "差異；不同", "forms": ["differences"], "ex": "Can you see the differences?", "exzh": "你看得出差別嗎？"}, {"w": "countless", "pos": "adj.", "zh": "無數的", "forms": ["countless"], "ex": "There are countless stars in the sky.", "exzh": "天上有無數顆星星。"}, {"w": "appointment", "pos": "n.", "zh": "約會；預約", "forms": ["appointment"], "ex": "I have a dentist appointment.", "exzh": "我有牙醫的預約。"}, {"w": "judge", "pos": "n.", "zh": "法官", "forms": ["judge"], "ex": "The judge listened carefully.", "exzh": "法官仔細地聽。"}, {"w": "guilty", "pos": "adj.", "zh": "有罪的", "forms": ["guilty"], "ex": "He was found guilty.", "exzh": "他被判有罪。"}, {"w": "collapse", "pos": "v.", "zh": "倒塌", "forms": ["collapsed"], "ex": "The old bridge collapsed.", "exzh": "那座舊橋倒塌了。"}], "phrases": [{"p": "be up to ...", "zh": "在做……（忙什麼）", "form": "been up to", "i": 0, "note": "What have you been up to?＝最近在忙什麼？", "ex": [["What are you up to this weekend?", "你這週末要做什麼？"]]}, {"p": "come from behind", "zh": "後來居上；反敗為勝", "form": "came from behind", "i": 3, "note": "比賽中從落後變成領先。", "ex": [["Our team came from behind to win.", "我們隊反敗為勝。"]]}, {"p": "be on good terms with ...", "zh": "和……關係很好", "form": "on good terms with", "i": 4, "note": "terms＝關係。", "ex": [["I'm on good terms with my neighbors.", "我和鄰居關係很好。"]]}, {"p": "get along with ...", "zh": "和……相處", "form": "gets along with", "i": 5, "note": "常加 well：get along well with。", "ex": [["Do you get along with your brother?", "你和你哥哥處得來嗎？"]]}, {"p": "take a rain check", "zh": "改天再約", "form": "take a rain check", "i": 7, "note": "原本是棒球賽下雨延期的票。", "ex": [["Can I take a rain check on dinner?", "晚餐可以改天嗎？"]]}]};
+window.GQUIZ = {
+ "label": "Watch V86",
+ "title": "看影片學英文 每日十句：看得懂每個字的片語",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Who should get the greetings?</div><div class=\"wv-qzh\">要代為問候誰？</div>",
+     "opts": [
+      "Your family",
+      "Your colleagues",
+      "Your teacher",
+      "Your neighbors"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"1\">🎬 回到影片 0:21</button><div class=\"wv-exp-en\">Please extend my greetings to your colleagues.</div><div class=\"wv-exp-zh\">請代我向你的同事們問好。</div><div class=\"wv-tip\">💡 extend my greetings to your <b>colleagues</b></div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What happened in the game?</div><div class=\"wv-qzh\">比賽發生什麼事？</div>",
+     "opts": [
+      "He was losing but won.",
+      "He won easily.",
+      "He lost.",
+      "The game was canceled."
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 0:59</button><div class=\"wv-exp-en\">He was losing, but he came from behind and won.</div><div class=\"wv-exp-zh\">他本來輸，但後來居上贏了。</div><div class=\"wv-tip\">💡 He was losing, but he <b>came from behind and won</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Where did he spend countless hours?</div><div class=\"wv-qzh\">他在哪裡待了無數個小時？</div>",
+     "opts": [
+      "At the gym",
+      "In the library",
+      "At home",
+      "In the park"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"6\">🎬 回到影片 2:01</button><div class=\"wv-exp-en\">He gave himself over to his studies, spending countless hours in the library.</div><div class=\"wv-exp-zh\">他全心投入學業，在圖書館待了無數個小時。</div><div class=\"wv-tip\">💡 spending countless hours in the <b>library</b></div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Why does the speaker want a rain check?</div><div class=\"wv-qzh\">說話的人為什麼想改天？</div>",
+     "opts": [
+      "It is raining.",
+      "The speaker has another appointment.",
+      "The speaker is sick.",
+      "The speaker is tired."
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"7\">🎬 回到影片 2:31</button><div class=\"wv-exp-en\">I have another appointment. Can I take a rain check?</div><div class=\"wv-exp-zh\">我另外有約了，可以改天嗎？</div><div class=\"wv-tip\">💡 I have <b>another appointment</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What fell on the floor?</div><div class=\"wv-qzh\">什麼掉到地上？</div>",
+     "opts": [
+      "All the books",
+      "The judge",
+      "The cups",
+      "The pictures"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 3:10</button><div class=\"wv-exp-en\">The bookshelf collapsed and all the books fell on the floor.</div><div class=\"wv-exp-zh\">書架倒了，所有的書都掉到地上。</div><div class=\"wv-tip\">💡 <b>all the books</b> fell on the floor</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字片語意思（4 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">at the <b>funeral</b></div>",
+     "opts": [
+      "喪禮",
+      "婚禮",
+      "派對",
+      "會議"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 0:39</button><div class=\"wv-exp-en\">I will pay my respects to the family at the funeral.</div><div class=\"wv-exp-zh\">我會在喪禮上向家屬致意。</div><div class=\"wv-tip\">💡 funeral＝喪禮。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">they are <b>on good terms</b> with each other</div>",
+     "opts": [
+      "關係很好",
+      "常吵架",
+      "不認識",
+      "住很遠"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"4\">🎬 回到影片 1:20</button><div class=\"wv-exp-en\">Despite their differences, they are on good terms with each other.</div><div class=\"wv-exp-zh\">雖然彼此不同，他們的關係還是很好。</div><div class=\"wv-tip\">💡 be on good terms＝關係良好。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">a <b>verdict</b> of guilty</div>",
+     "opts": [
+      "判決",
+      "問題",
+      "證據",
+      "律師"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 2:51</button><div class=\"wv-exp-en\">The judge brings in a verdict of guilty.</div><div class=\"wv-exp-zh\">法官做出有罪的判決。</div><div class=\"wv-tip\">💡 verdict＝判決。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">The bookshelf <b>collapsed</b>.</div>",
+     "opts": [
+      "倒塌",
+      "被搬走",
+      "被修好",
+      "變大"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 3:10</button><div class=\"wv-exp-en\">The bookshelf collapsed and all the books fell on the floor.</div><div class=\"wv-exp-zh\">書架倒了，所有的書都掉到地上。</div><div class=\"wv-tip\">💡 collapse＝倒塌。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "Please extend my {0} to your colleagues.（問候，複數）",
+     "blanks": [
+      [
+       "greetings"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"1\">🎬 回到影片 0:21</button><div class=\"wv-exp-en\">Please extend my greetings to your colleagues.</div><div class=\"wv-exp-zh\">請代我向你的同事們問好。</div><div class=\"wv-tip\">💡 greeting＝問候。</div></div>"
+    },
+    {
+     "q": "{0} their differences, they are on good terms.（儘管）",
+     "blanks": [
+      [
+       "Despite",
+       "despite"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"4\">🎬 回到影片 1:20</button><div class=\"wv-exp-en\">Despite their differences, they are on good terms with each other.</div><div class=\"wv-exp-zh\">雖然彼此不同，他們的關係還是很好。</div><div class=\"wv-tip\">💡 despite＝儘管，後面接名詞。</div></div>"
+    },
+    {
+     "q": "She gets along with her {0} very well.（同學，複數）",
+     "blanks": [
+      [
+       "classmates"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 1:43</button><div class=\"wv-exp-en\">She gets along with her classmates very well.</div><div class=\"wv-exp-zh\">她和同學相處得非常好。</div><div class=\"wv-tip\">💡 classmate＝同學。</div></div>"
+    },
+    {
+     "q": "I have another {0}. Can I take a rain check?（約）",
+     "blanks": [
+      [
+       "appointment"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"7\">🎬 回到影片 2:31</button><div class=\"wv-exp-en\">I have another appointment. Can I take a rain check?</div><div class=\"wv-exp-zh\">我另外有約了，可以改天嗎？</div><div class=\"wv-tip\">💡 appointment＝約、預約。</div></div>"
+    },
+    {
+     "q": "The {0} brings in a verdict of guilty.（法官）",
+     "blanks": [
+      [
+       "judge"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 2:51</button><div class=\"wv-exp-en\">The judge brings in a verdict of guilty.</div><div class=\"wv-exp-zh\">法官做出有罪的判決。</div><div class=\"wv-tip\">💡 judge＝法官。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>

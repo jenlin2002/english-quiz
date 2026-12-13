@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜每日十句：求職履歷與面試</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V85</div>
+  <h1>每日十句：求職履歷與面試</h1>
+  <div class="subtitle">Ten Workplace Sentences・職場・每日十句・高階（高中以上）・約 3 分 57 秒・10 段字幕・10 個單字・5 個片語・14 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>十個找工作、寫履歷和面試常說的句子：工作背景、熟悉電腦軟體、溝通能力、領導經驗、細心、團隊合作、肯學、解決問題、專案管理、適應力。多益常考。每一句會先不看字幕唸兩次，再出中英字幕唸兩次。</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v85", "title": "每日十句：求職履歷與面試", "yt": "0D-nHaUkkhw", "channel": "Echo English Channel", "ytTitle": "【每日十句英文短句系列】每日進步一點點，多益分數高一點｜職場英文篇EP. 1", "lines": [[7.5, 30.4, "I have a strong background in marketing and sales.", "我在行銷和業務方面有很扎實的經驗。"], [30.4, 50.9, "She is proficient in Microsoft Office.", "她很熟練微軟 Office 軟體。"], [50.9, 76.6, "He has excellent communication skills both written and verbal.", "他的書面和口頭溝通能力都很好。"], [76.6, 100.5, "We are seeking candidates with leadership experience.", "我們在找有領導經驗的應徵者。"], [100.5, 122.3, "They are looking for someone with attention to detail.", "他們在找注重細節的人。"], [122.3, 144.9, "They are seeking individuals with teamwork skills.", "他們在找有團隊合作能力的人。"], [144.9, 167.7, "He is motivated and eager to learn new skills.", "他很有動力，也很想學新技能。"], [167.7, 190.4, "We are impressed by his problem-solving abilities.", "他解決問題的能力讓我們印象深刻。"], [190.4, 211.3, "I have experience in project management.", "我有專案管理的經驗。"], [211.3, 237, "She is flexible and adaptable to changing situations.", "她很有彈性，能適應變化的狀況。"]], "words": [{"w": "background", "pos": "n.", "zh": "背景；經歷", "forms": ["background"], "ex": "She has a background in science.", "exzh": "她有理科背景。"}, {"w": "marketing", "pos": "n.", "zh": "行銷", "forms": ["marketing"], "ex": "He works in marketing.", "exzh": "他做行銷工作。"}, {"w": "proficient", "pos": "adj.", "zh": "熟練的", "forms": ["proficient"], "ex": "She is proficient in English.", "exzh": "她英文很流利。"}, {"w": "communication", "pos": "n.", "zh": "溝通", "forms": ["communication"], "ex": "Good communication is important.", "exzh": "良好的溝通很重要。"}, {"w": "candidate", "pos": "n.", "zh": "應徵者；候選人", "forms": ["candidates"], "ex": "There are five candidates for the job.", "exzh": "這份工作有五個應徵者。"}, {"w": "experience", "pos": "n.", "zh": "經驗", "forms": ["experience"], "ex": "Do you have any work experience?", "exzh": "你有工作經驗嗎？"}, {"w": "detail", "pos": "n.", "zh": "細節", "forms": ["detail"], "ex": "Please tell me the details.", "exzh": "請告訴我細節。"}, {"w": "eager", "pos": "adj.", "zh": "渴望的", "forms": ["eager"], "ex": "The students are eager to learn.", "exzh": "學生們很想學習。"}, {"w": "impressed", "pos": "adj.", "zh": "印象深刻的", "forms": ["impressed"], "ex": "I was impressed by her speech.", "exzh": "她的演講讓我印象深刻。"}, {"w": "flexible", "pos": "adj.", "zh": "有彈性的", "forms": ["flexible"], "ex": "My working hours are flexible.", "exzh": "我的工作時間很彈性。"}], "phrases": [{"p": "be proficient in ...", "zh": "精通……", "form": "is proficient in", "i": 1, "note": "後面接語言、技能。", "ex": [["He is proficient in three languages.", "他精通三種語言。"]]}, {"p": "both A and B", "zh": "A 和 B 都", "form": "both written and verbal", "i": 2, "note": "both … and … 連接兩樣東西。", "ex": [["She is both smart and kind.", "她既聰明又善良。"]]}, {"p": "attention to detail", "zh": "注重細節", "form": "attention to detail", "i": 4, "note": "工作很細心。", "ex": [["This job needs attention to detail.", "這份工作需要注重細節。"]]}, {"p": "be eager to ...", "zh": "渴望……", "form": "eager to learn", "i": 6, "note": "後面接原形動詞。", "ex": [["I'm eager to see the results.", "我很想看到結果。"]]}, {"p": "be impressed by ...", "zh": "對……印象深刻", "form": "impressed by", "i": 7, "note": "被……打動。", "ex": [["We were impressed by the show.", "我們對這場表演印象深刻。"]]}]};
+window.GQUIZ = {
+ "label": "Watch V85",
+ "title": "看影片學英文 每日十句：求職履歷與面試",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What is the first speaker's background in?</div><div class=\"wv-qzh\">第一句說話的人在哪方面有經驗？</div>",
+     "opts": [
+      "Marketing and sales",
+      "Science",
+      "Teaching",
+      "Cooking"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"0\">🎬 回到影片 0:07</button><div class=\"wv-exp-en\">I have a strong background in marketing and sales.</div><div class=\"wv-exp-zh\">我在行銷和業務方面有很扎實的經驗。</div><div class=\"wv-tip\">💡 a strong background in <b>marketing and sales</b></div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What kind of communication skills does he have?</div><div class=\"wv-qzh\">他有哪種溝通能力？</div>",
+     "opts": [
+      "Only written",
+      "Only verbal",
+      "Both written and verbal",
+      "Neither"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 0:50</button><div class=\"wv-exp-en\">He has excellent communication skills both written and verbal.</div><div class=\"wv-exp-zh\">他的書面和口頭溝通能力都很好。</div><div class=\"wv-tip\">💡 <b>both written and verbal</b></div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What experience are they seeking in candidates?</div><div class=\"wv-qzh\">他們要找有什麼經驗的應徵者？</div>",
+     "opts": [
+      "Sales",
+      "Leadership",
+      "Travel",
+      "Teaching"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 1:16</button><div class=\"wv-exp-en\">We are seeking candidates with leadership experience.</div><div class=\"wv-exp-zh\">我們在找有領導經驗的應徵者。</div><div class=\"wv-tip\">💡 candidates with <b>leadership</b> experience</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What impressed them about him?</div><div class=\"wv-qzh\">他哪一點讓他們印象深刻？</div>",
+     "opts": [
+      "His English",
+      "His problem-solving abilities",
+      "His clothes",
+      "His age"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"7\">🎬 回到影片 2:47</button><div class=\"wv-exp-en\">We are impressed by his problem-solving abilities.</div><div class=\"wv-exp-zh\">他解決問題的能力讓我們印象深刻。</div><div class=\"wv-tip\">💡 his <b>problem-solving abilities</b></div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What does \"adaptable to changing situations\" mean?</div><div class=\"wv-qzh\">「adaptable to changing situations」是什麼意思？</div>",
+     "opts": [
+      "能適應變化的狀況",
+      "喜歡換工作",
+      "常常遲到",
+      "不喜歡改變"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 3:31</button><div class=\"wv-exp-en\">She is flexible and adaptable to changing situations.</div><div class=\"wv-exp-zh\">她很有彈性，能適應變化的狀況。</div><div class=\"wv-tip\">💡 adaptable＝能適應的。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字意思（4 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">She is <b>proficient</b> in Microsoft Office.</div>",
+     "opts": [
+      "熟練的",
+      "討厭的",
+      "陌生的",
+      "有興趣的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"1\">🎬 回到影片 0:30</button><div class=\"wv-exp-en\">She is proficient in Microsoft Office.</div><div class=\"wv-exp-zh\">她很熟練微軟 Office 軟體。</div><div class=\"wv-tip\">💡 proficient＝熟練的。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">written and <b>verbal</b></div>",
+     "opts": [
+      "口頭的",
+      "數字的",
+      "電腦的",
+      "寫的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 0:50</button><div class=\"wv-exp-en\">He has excellent communication skills both written and verbal.</div><div class=\"wv-exp-zh\">他的書面和口頭溝通能力都很好。</div><div class=\"wv-tip\">💡 verbal＝口頭的。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">We are seeking <b>candidates</b>.</div>",
+     "opts": [
+      "應徵者",
+      "客戶",
+      "老闆",
+      "工具"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 1:16</button><div class=\"wv-exp-en\">We are seeking candidates with leadership experience.</div><div class=\"wv-exp-zh\">我們在找有領導經驗的應徵者。</div><div class=\"wv-tip\">💡 candidate＝應徵者、候選人。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">He is <b>motivated</b>.</div>",
+     "opts": [
+      "有動力的",
+      "很累的",
+      "很害羞的",
+      "很生氣的"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"6\">🎬 回到影片 2:24</button><div class=\"wv-exp-en\">He is motivated and eager to learn new skills.</div><div class=\"wv-exp-zh\">他很有動力，也很想學新技能。</div><div class=\"wv-tip\">💡 motivate（激勵）→ motivated。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "I have a strong {0} in marketing and sales.（背景）",
+     "blanks": [
+      [
+       "background"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"0\">🎬 回到影片 0:07</button><div class=\"wv-exp-en\">I have a strong background in marketing and sales.</div><div class=\"wv-exp-zh\">我在行銷和業務方面有很扎實的經驗。</div><div class=\"wv-tip\">💡 background＝背景、經歷。</div></div>"
+    },
+    {
+     "q": "We are seeking candidates with leadership {0}.（經驗）",
+     "blanks": [
+      [
+       "experience"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 1:16</button><div class=\"wv-exp-en\">We are seeking candidates with leadership experience.</div><div class=\"wv-exp-zh\">我們在找有領導經驗的應徵者。</div><div class=\"wv-tip\">💡 experience＝經驗。</div></div>"
+    },
+    {
+     "q": "They are looking for someone with attention to {0}.（細節）",
+     "blanks": [
+      [
+       "detail"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"4\">🎬 回到影片 1:40</button><div class=\"wv-exp-en\">They are looking for someone with attention to detail.</div><div class=\"wv-exp-zh\">他們在找注重細節的人。</div><div class=\"wv-tip\">💡 attention to detail＝注重細節。</div></div>"
+    },
+    {
+     "q": "He is motivated and {0} to learn new skills.（渴望的）",
+     "blanks": [
+      [
+       "eager"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"6\">🎬 回到影片 2:24</button><div class=\"wv-exp-en\">He is motivated and eager to learn new skills.</div><div class=\"wv-exp-zh\">他很有動力，也很想學新技能。</div><div class=\"wv-tip\">💡 be eager to＝渴望。</div></div>"
+    },
+    {
+     "q": "She is {0} and adaptable to changing situations.（有彈性的）",
+     "blanks": [
+      [
+       "flexible"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"9\">🎬 回到影片 3:31</button><div class=\"wv-exp-en\">She is flexible and adaptable to changing situations.</div><div class=\"wv-exp-zh\">她很有彈性，能適應變化的狀況。</div><div class=\"wv-tip\">💡 flexible＝有彈性的。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>
