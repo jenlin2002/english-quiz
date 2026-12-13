@@ -64,6 +64,16 @@ def timed(vid, pairs, lead=0.15, tail=0.6, end=None):
             print('  [caps_align] %s 第 %d 句只對到 %d/%d 個字：%s' % (vid, i, len(hit), len(idx), en[:50]), file=sys.stderr)
         if not hit:
             raise SystemExit('對不到時間：' + en)
+        # 跳過的段落裡常有相同的開頭字（Excuse me…），只留時間連在一起最多字的那一群
+        groups, cur = [], [hit[0]]
+        for k in hit[1:]:
+            if cap[mp[k]][1] - cap[mp[cur[-1]]][1] > 8:
+                groups.append(cur)
+                cur = [k]
+            else:
+                cur.append(k)
+        groups.append(cur)
+        hit = max(groups, key=len)
         k0, k1 = hit[0], hit[-1]
         s = cap[mp[k0]][1] - 0.35 * (k0 - idx[0]) - lead
         e = cap[mp[k1]][2] + 0.35 * (idx[-1] - k1)

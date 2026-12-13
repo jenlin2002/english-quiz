@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜和同學聊天：作業、考試和社團</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V75</div>
+  <h1>和同學聊天：作業、考試和社團</h1>
+  <div class="subtitle">Talking with Classmates・校園・生活對話・初階（國中）・約 1 分 50 秒・17 段字幕・10 個單字・5 個片語・14 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>大學生在校園裡和同學說的話：座位有沒有人、閱讀作業做完了沒、老師嚴不嚴、出國讀書、一起準備期中考、週末校園活動、考試成績、借筆記、一起吃午餐。每段都是一問一答的短對話。這裡用前段約 2.5 分鐘（2 秒～2 分 26 秒）。</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v75", "title": "和同學聊天：作業、考試和社團", "yt": "OlAptwof8lw", "channel": "Daily English Voices", "ytTitle": "How to Speak English in the Classroom | Real-Life Conversations with Classmates | For Beginners", "lines": [[1.8, 6.8, "Hi. Is this seat taken? No, you can sit here.", "嗨，這個位子有人坐嗎？沒有，你可以坐這裡。"], [10.2, 14.7, "Are you heading to Professor Miller's lecture? Yeah, it starts in about 10 minutes.", "你要去上 Miller 教授的課嗎？對，大約 10 分鐘後開始。"], [14.7, 19.4, "Did you finish the assigned reading? Most of it, but the last section was difficult.", "指定的閱讀你讀完了嗎？大部分，不過最後一段很難。"], [19.4, 22.6, "Want to go over it before class? Sure, that would help.", "要不要上課前一起看一下？好啊，那會有幫助。"], [22.6, 27.7, "Have you taken Professor Adams's class before? Yeah, I took it last semester.", "你上過 Adams 教授的課嗎？上過，上學期修過。"], [27.7, 35.1, "Is he a tough grader? A little, but he's fair. Does he give much homework? Quite a bit, actually.", "他打分數嚴嗎？有一點，不過很公平。他作業多嗎？其實蠻多的。"], [35.1, 40.1, "Have you considered studying abroad next year? Yeah, I'm looking into several programs.", "你有考慮明年出國讀書嗎？有，我在看好幾個計畫。"], [40.1, 43.5, "Which country are you leaning towards? Probably Australia.", "你比較想去哪個國家？大概是澳洲。"], [47.5, 51.3, "Want to study together for the midterm? Sure, when are you free?", "要一起準備期中考嗎？好啊，你什麼時候有空？"], [51.3, 54.9, "Would Wednesday afternoon work? Yeah, after my last class.", "星期三下午可以嗎？可以，在我最後一堂課之後。"], [54.9, 60.1, "Should we meet at the library? Perfect, I'll see you there.", "我們在圖書館碰面好嗎？太好了，到時候見。"], [60.1, 63.8, "Are you doing anything this weekend? Nothing planned so far.", "你這週末有要做什麼嗎？目前沒有計畫。"], [63.8, 67.9, "Want to check out the campus festival? Yeah, I've been meaning to go.", "要不要去看看校園節慶活動？好啊，我一直想去。"], [67.9, 72.4, "Should we invite the others? Definitely, the more the better.", "要約其他人嗎？當然，人越多越好。"], [72.5, 77.0, "Have you checked your exam result? Yeah, I did better than expected.", "你看過考試成績了嗎？看了，考得比預期好。"], [84.9, 94.0, "Did you take notes during today's lecture? Yeah, pretty detailed ones. Could you share them with me later? Sure, I'll send you a copy.", "今天上課你有做筆記嗎？有，寫得蠻詳細的。之後可以分享給我嗎？好，我傳一份給你。"], [106.6, 110.5, "Want to grab lunch together? Sure, I'm starving.", "要一起去吃午餐嗎？好啊，我快餓死了。"]], "words": [{"w": "professor", "pos": "n.", "zh": "教授", "forms": ["Professor"], "ex": "The professor is very kind.", "exzh": "這位教授很親切。"}, {"w": "lecture", "pos": "n.", "zh": "（大學的）講課", "forms": ["lecture"], "ex": "The lecture starts at nine.", "exzh": "這堂課九點開始。"}, {"w": "difficult", "pos": "adj.", "zh": "困難的", "forms": ["difficult"], "ex": "This math problem is difficult.", "exzh": "這道數學題很難。"}, {"w": "semester", "pos": "n.", "zh": "學期", "forms": ["semester"], "ex": "The new semester starts in September.", "exzh": "新學期九月開始。"}, {"w": "homework", "pos": "n.", "zh": "功課；作業", "forms": ["homework"], "ex": "I finished my homework.", "exzh": "我寫完功課了。"}, {"w": "abroad", "pos": "adv.", "zh": "在國外；到國外", "forms": ["abroad"], "ex": "She wants to study abroad.", "exzh": "她想出國讀書。"}, {"w": "library", "pos": "n.", "zh": "圖書館", "forms": ["library"], "ex": "Let's meet at the library.", "exzh": "我們在圖書館碰面吧。"}, {"w": "festival", "pos": "n.", "zh": "節慶；慶典", "forms": ["festival"], "ex": "The school festival is next week.", "exzh": "校慶活動在下週。"}, {"w": "invite", "pos": "v.", "zh": "邀請", "forms": ["invite"], "ex": "I want to invite you to my party.", "exzh": "我想邀請你來我的派對。"}, {"w": "result", "pos": "n.", "zh": "結果；成績", "forms": ["result"], "ex": "I am happy with the result.", "exzh": "我對結果很滿意。"}], "phrases": [{"p": "go over", "zh": "複習；仔細看一遍", "form": "go over it", "i": 3, "note": "把內容再看一次。", "ex": [["Let's go over the answers together.", "我們一起對一下答案吧。"]]}, {"p": "study abroad", "zh": "出國讀書", "form": "studying abroad", "i": 6, "note": "abroad 前面不加 to。", "ex": [["My cousin is studying abroad in Canada.", "我表哥在加拿大留學。"]]}, {"p": "the more the better", "zh": "越多越好", "form": "the more the better", "i": 13, "note": "邀更多人一起時常說。", "ex": [["Bring your friends. The more the better!", "帶你的朋友來，人越多越好！"]]}, {"p": "better than expected", "zh": "比預期的好", "form": "better than expected", "i": 14, "note": "結果比原本想的好。", "ex": [["The movie was better than expected.", "這部電影比預期的好看。"]]}, {"p": "take notes", "zh": "做筆記", "form": "take notes", "i": 15, "note": "上課時把重點寫下來。", "ex": [["Please take notes in class.", "上課請做筆記。"]]}]};
+window.GQUIZ = {
+ "label": "Watch V75",
+ "title": "看影片學英文 和同學聊天：作業、考試和社團",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">When does Professor Miller's lecture start?</div><div class=\"wv-qzh\">Miller 教授的課什麼時候開始？</div>",
+     "opts": [
+      "In about 5 minutes",
+      "In about 10 minutes",
+      "In about 30 minutes",
+      "Tomorrow"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"1\">🎬 回到影片 0:10</button><div class=\"wv-exp-en\">Are you heading to Professor Miller&#x27;s lecture? Yeah, it starts in about 10 minutes.</div><div class=\"wv-exp-zh\">你要去上 Miller 教授的課嗎？對，大約 10 分鐘後開始。</div><div class=\"wv-tip\">💡 It starts in about <b>10 minutes</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">What is Professor Adams like?</div><div class=\"wv-qzh\">Adams 教授是怎樣的老師？</div>",
+     "opts": [
+      "He is a little tough but fair.",
+      "He never gives homework.",
+      "He is always late.",
+      "He is very easy."
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 0:27</button><div class=\"wv-exp-en\">Is he a tough grader? A little, but he&#x27;s fair. Does he give much homework? Quite a bit, actually.</div><div class=\"wv-exp-zh\">他打分數嚴嗎？有一點，不過很公平。他作業多嗎？其實蠻多的。</div><div class=\"wv-tip\">💡 A little, but he's <b>fair</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Which country might one student go to?</div><div class=\"wv-qzh\">其中一位學生可能去哪個國家？</div>",
+     "opts": [
+      "Canada",
+      "Japan",
+      "Australia",
+      "England"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"7\">🎬 回到影片 0:40</button><div class=\"wv-exp-en\">Which country are you leaning towards? Probably Australia.</div><div class=\"wv-exp-zh\">你比較想去哪個國家？大概是澳洲。</div><div class=\"wv-tip\">💡 Probably <b>Australia</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Where will they study for the midterm?</div><div class=\"wv-qzh\">他們要在哪裡準備期中考？</div>",
+     "opts": [
+      "At the library",
+      "In the cafeteria",
+      "At home",
+      "In the classroom"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"10\">🎬 回到影片 0:54</button><div class=\"wv-exp-en\">Should we meet at the library? Perfect, I&#x27;ll see you there.</div><div class=\"wv-exp-zh\">我們在圖書館碰面好嗎？太好了，到時候見。</div><div class=\"wv-tip\">💡 Should we meet at the <b>library</b>?</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">How did one student do on the exam?</div><div class=\"wv-qzh\">其中一位學生考得怎樣？</div>",
+     "opts": [
+      "Better than expected",
+      "Very badly",
+      "Just OK",
+      "The student missed the exam."
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"14\">🎬 回到影片 1:12</button><div class=\"wv-exp-en\">Have you checked your exam result? Yeah, I did better than expected.</div><div class=\"wv-exp-zh\">你看過考試成績了嗎？看了，考得比預期好。</div><div class=\"wv-tip\">💡 I did <b>better than expected</b>.</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字意思（4 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Are you heading to Professor Miller's <b>lecture</b>?</div>",
+     "opts": [
+      "講課",
+      "派對",
+      "考試",
+      "辦公室"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"1\">🎬 回到影片 0:10</button><div class=\"wv-exp-en\">Are you heading to Professor Miller&#x27;s lecture? Yeah, it starts in about 10 minutes.</div><div class=\"wv-exp-zh\">你要去上 Miller 教授的課嗎？對，大約 10 分鐘後開始。</div><div class=\"wv-tip\">💡 lecture＝大學老師的講課。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">I took it last <b>semester</b>.</div>",
+     "opts": [
+      "學期",
+      "星期",
+      "假期",
+      "年級"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"4\">🎬 回到影片 0:22</button><div class=\"wv-exp-en\">Have you taken Professor Adams&#x27;s class before? Yeah, I took it last semester.</div><div class=\"wv-exp-zh\">你上過 Adams 教授的課嗎？上過，上學期修過。</div><div class=\"wv-tip\">💡 semester＝學期。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Have you considered studying <b>abroad</b>?</div>",
+     "opts": [
+      "在國外",
+      "在家",
+      "在晚上",
+      "一個人"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"6\">🎬 回到影片 0:35</button><div class=\"wv-exp-en\">Have you considered studying abroad next year? Yeah, I&#x27;m looking into several programs.</div><div class=\"wv-exp-zh\">你有考慮明年出國讀書嗎？有，我在看好幾個計畫。</div><div class=\"wv-tip\">💡 abroad＝在國外。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Want to check out the campus <b>festival</b>?</div>",
+     "opts": [
+      "節慶活動",
+      "比賽",
+      "餐廳",
+      "圖書館"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"12\">🎬 回到影片 1:03</button><div class=\"wv-exp-en\">Want to check out the campus festival? Yeah, I&#x27;ve been meaning to go.</div><div class=\"wv-exp-zh\">要不要去看看校園節慶活動？好啊，我一直想去。</div><div class=\"wv-tip\">💡 festival＝節慶、慶典。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "Most of it, but the last section was {0}.（困難的）",
+     "blanks": [
+      [
+       "difficult"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"2\">🎬 回到影片 0:14</button><div class=\"wv-exp-en\">Did you finish the assigned reading? Most of it, but the last section was difficult.</div><div class=\"wv-exp-zh\">指定的閱讀你讀完了嗎？大部分，不過最後一段很難。</div><div class=\"wv-tip\">💡 difficult＝困難的。</div></div>"
+    },
+    {
+     "q": "Does he give much {0}?（作業）",
+     "blanks": [
+      [
+       "homework"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"5\">🎬 回到影片 0:27</button><div class=\"wv-exp-en\">Is he a tough grader? A little, but he&#x27;s fair. Does he give much homework? Quite a bit, actually.</div><div class=\"wv-exp-zh\">他打分數嚴嗎？有一點，不過很公平。他作業多嗎？其實蠻多的。</div><div class=\"wv-tip\">💡 homework＝作業（不可數）。</div></div>"
+    },
+    {
+     "q": "Should we meet at the {0}?（圖書館）",
+     "blanks": [
+      [
+       "library"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"10\">🎬 回到影片 0:54</button><div class=\"wv-exp-en\">Should we meet at the library? Perfect, I&#x27;ll see you there.</div><div class=\"wv-exp-zh\">我們在圖書館碰面好嗎？太好了，到時候見。</div><div class=\"wv-tip\">💡 library＝圖書館。</div></div>"
+    },
+    {
+     "q": "Should we {0} the others?（邀請）",
+     "blanks": [
+      [
+       "invite"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"13\">🎬 回到影片 1:07</button><div class=\"wv-exp-en\">Should we invite the others? Definitely, the more the better.</div><div class=\"wv-exp-zh\">要約其他人嗎？當然，人越多越好。</div><div class=\"wv-tip\">💡 invite＝邀請。</div></div>"
+    },
+    {
+     "q": "Have you checked your exam {0}?（成績）",
+     "blanks": [
+      [
+       "result"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"14\">🎬 回到影片 1:12</button><div class=\"wv-exp-en\">Have you checked your exam result? Yeah, I did better than expected.</div><div class=\"wv-exp-zh\">你看過考試成績了嗎？看了，考得比預期好。</div><div class=\"wv-tip\">💡 result＝結果、成績。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>

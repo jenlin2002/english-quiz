@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看影片學英文｜飛機上和鄰座乘客聊天</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../grammar2/grammar.css?v=20261102">
+<link rel="stylesheet" href="watch.css?v=20261212f">
+</head>
+<body>
+<div class="wrap wv-wide">
+  <div class="top-links">
+    <a class="home-link" href="index.html">← 看影片學英文目錄</a>
+  </div>
+  <div class="eyebrow">WATCH &amp; LEARN · V65</div>
+  <h1>飛機上和鄰座乘客聊天</h1>
+  <div class="subtitle">Talking on a Plane・行・生活對話・初階（國中）・約 2 分 36 秒・21 段字幕・10 個單字・6 個片語・14 題</div>
+  <div class="wv-stage">
+    <div class="wv-left" id="wvPlayer"></div>
+    <div class="wv-right" id="wvRight">
+      <div class="wv-rhead"><b>📜 字幕</b><span class="wv-desc">播放時跟著亮起、自動捲動；點句子就跳到那裡播</span></div>
+      <div id="wvLines"></div>
+    </div>
+  </div>
+  <section class="part">
+    <p>坐飛機時跟鄰座最常說的話：換座位、幫忙放行李、飛多久、去做什麼、飛機餐好不好吃、遇到亂流、轉機時間、看窗外風景。每段都是一問一答的短對話。影片很長，這裡只用前段約 2.5 分鐘（7 秒～2 分 38 秒）。</p>
+    <ol class="wv-steps">
+      <li><b>先看一次</b>：開中英字幕，看懂發生什麼事。</li>
+      <li><b>逐段學習</b>：右邊字幕一段一段聽，遮住中文看懂不懂；開「🔁 單段重複」跟著唸，按 🎤 檢查自己唸得對不對。</li>
+      <li><b>單字與片語</b>：影片裡的重點字（字幕裡用黃色標出來），☆ 可以存成字卡。</li>
+      <li><b>再看一次</b>：關掉字幕只用聽的，然後做小測驗。</li>
+    </ol>
+  </section>
+  <section class="part">
+    <h2>📖 重點單字</h2>
+    <p class="wv-desc">中文、例句是本站自編；🔊 用這台裝置的語音唸，「🎬」回到影片聽原句。</p>
+    <div id="wvWords"></div>
+  </section>
+  <section class="part">
+    <h2>🔑 重點片語</h2>
+    <div id="wvPhrases"></div>
+  </section>
+  <section class="part" data-dict-quiz-only>
+    <h2>✏️ 小測驗</h2>
+    <p class="wv-desc">全部作答才能送出；送出後每題都可以按「🎬 回到影片」聽原句。錯的題目要訂正，全部訂正完再補送 1 點。</p>
+    <div id="gquiz"></div>
+  </section>
+</div>
+<script>
+window.WATCH = {"id": "v65", "title": "飛機上和鄰座乘客聊天", "yt": "wisZ_echF6Y", "channel": "Daily English Voices", "ytTitle": "How to Speak English on a Plane | Real-Life Airplane Conversations | English for Beginners", "lines": [[12.8, 15.7, "Is this seat taken? No, that's yours.", "這個位子有人坐嗎？沒有，那是你的。"], [15.7, 20.2, "Would you mind if I sat by the aisle? Not at all, we can switch.", "你介意我坐靠走道嗎？不介意，我們可以換。"], [20.2, 25.1, "Are you sure you don't mind? Yeah, the window works for me.", "你確定不介意嗎？對，靠窗我也可以。"], [27.6, 32.6, "Could you give me a hand with this bag? Sure, it's pretty heavy.", "可以幫我弄一下這個包包嗎？好啊，蠻重的耶。"], [32.6, 36.3, "Do you think it'll fit up there? Yeah, if we turn it sideways.", "你覺得放得進上面嗎？可以，把它側過來就行。"], [36.3, 41.0, "Is there enough room? Just about. Push it back a little.", "空間夠嗎？差不多，再往裡面推一點。"], [42.7, 49.8, "Have you flown this route before? Yeah, quite a few times. Is it usually a smooth flight? For the most part, yes.", "你飛過這條航線嗎？飛過好幾次了。通常飛得平穩嗎？大部分時候是。"], [49.8, 54.3, "How long are we in the air? Roughly three and a half hours.", "我們要飛多久？大約三個半小時。"], [57.7, 62.3, "Are you visiting or traveling for work? I'm taking a short vacation.", "你是去玩還是出差？我去度個短假。"], [62.3, 70.4, "Have you been there before? No, it'll be my first time. Are you staying long? Just under a week.", "你去過那裡嗎？沒有，這是第一次。你會待很久嗎？不到一個星期。"], [72.5, 76.4, "Did you go for the chicken or pasta? I went with the pasta.", "你選雞肉還是義大利麵？我選了義大利麵。"], [76.4, 81.0, "Is it any good? Actually, it's better than I expected.", "好吃嗎？其實比我想的好吃。"], [87.6, 91.4, "Does this turbulence bother you? Not really, I'm used to it.", "這個亂流會讓你不舒服嗎？還好，我習慣了。"], [91.4, 95.7, "Do you think it'll last long? Probably not, it's fairly mild.", "你覺得會持續很久嗎？大概不會，還蠻輕微的。"], [102.8, 107.0, "Do you have a connecting flight, too? Yeah, I've got one to Rome.", "你也要轉機嗎？對，我要轉去羅馬。"], [107.0, 111.4, "How long is your layover? Just over an hour.", "你轉機要等多久？一個多小時。"], [117.9, 122.2, "Would you mind letting me through? Of course, let me move.", "可以讓我過一下嗎？當然，我挪一下。"], [132.7, 140.4, "Have you seen the view outside? Yeah, it's incredible. Are those mountains below us? I think so. They look amazing.", "你看到外面的風景了嗎？看到了，太美了。下面那些是山嗎？應該是，看起來好壯觀。"], [140.4, 145.4, "Mind if I take a quick photo? Go ahead, you've got a great angle.", "介意我拍張照嗎？拍吧，你這個角度很好。"], [147.8, 151.4, "Are we landing soon? Looks like we're starting our descent.", "我們快降落了嗎？看起來開始下降了。"], [151.4, 156.3, "Do you know what the weather's like? Apparently, it's warm and sunny.", "你知道那邊天氣怎樣嗎？聽說溫暖又晴朗。"]], "words": [{"w": "aisle", "pos": "n.", "zh": "走道", "forms": ["aisle"], "ex": "I prefer an aisle seat.", "exzh": "我比較喜歡靠走道的位子。"}, {"w": "heavy", "pos": "adj.", "zh": "重的", "forms": ["heavy"], "ex": "This box is too heavy.", "exzh": "這個箱子太重了。"}, {"w": "route", "pos": "n.", "zh": "路線；航線", "forms": ["route"], "ex": "This bus route is very long.", "exzh": "這條公車路線很長。"}, {"w": "smooth", "pos": "adj.", "zh": "平穩的；平順的", "forms": ["smooth"], "ex": "We had a smooth trip.", "exzh": "我們一路很順利。"}, {"w": "vacation", "pos": "n.", "zh": "假期", "forms": ["vacation"], "ex": "Where did you go on vacation?", "exzh": "你放假去了哪裡？"}, {"w": "turbulence", "pos": "n.", "zh": "亂流", "forms": ["turbulence"], "ex": "The plane shook because of turbulence.", "exzh": "飛機因為亂流晃動。"}, {"w": "layover", "pos": "n.", "zh": "轉機停留", "forms": ["layover"], "ex": "We have a two-hour layover in Tokyo.", "exzh": "我們在東京轉機要停兩小時。"}, {"w": "view", "pos": "n.", "zh": "風景", "forms": ["view"], "ex": "The view from here is beautiful.", "exzh": "這裡的風景很美。"}, {"w": "photo", "pos": "n.", "zh": "照片", "forms": ["photo"], "ex": "Can you take a photo of us?", "exzh": "可以幫我們拍張照嗎？"}, {"w": "descent", "pos": "n.", "zh": "下降", "forms": ["descent"], "ex": "The plane began its descent.", "exzh": "飛機開始下降。"}], "phrases": [{"p": "Is this seat taken?", "zh": "這個位子有人坐嗎？", "form": "Is this seat taken?", "i": 0, "note": "想坐別人旁邊的空位時問。", "ex": [["Excuse me, is this seat taken?", "不好意思，這個位子有人坐嗎？"]]}, {"p": "Would you mind if I ...?", "zh": "你介意我……嗎？", "form": "Would you mind if I sat by the aisle?", "i": 1, "note": "很有禮貌的請求；回答「不介意」要說 Not at all.", "ex": [["Would you mind if I opened the window? — Not at all.", "你介意我開窗嗎？——不介意。"]]}, {"p": "give me a hand", "zh": "幫我一下", "form": "give me a hand", "i": 3, "note": "口語的「幫忙」。", "ex": [["Can you give me a hand with these boxes?", "可以幫我搬一下這些箱子嗎？"]]}, {"p": "be used to ...", "zh": "習慣……", "form": "I'm used to it", "i": 12, "note": "be used to + 名詞／V-ing。", "ex": [["I'm used to getting up early.", "我習慣早起了。"]]}, {"p": "connecting flight", "zh": "轉機航班", "form": "connecting flight", "i": 14, "note": "中途要換飛機的航班。", "ex": [["My connecting flight leaves at 9:00.", "我的轉機航班九點起飛。"]]}, {"p": "Go ahead.", "zh": "請便；去做吧。", "form": "Go ahead", "i": 18, "note": "答應別人做某件事。", "ex": [["Can I use your pen? — Go ahead.", "我可以用你的筆嗎？——用吧。"]]}]};
+window.GQUIZ = {
+ "label": "Watch V65",
+ "title": "看影片學英文 飛機上和鄰座乘客聊天",
+ "back": "index.html",
+ "mode": "看影片學英文",
+ "links": "<a class=\"btn\" href=\"index.html\">看影片學英文目錄</a>",
+ "sections": [
+  {
+   "title": "A. 影片內容（看完影片再作答）（5 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Which seat does the second passenger want?</div><div class=\"wv-qzh\">第二位乘客想坐哪裡？</div>",
+     "opts": [
+      "The aisle seat",
+      "The window seat",
+      "The middle seat",
+      "A seat in the back"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"1\">🎬 回到影片 0:15</button><div class=\"wv-exp-en\">Would you mind if I sat by the aisle? Not at all, we can switch.</div><div class=\"wv-exp-zh\">你介意我坐靠走道嗎？不介意，我們可以換。</div><div class=\"wv-tip\">💡 Would you mind if I sat by the <b>aisle</b>?</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">How long is the flight?</div><div class=\"wv-qzh\">這班飛機要飛多久？</div>",
+     "opts": [
+      "About one hour",
+      "About two hours",
+      "About three and a half hours",
+      "About seven hours"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"7\">🎬 回到影片 0:49</button><div class=\"wv-exp-en\">How long are we in the air? Roughly three and a half hours.</div><div class=\"wv-exp-zh\">我們要飛多久？大約三個半小時。</div><div class=\"wv-tip\">💡 Roughly <b>three and a half hours</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Why is one passenger traveling?</div><div class=\"wv-qzh\">其中一位乘客為什麼搭飛機？</div>",
+     "opts": [
+      "For work",
+      "For a short vacation",
+      "To visit family",
+      "To study"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 0:57</button><div class=\"wv-exp-en\">Are you visiting or traveling for work? I&#x27;m taking a short vacation.</div><div class=\"wv-exp-zh\">你是去玩還是出差？我去度個短假。</div><div class=\"wv-tip\">💡 I'm taking a short <b>vacation</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Which meal did one passenger choose?</div><div class=\"wv-qzh\">其中一位乘客選了哪一種餐？</div>",
+     "opts": [
+      "Chicken",
+      "Fish",
+      "Pasta",
+      "Beef"
+     ],
+     "answer": 2,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"10\">🎬 回到影片 1:12</button><div class=\"wv-exp-en\">Did you go for the chicken or pasta? I went with the pasta.</div><div class=\"wv-exp-zh\">你選雞肉還是義大利麵？我選了義大利麵。</div><div class=\"wv-tip\">💡 I went with the <b>pasta</b>.</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Where is the connecting flight going?</div><div class=\"wv-qzh\">轉機要飛去哪裡？</div>",
+     "opts": [
+      "Paris",
+      "Rome",
+      "London",
+      "Tokyo"
+     ],
+     "answer": 1,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"14\">🎬 回到影片 1:42</button><div class=\"wv-exp-en\">Do you have a connecting flight, too? Yeah, I&#x27;ve got one to Rome.</div><div class=\"wv-exp-zh\">你也要轉機嗎？對，我要轉去羅馬。</div><div class=\"wv-tip\">💡 I've got one to <b>Rome</b>.</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "B. 單字意思（4 題）",
+   "items": [
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Would you mind if I sat by the <b>aisle</b>?</div>",
+     "opts": [
+      "走道",
+      "窗戶",
+      "廁所",
+      "出口"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"1\">🎬 回到影片 0:15</button><div class=\"wv-exp-en\">Would you mind if I sat by the aisle? Not at all, we can switch.</div><div class=\"wv-exp-zh\">你介意我坐靠走道嗎？不介意，我們可以換。</div><div class=\"wv-tip\">💡 aisle＝走道（s 不發音）。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">Does this <b>turbulence</b> bother you?</div>",
+     "opts": [
+      "亂流",
+      "噪音",
+      "寒冷",
+      "延誤"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"12\">🎬 回到影片 1:27</button><div class=\"wv-exp-en\">Does this turbulence bother you? Not really, I&#x27;m used to it.</div><div class=\"wv-exp-zh\">這個亂流會讓你不舒服嗎？還好，我習慣了。</div><div class=\"wv-tip\">💡 turbulence＝亂流。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">How long is your <b>layover</b>?</div>",
+     "opts": [
+      "轉機停留",
+      "假期",
+      "行李",
+      "座位"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"15\">🎬 回到影片 1:47</button><div class=\"wv-exp-en\">How long is your layover? Just over an hour.</div><div class=\"wv-exp-zh\">你轉機要等多久？一個多小時。</div><div class=\"wv-tip\">💡 layover＝轉機時在中途停留。</div></div>"
+    },
+    {
+     "type": "mc",
+     "q": "<div class=\"wv-q\">we're starting our <b>descent</b></div>",
+     "opts": [
+      "下降",
+      "起飛",
+      "用餐",
+      "睡覺"
+     ],
+     "answer": 0,
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"19\">🎬 回到影片 2:27</button><div class=\"wv-exp-en\">Are we landing soon? Looks like we&#x27;re starting our descent.</div><div class=\"wv-exp-zh\">我們快降落了嗎？看起來開始下降了。</div><div class=\"wv-tip\">💡 descent＝下降。</div></div>"
+    }
+   ]
+  },
+  {
+   "title": "C. 聽影片填空（依中文提示填一個字）（5 題）",
+   "items": [
+    {
+     "q": "Could you give me a {0} with this bag?（手：幫忙）",
+     "blanks": [
+      [
+       "hand"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"3\">🎬 回到影片 0:27</button><div class=\"wv-exp-en\">Could you give me a hand with this bag? Sure, it&#x27;s pretty heavy.</div><div class=\"wv-exp-zh\">可以幫我弄一下這個包包嗎？好啊，蠻重的耶。</div><div class=\"wv-tip\">💡 give someone a hand＝幫忙。</div></div>"
+    },
+    {
+     "q": "Is it usually a {0} flight?（平穩的）",
+     "blanks": [
+      [
+       "smooth"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"6\">🎬 回到影片 0:42</button><div class=\"wv-exp-en\">Have you flown this route before? Yeah, quite a few times. Is it usually a smooth flight? For the most part, yes.</div><div class=\"wv-exp-zh\">你飛過這條航線嗎？飛過好幾次了。通常飛得平穩嗎？大部分時候是。</div><div class=\"wv-tip\">💡 smooth＝平穩的。</div></div>"
+    },
+    {
+     "q": "I&#x27;m taking a short {0}.（假期）",
+     "blanks": [
+      [
+       "vacation"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"8\">🎬 回到影片 0:57</button><div class=\"wv-exp-en\">Are you visiting or traveling for work? I&#x27;m taking a short vacation.</div><div class=\"wv-exp-zh\">你是去玩還是出差？我去度個短假。</div><div class=\"wv-tip\">💡 vacation＝假期。</div></div>"
+    },
+    {
+     "q": "Have you seen the {0} outside?（風景）",
+     "blanks": [
+      [
+       "view"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"17\">🎬 回到影片 2:12</button><div class=\"wv-exp-en\">Have you seen the view outside? Yeah, it&#x27;s incredible. Are those mountains below us? I think so. They look amazing.</div><div class=\"wv-exp-zh\">你看到外面的風景了嗎？看到了，太美了。下面那些是山嗎？應該是，看起來好壯觀。</div><div class=\"wv-tip\">💡 view＝風景。</div></div>"
+    },
+    {
+     "q": "Apparently, it&#x27;s warm and {0}.（晴朗的）",
+     "blanks": [
+      [
+       "sunny"
+      ]
+     ],
+     "exp": "<div class=\"wv-exp\"><button type=\"button\" class=\"btn wv-jump\" data-i=\"20\">🎬 回到影片 2:31</button><div class=\"wv-exp-en\">Do you know what the weather&#x27;s like? Apparently, it&#x27;s warm and sunny.</div><div class=\"wv-exp-zh\">你知道那邊天氣怎樣嗎？聽說溫暖又晴朗。</div><div class=\"wv-tip\">💡 sunny＝晴朗的。</div></div>"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="watch.js?v=20261212f"></script>
+<script src="../grammar2/gquiz.js?v=20261212a"></script>
+<script src="/dict/dict.js?v=20261212a"></script>
+<script src="../points.js"></script>
+</body>
+</html>
