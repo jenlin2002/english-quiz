@@ -18,6 +18,10 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   const VOCAB = /^Vocab/.test(CFG.label || '');   // 單字區測驗：依登入者的進度出題（見 prepVocab）
+  // 單字區測驗和「單字配對」同一個流程（2026-12-16 使用者要求）：「✅ 確認交卷」先對答案（不記點、不送試算表）
+  //   →「✏️ 訂正錯誤」直到全對 →「📤 送出成績」才記點（第一次的分數）、送試算表、有訂正再補 1 點。
+  //   phase 'ready'＝全部對了、還沒送出成績（不能離開這一頁）。
+  const DEFER = VOCAB;
   if(VOCAB && !window.Cards){ const cs = document.createElement('script'); cs.src = '/cards/cards.js?v=20261117a'; document.head.appendChild(cs); }   // 我的字卡：答錯的字自動加入「錯題」
   // 單字配對（vocab/match.js，2026-12-12）：單字區測驗頁上方多「🧩 單字配對」分頁
   const ME = document.currentScript && document.currentScript.src;
@@ -40,7 +44,7 @@
   const draftKey = () => 'gqDraft:' + location.pathname + ':' + (who() || '-');
 
   // ---- 狀態 ----
-  // phase: 'answer' 作答中、'graded' 已對答案、'fixing' 訂正中、'done' 全部訂正完成
+  // phase: 'answer' 作答中、'graded' 已對答案、'fixing' 訂正中、'ready' 單字區全對待送出、'done' 全部訂正完成
   let S = null;
   const freshState = () => ({ phase:'answer', ans: items.map(() => null), ok: items.map(() => null), round: 0, firstWrong: [] });
 
@@ -127,7 +131,8 @@
   function saveProgress(){
     if(!V) return;
     const okW = new Set(), badW = new Set();
-    items.forEach((it, i) => (it._words || []).forEach(w => (S.ok[i] ? okW : badW).add(w)));
+    const first = i => S.firstWrong ? !S.firstWrong.includes(i) : S.ok[i];   // 只看第一次作答（單字區送出成績時題目已經訂正成全對）
+    items.forEach((it, i) => (it._words || []).forEach(w => (first(i) ? okW : badW).add(w)));
     markWords(okW, badW);
   }
   function markWords(okW, badW){   // 答對的字變灰、答錯的字變紅（vocabWords 所有單元共用）
@@ -189,7 +194,7 @@
 
   // ---- 畫面 ----
   function render(){
-    const locked = i => S.phase === 'graded' || S.phase === 'done' || (S.phase === 'fixing' && S.ok[i]);
+    const locked = i => S.phase === 'graded' || S.phase === 'done' || S.phase === 'ready' || (S.phase === 'fixing' && S.ok[i]);
     let html = '<div class="gq-top" id="gqTop"></div>';
     let n = 0;
     CFG.sections.forEach((sec, si) => {
@@ -229,17 +234,18 @@
     const right = S.ok.filter(x => x === true).length;
     const wrong = S.ok.filter(x => x === false).length;
     const filled = items.filter((it, i) => answered(it, S.ans[i])).length;
-    const leave = isTester() && (S.phase === 'graded' || S.phase === 'fixing') && wrong ? '<button class="btn" data-act="leave">🚪 立即離開</button>' : '';
+    const leave = isTester() && ((S.phase === 'graded' || S.phase === 'fixing') && wrong || S.phase === 'ready') ? '<button class="btn" data-act="leave">🚪 立即離開</button>' : '';
     let top = '', bottom = '';
     const whoLine = '<span class="gq-who">作答者：<b>' + esc(who() || '（尚未登入）') + '</b></span>';
     if(S.phase === 'answer'){
       top = vocabInfo() + whoLine + '<span>已作答 <b>' + filled + '</b> / ' + total + '</span><span><button class="btn" data-act="save">💾 暫存</button></span>';
-      bottom = '<button class="btn alt big" data-act="submit"' + (filled < total ? ' disabled' : '') + '>📤 送出成績</button>' +
-        (filled < total ? '<div class="gq-hint">還有 ' + (total - filled) + ' 題沒作答，全部作答才能送出。</div>' : '');
+      bottom = '<button class="btn alt big" data-act="submit"' + (filled < total ? ' disabled' : '') + '>' + (DEFER ? '✅ 確認交卷' : '📤 送出成績') + '</button>' +
+        (filled < total ? '<div class="gq-hint">還有 ' + (total - filled) + ' 題沒作答，全部作答才能' + (DEFER ? '交卷' : '送出') + '。</div>'
+          : DEFER ? '<div class="gq-hint">交卷後先對答案、訂正到全對，最後按「📤 送出成績」才會記點數。</div>' : '');
     } else if(S.phase === 'graded'){
       top = whoLine + '<span>得分 <b>' + right + '</b> / ' + total + '（' + Math.round(right / total * 100) + '%）</span>' +
         (wrong ? '<span><button class="btn alt" data-act="fix">✏️ 訂正錯誤</button> ' + leave + '</span>' : '<span class="gq-ok">🎉 全對！</span>');
-      if(wrong) top += '<div class="gq-hint w100">有 ' + wrong + ' 題錯了。錯誤全部訂正完畢再另加補送 1 點；沒訂正完不能離開這一頁。</div>';
+      if(wrong) top += '<div class="gq-hint w100">有 ' + wrong + ' 題錯了。錯誤全部訂正完畢再另加補送 1 點；沒訂正完不能離開這一頁。' + (DEFER ? '訂正完要按「📤 送出成績」才會記點數。' : '') + '</div>';
       bottom = wrong ? '<button class="btn alt big" data-act="fix">✏️ 訂正錯誤（' + wrong + ' 題）</button>' : doneLinks();
     } else if(S.phase === 'fixing'){
       const need = S.ok.filter(x => x === false).length;
@@ -247,6 +253,11 @@
       top = whoLine + '<span>第 <b>' + S.round + '</b> 次訂正：還有 <b>' + need + '</b> 題要改</span><span><button class="btn" data-act="save">💾 暫存</button> ' + leave + '</span>';
       bottom = '<button class="btn alt big" data-act="refix"' + (fixedFilled < need ? ' disabled' : '') + '>📤 送出訂正</button>' +
         (fixedFilled < need ? '<div class="gq-hint">紅框的錯題全部重新作答才能送出訂正。</div>' : '');
+    } else if(S.phase === 'ready'){
+      const first = total - S.firstWrong.length;
+      top = whoLine + '<span class="gq-ok">' + (S.firstWrong.length ? '✅ 錯題全部訂正完成！' : '🎉 全對！') + '第一次答對 ' + first + ' / ' + total + '</span>' + (leave ? '<span>' + leave + '</span>' : '') +
+        '<div class="gq-hint w100">按下面的「📤 送出成績」才會記點數、送到試算表' + (S.firstWrong.length ? '（第一次的分數，加上訂正完成補送 1 點）' : '') + '；還沒送出不能離開這一頁。</div>';
+      bottom = '<button class="btn alt big" data-act="send">📤 送出成績</button>';
     } else {
       top = whoLine + '<span class="gq-ok">' + (S.firstWrong.length ? '✅ 錯題全部訂正完成！第一次得分 ' : '🎉 全對！得分 ') + (total - S.firstWrong.length) + ' / ' + total + '</span>';
       bottom = reviewList() + doneLinks();
@@ -284,6 +295,7 @@
     else if(act === 'submit') submit();
     else if(act === 'fix') startFix();
     else if(act === 'refix') submitFix();
+    else if(act === 'send') sendScore();
     else if(act === 'leave'){ S.phase = 'done'; del(draftKey()); location.href = CFG.back || 'index.html'; }
     else if(act === 'restart'){ if(confirm('要重新測驗嗎？（重新作答的點數依每天規則計算）')){ del(draftKey()); if(V){ location.reload(); return; } S = freshState(); render(); scrollTo(0, root.offsetTop - 20); } }
   });
@@ -323,6 +335,12 @@
     const all = items.map((_, i) => i);
     grade(all);
     S.firstWrong = all.filter(i => !S.ok[i]);
+    if(DEFER){   // 先對答案，送出成績時才記點、送試算表
+      S.firstAns = JSON.parse(JSON.stringify(S.ans));
+      S.phase = S.firstWrong.length ? 'graded' : 'ready';
+      saveDraft(); render(); scrollTo(0, root.offsetTop - 20);
+      return;
+    }
     saveProgress();   // 單字區：只看第一次作答，答對的字變灰、答錯的字變紅（訂正後也還是紅，下次再考）
     addWrongCards();
     const right = total - S.firstWrong.length;
@@ -346,6 +364,11 @@
     grade(idx);
     const still = idx.filter(i => !S.ok[i]).length;
     const fixedNow = idx.length - still;
+    if(DEFER){   // 訂正不另外送試算表（和單字配對一樣），全對後等「送出成績」
+      S.phase = still ? 'graded' : 'ready';
+      saveDraft(); render(); scrollTo(0, root.offsetTop - 20);
+      return;
+    }
     sync(CFG.title + '【第 ' + S.round + ' 次訂正】', fixedNow, idx.length, details(idx));
     if(still){ S.phase = 'graded'; saveDraft(); }
     else {
@@ -355,6 +378,29 @@
     }
     render();
     scrollTo(0, root.offsetTop - 20);
+  }
+
+  // 單字區：全部對了才「送出成績」：第一次的分數記點、送試算表；有訂正再補送 1 點
+  function sendScore(){
+    if(S.phase !== 'ready') return;
+    const all = items.map((_, i) => i);
+    saveProgress();   // 第一次作答：答對的字變灰、答錯的字變紅
+    addWrongCards();
+    const right = total - S.firstWrong.length;
+    const mode = CFG.mode ? CFG.mode : V && V.retest ? '單字複習測驗（只考沒答對的字）' : '單字測驗';
+    const firstOk = all.map(i => !S.firstWrong.includes(i));
+    const det = all.map(i => ({ q: (i + 1) + '. ' + items[i].q.replace(/<[^>]+>/g, '').replace(/\{\d+\}/g, '___'),
+      picked: showAns(items[i], (S.firstAns || S.ans)[i]), correct: rightAns(items[i]), isCorrect: firstOk[i] }));
+    if(window.Points) Points.earn({ name: who(), label: CFG.label, mode: mode, correct: right, total: total, wrong: wrongList() });
+    sync(mode, right, total, det);
+    if(S.firstWrong.length){
+      setTimeout(() => {
+        if(window.Points) Points.earn({ name: who(), label: CFG.label, mode: '訂正完成', correct: 1, total: 1, kind: 'fix-bonus' });
+        sync(CFG.title + '【全部訂正完成】補送 1 點', S.firstWrong.length, S.firstWrong.length, []);
+      }, 2500);
+    }
+    S.phase = 'done'; del(draftKey());
+    render(); scrollTo(0, root.offsetTop - 20);
   }
 
   async function sync(mode, score, tot, det, week, elId){
@@ -371,7 +417,7 @@
   }
 
   // ---- 訂正完成前不能離開 ----
-  const quizStay = () => !!S && (S.phase === 'graded' || S.phase === 'fixing') && S.ok.some(x => x === false);
+  const quizStay = () => !!S && ((S.phase === 'graded' || S.phase === 'fixing') && S.ok.some(x => x === false) || S.phase === 'ready');
   const matchStay = () => !!M && M.mustStay();
   const mustStay = () => quizStay() || matchStay();
   const isTester = () => /^(TEST|PARENT)$/i.test(who());

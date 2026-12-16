@@ -260,7 +260,7 @@ QUIZ_TPL = '''<!DOCTYPE html>
 <script>
 window.GQUIZ = {data};
 </script>
-<script src="../../grammar2/gquiz.js?v=20261212a"></script>
+<script src="../../grammar2/gquiz.js?v=20261216a"></script>
 <script src="../../points.js"></script>
 </body>
 </html>
