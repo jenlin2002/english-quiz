@@ -100,7 +100,7 @@ window.WATCH = %(data)s;
 window.GQUIZ = %(gq)s;
 </script>
 <script src="watch.js?v=%(V)s"></script>
-<script src="../grammar2/gquiz.js?v=20261216a"></script>
+<script src="../grammar2/gquiz.js?v=20261216b"></script>
 <script src="/dict/dict.js?v=20261212a"></script>
 <script src="../points.js"></script>
 </body>

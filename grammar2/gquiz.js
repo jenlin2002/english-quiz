@@ -18,10 +18,10 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   const VOCAB = /^Vocab/.test(CFG.label || '');   // 單字區測驗：依登入者的進度出題（見 prepVocab）
-  // 單字區測驗和「單字配對」同一個流程（2026-12-16 使用者要求）：「✅ 確認交卷」先對答案（不記點、不送試算表）
+  // 所有 gquiz 測驗（單字、文法、聽力、寫作造句、看影片）都和「單字配對」同一個流程（2026-12-16 使用者要求，先改單字、再改其他）：「✅ 確認交卷」先對答案（不記點、不送試算表）
   //   →「✏️ 訂正錯誤」直到全對 →「📤 送出成績」才記點（第一次的分數）、送試算表、有訂正再補 1 點。
-  //   phase 'ready'＝全部對了、還沒送出成績（不能離開這一頁）。
-  const DEFER = VOCAB;
+  //   phase 'ready'＝全部對了、還沒送出成績（不能離開這一頁）。舊的「送出成績＝馬上記點」流程還留在 submit()／submitFix()（DEFER 為 false 時）。
+  const DEFER = true;
   if(VOCAB && !window.Cards){ const cs = document.createElement('script'); cs.src = '/cards/cards.js?v=20261117a'; document.head.appendChild(cs); }   // 我的字卡：答錯的字自動加入「錯題」
   // 單字配對（vocab/match.js，2026-12-12）：單字區測驗頁上方多「🧩 單字配對」分頁
   const ME = document.currentScript && document.currentScript.src;
@@ -387,7 +387,7 @@
     saveProgress();   // 第一次作答：答對的字變灰、答錯的字變紅
     addWrongCards();
     const right = total - S.firstWrong.length;
-    const mode = CFG.mode ? CFG.mode : V && V.retest ? '單字複習測驗（只考沒答對的字）' : '單字測驗';
+    const mode = CFG.mode ? CFG.mode : !VOCAB ? '文法單元測驗' : V && V.retest ? '單字複習測驗（只考沒答對的字）' : '單字測驗';
     const firstOk = all.map(i => !S.firstWrong.includes(i));
     const det = all.map(i => ({ q: (i + 1) + '. ' + items[i].q.replace(/<[^>]+>/g, '').replace(/\{\d+\}/g, '___'),
       picked: showAns(items[i], (S.firstAns || S.ans)[i]), correct: rightAns(items[i]), isCorrect: firstOk[i] }));
